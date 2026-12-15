@@ -264,6 +264,24 @@
   }
   .fbar button.on { color: #fff; border-color: var(--blue-2); background: #152544; }
   .feed { display: flex; flex-direction: column; gap: 8px; }
+  #fed-feed { overflow-y: auto; padding-right: 2px; }
+  .hawk { margin: 0 0 10px; padding: 8px 10px; background: var(--inset); border-radius: 10px; }
+  .hawk-top { display: flex; align-items: baseline; gap: 8px; }
+  .hawk-top b { font-size: 13px; color: var(--title); }
+  .hawk-top em { font-style: normal; font-family: var(--mono); font-size: 12px; }
+  .hawk-top em.bad { color: var(--rose); }
+  .hawk-top em.ok { color: var(--good); }
+  .hawk-edit { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 6px; }
+  .hawk-edit input {
+    width: 100%; box-sizing: border-box; height: 32px; color: var(--text); background: var(--field);
+    border: 1px solid rgba(148, 163, 184, .18); border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 13px;
+  }
+  .hawk-edit input:focus { outline: none; border-color: rgba(56, 189, 248, .55); }
+  .hawk p { margin: 6px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--faint); }
+  .hawk-log ol { list-style: none; margin: 6px 0 0; padding: 0; max-height: 72px; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+  .hawk-log li { font-size: 11.5px; color: var(--soft); }
+  .hawk-log time { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+  .hawk-log p { margin: 0; color: var(--soft); }
   .fitem { background: var(--card-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; }
   .fitem .fh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
   .fitem .who { font-weight: 650; font-size: 12.5px; color: var(--ink); }
@@ -317,6 +335,8 @@
   .row-btns button { border-radius: 10px; padding: 7px 12px; background: var(--btn3); border: 1px solid var(--line-strong); }
   footer { margin-top: 28px; color: var(--faint); font-size: 12px; }
   footer p { margin: 4px 0; }
+  footer .data-date { color: var(--ink); font-size: 13px; font-weight: 650; margin: 0 0 4px; }
+  footer .data-cadence { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
     .stage {
     text-align: left; width: 100%; display: flex; flex-direction: column; justify-content: space-between;
     height: 168px; transition: border-color .15s, background .15s, transform .12s;
@@ -842,15 +862,13 @@
   .q1-note { margin: 0 0 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
   .q1-board { margin: 0 0 14px; }
   .q1-score {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, .16);
   }
-  .q1-score-n { font-family: var(--mono); font-size: 34px; font-weight: 700; line-height: 1; color: var(--title); letter-spacing: -0.04em; }
-  .q1-score-n small { font-size: 14px; color: var(--faint); font-weight: 650; margin-left: 2px; }
-  .q1-score-n em { display: block; margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 650; }
-  .q1-score-n em.ok { color: var(--good); }
-  .q1-score-n em.warn { color: var(--amber-hi); }
-  .q1-score-n em.bad { color: var(--rose); }
+  .q1-score-n { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--title); }
+  .q1-score-n.ok { color: var(--good); }
+  .q1-score-n.warn { color: var(--amber-hi); }
+  .q1-score-n.bad { color: var(--rose); }
   .q1-lamps { display: flex; gap: 6px; flex-wrap: wrap; }
   .q1-lamps span {
     font-family: var(--mono); font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 3px 9px;
@@ -892,7 +910,19 @@
     background: rgba(56, 189, 248, .1); border-radius: 999px; padding: 2px 8px;
   }
   .q1-clock-h .q1-scenes { margin: 0 0 0 auto; }
-  .q1-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .q1-name {
+    display: grid; grid-template-columns: auto minmax(0, 280px) auto; gap: 8px; align-items: center;
+    margin-top: 12px;
+  }
+  .q1-name b { font-size: 12.5px; font-weight: 650; color: var(--title); }
+  .q1-name input {
+    width: 100%; box-sizing: border-box; height: 34px;
+    font-family: inherit; font-size: 13px; color: var(--text);
+    background: var(--inset); border: 1px solid rgba(148, 163, 184, .18); border-radius: 8px; padding: 6px 10px;
+  }
+  .q1-name input:focus { outline: none; border-color: rgba(56, 189, 248, .55); }
+  .q1-name .q1-saved { margin-top: 0; }
+  .q1-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .q1-note-cell { display: block; min-width: 0; }
   .q1-note-cell b { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 650; color: var(--title); }
   .q1-note-cell textarea {
@@ -900,11 +930,26 @@
     font-family: inherit; font-size: 12.5px; line-height: 1.5; color: var(--text);
     background: var(--inset); border: 1px solid rgba(148, 163, 184, .18); border-radius: 8px; padding: 8px 10px;
   }
-  .q1-note-cell textarea:focus { outline: none; border-color: rgba(56, 189, 248, .55); }
+  .q1-note-cell textarea:focus,
+  .q1-note-cell input:focus { outline: none; border-color: rgba(56, 189, 248, .55); }
   .q1-saved {
     display: block; min-height: 14px; margin-top: 4px; font-style: normal;
     font-family: var(--mono); font-size: 10.5px; color: var(--blue);
   }
+  .q1-log { margin-top: 12px; }
+  .q1-log > b { display: block; margin-bottom: 6px; font-size: 12.5px; color: var(--title); }
+  .q1-log ol {
+    list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .q1-log li {
+    font-size: 12px; line-height: 1.45; color: var(--soft);
+    background: var(--inset); border-radius: 8px; padding: 6px 8px;
+  }
+  .q1-log time { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+  .q1-log em { font-style: normal; color: var(--blue); }
+  .q1-log p { margin: 2px 0 0; white-space: pre-wrap; }
+  .q1-log .empty { margin: 0; font-size: 12px; color: var(--faint); }
   .q1-detail .q1-when em.left { color: var(--amber-hi); border-color: rgba(251, 191, 36, .45); }
   .q1-brief { margin-top: 12px; }
   .q1-brief pre {
@@ -944,6 +989,8 @@
     .q1-metrics { grid-template-columns: 1fr; }
     .q1-check-grid { grid-template-columns: 1fr; }
     .q1-edit { grid-template-columns: 1fr; }
+    .q1-name { grid-template-columns: auto minmax(0, 1fr); }
+    .q1-name .q1-saved { grid-column: 2; }
     .q1-scenes button.ghost, .q1-clock-h .q1-scenes { margin-left: 0; }
   }
   .q1-list {
@@ -1138,10 +1185,10 @@
     </div>
     <div class="scorebox">
       <div>
-        <div class="fine" style="margin:0;">管道压力分</div>
+        <div class="fine" style="margin:0;">情景阶段</div>
         <div class="stage" id="stage-name"></div>
       </div>
-      <div class="big" id="score-num"></div>
+      <div class="big" id="score-num" hidden></div>
     </div>
     <div class="cols">
       <section class="col">
@@ -1173,8 +1220,8 @@
     <div class="layer-h">
       <div>
         <p class="kicker">LAYER 03 // CROSS-ASSET TRANSMISSION</p>
-        <h2>跨市场资产传导实时映射：美债曲线 → 美元汇率 → 美股三大指数</h2>
-        <p>三条读数：曲线与 MOVE、美元指数与交叉基差、三大指数涨跌。</p>
+        <h2>跨市场资产传导实时映射：美债曲线 → 美元汇率 → 债市、股市波动率与黄金</h2>
+        <p>三条读数：曲线与 MOVE、美元指数与交叉基差、债市 / 股市波动率 / 黄金。</p>
       </div>
     </div>
     <div class="tx" id="tx"></div>
@@ -1183,9 +1230,9 @@
       <div>
         <p class="kicker">LAYER 04 // FED POLICY, BOARD COMMUNICATIONS &amp; EXOGENOUS SHOCKS</p>
         <h2>美联储政策与官员发言 · 意外事件冲击维度</h2>
-        <p>均按 2026-11 至 2026-12 美联储公开声明、会议纪要、演讲原文与公开日程整理，仅列事实读数与政策条款。</p>
+        <p>自 2026-09-16 起。这一天看板上 Warsh 已以主席身份主持加息，就任日没有单独记账。只列已写下的声明、表决和日程。</p>
       </div>
-      <div class="chip">截至 2026-12-15 公开记录</div>
+      <div class="chip">发言与日程记到 2026-12-15</div>
     </div>
     <div class="l4-grid">
       <section class="l4-box">
@@ -1203,6 +1250,19 @@
           <div class="pol-pill"><div class="k">管理利率走廊（12-10 生效）</div><div class="v">ON RRP 4.00% · IORB 4.15% · SRF 4.25%</div><div class="s">ON RRP 单对手方上限 $160B/日</div></div>
           <div class="pol-pill"><div class="k">NY Fed 公开市场操作（12/14–1/14）</div><div class="v">RMP ~$10B + 机构债再投资 ~$12.4B</div><div class="s">上期（11/16–12/11）RMP $0、再投资 ~$14B</div></div>
           <div class="pol-pill"><div class="k">理事会资本终规投票（12-10）</div><div class="v">Basel III 终规与 GSIB 附加费微调</div><div class="s">Warsh 支持通过；副主席 Jefferson 投反对票</div></div>
+        </div>
+        <div class="hawk" id="hawk-box">
+          <div class="hawk-top">
+            <b>鹰鸽指数</b>
+            <em id="hawk-tone"></em>
+          </div>
+          <div class="hawk-edit">
+            <input id="hawk-num" type="number" inputmode="numeric" step="1" placeholder="写下分数">
+            <input id="hawk-note" type="text" maxlength="80" placeholder="写下一句依据">
+            <span class="q1-saved" id="hawk-mark"></span>
+          </div>
+          <p>正数偏鹰，负数偏鸽，0 为中性。锚在 09-16 加息 25bp、10 月暂停、12-09 再加息 25bp 且点阵中值指向 2027 年再加两次。分数由你填写，存在这台浏览器里。</p>
+          <div class="hawk-log" id="hawk-log"></div>
         </div>
         <div class="feed" id="fed-feed"></div>
       </section>
@@ -1535,7 +1595,7 @@
       </div>
       <div class="check">
         <div class="check-list" id="check-list"></div>
-        <textarea id="memo" placeholder="记下当日 SRF、RMP、MOVE、GCF-TriParty、CP-OIS、COT 杠杆净空，或三大指数收盘读数。"></textarea>
+        <textarea id="memo" placeholder="记下当日 SRF、RMP、MOVE、GCF-TriParty、CP-OIS、COT 杠杆净空，或债市、股市波动率、黄金价格。"></textarea>
         <div class="row-btns">
           <button type="button" id="reset">重置核查</button>
           <button type="button" id="export" class="primary">导出 Markdown</button>
@@ -1786,8 +1846,10 @@
   </section>
 
   <footer>
+    <p class="data-date" id="data-date">数据日期：快变量公开定盘停在 SOFR、EFFR 2026-12-11，ON RRP 与当日 SRF 2026-12-14。2026-12-15 未出新读数。</p>
+    <p class="data-cadence">日频序列在一级来源出数当日更新，H.4.1 在发布日更新。</p>
     <p>阈值：超额流动性 -1.20，ON RRP $100B，准备金 $2.85T，SRF $40B，MOVE 120，EUR 基差 -30bp，CP-OIS 25bp。阶段二 = SOFR 高于 IORB，或 SRF 单日高于 $40B。阶段三 = MOVE 高于 120 且 EUR 基差低于 -30bp。阶段四 = CP-OIS 高于 25bp 且准备金低于 $2.85T。</p>
-    <p>基准情景输入：SOFR 4.22、ON RRP $8.0B、SRF $41.67B、TGA $845B，压力分 56，阶段二。公开定盘：SOFR 2026-12-11 为 4.13（IORB 4.15，利差 -2bp），ON RRP 2026-12-14 为 $0.329B，当日 SRF 约 $0.002B。H.4.1 周三水平：TGA $823B，准备金 $3.043T。</p>
+    <p>基准情景输入：SOFR 4.22、ON RRP $8.0B、SRF $41.67B、TGA $845B，阶段二。Tab 04 按八项灯显示击穿、警戒、未过线。公开定盘：SOFR 2026-12-11 为 4.13（IORB 4.15，利差 -2bp），ON RRP 2026-12-14 为 $0.329B，当日 SRF 约 $0.002B。H.4.1 周三水平：TGA $823B，准备金 $3.043T。</p>
   </footer>
 </div>
 <script>
@@ -1849,11 +1911,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"2s10s +18bp", line:"MOVE 106.5，低于 120", body:"2s10s +18bp。MOVE 106.5。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 未破 -30bp", line:"DXY 105.6 · EUR/USD -18bp · USD/JPY -31bp", body:"EUR 基差 -18bp，高于 -30bp。JPY 基差 -31bp，低于 -30bp。"},
-      {idx:"03 · 三大指数", h:"当日涨跌", line:"收盘", eq:[
-        {n:"S&P 500", v:"6,848 (+0.1%)", tone:"ok"},
-        {n:"Nasdaq 100", v:"21,550 (-0.5%)", tone:"warn"},
-        {n:"DJIA 道指", v:"44,180 (+0.4%)", tone:"ok"}
-      ], body:"标普 +0.1%，纳指 -0.5%，道指 +0.4%。"}
+      {idx:"03 · 债市 / 波动率 / 黄金", h:"2026-12-14 记账", line:"10Y 已过 4.80% · VIX 已过 20", eq:[
+        {n:"债市 10Y", v:"4.86%", tone:"bad"},
+        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
+        {n:"黄金 GLD", v:"335.36", tone:""}
+      ], body:"10Y 4.86%，已过 4.80%。VIX 24.61，已过 20，未过 30。GLD 335.36。三项都是 2026-12-14 记账。"}
     ]
   },
   repo: {
@@ -1887,11 +1949,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"SOFR 4.48%，高于 IORB 33bp", line:"MOVE 118.5，低于 120", body:"SOFR 4.48%。MOVE 118.5。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 未破 -30bp", line:"DXY 107.2 · EUR/USD -28bp · USD/JPY -45bp", body:"EUR 基差 -28bp，高于 -30bp。JPY 基差 -45bp，低于 -30bp。"},
-      {idx:"03 · 三大指数", h:"相对基准的变动", line:"情景读数", eq:[
-        {n:"S&P 500", v:"5,870 (-2.8%)", tone:"bad"},
-        {n:"Nasdaq 100", v:"20,380 (-4.5%)", tone:"bad"},
-        {n:"DJIA 道指", v:"43,350 (-1.9%)", tone:"bad"}
-      ], body:"标普 -2.8%，纳指 -4.5%，道指 -1.9%。"}
+      {idx:"03 · 债市 / 波动率 / 黄金", h:"仍用 12-14 记账", line:"情景没有另给这三项", eq:[
+        {n:"债市 10Y", v:"4.86%", tone:"bad"},
+        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
+        {n:"黄金 GLD", v:"335.36", tone:""}
+      ], body:"10Y 4.86%，VIX 24.61，GLD 335.36。这三项沿用 2026-12-14 记账。"}
     ]
   },
   basis: {
@@ -1925,11 +1987,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"MOVE 148.0，高于 120", line:"SOFR 4.85%，高于 IORB 70bp", body:"MOVE 148.0。SOFR 4.85%。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 低于 -30bp", line:"DXY 109.5 · EUR/USD -58bp", body:"EUR 基差 -58bp，低于 -30bp。"},
-      {idx:"03 · 三大指数", h:"相对基准的变动", line:"情景读数", eq:[
-        {n:"S&P 500", v:"5,380 (-10.9%)", tone:"bad"},
-        {n:"Nasdaq 100", v:"18,220 (-14.7%)", tone:"bad"},
-        {n:"DJIA 道指", v:"40,300 (-8.8%)", tone:"bad"}
-      ], body:"标普 -10.9%，纳指 -14.7%，道指 -8.8%。"}
+      {idx:"03 · 债市 / 波动率 / 黄金", h:"仍用 12-14 记账", line:"情景没有另给这三项", eq:[
+        {n:"债市 10Y", v:"4.86%", tone:"bad"},
+        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
+        {n:"黄金 GLD", v:"335.36", tone:""}
+      ], body:"10Y 4.86%，VIX 24.61，GLD 335.36。这三项沿用 2026-12-14 记账。"}
     ]
   },
   qe: {
@@ -1963,11 +2025,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"MOVE 175.0，高于 120", line:"3M OIS 3.46%，低于 IORB 69bp", body:"MOVE 175.0。CP-OIS 62bp，高于 25bp。3M OIS 3.46%。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 低于 -30bp", line:"DXY 108.0 · EUR/USD -85bp", body:"EUR 基差 -85bp，低于 -30bp。"},
-      {idx:"03 · 三大指数", h:"相对基准的变动", line:"情景读数", eq:[
-        {n:"S&P 500", v:"4,980 (-17.5%)", tone:"bad"},
-        {n:"Nasdaq 100", v:"16,800 (-21.3%)", tone:"bad"},
-        {n:"DJIA 道指", v:"37,900 (-14.2%)", tone:"bad"}
-      ], body:"标普 -17.5%，纳指 -21.3%，道指 -14.2%。"}
+      {idx:"03 · 债市 / 波动率 / 黄金", h:"仍用 12-14 记账", line:"情景没有另给这三项", eq:[
+        {n:"债市 10Y", v:"4.86%", tone:"bad"},
+        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
+        {n:"黄金 GLD", v:"335.36", tone:""}
+      ], body:"10Y 4.86%，VIX 24.61，GLD 335.36。这三项沿用 2026-12-14 记账。"}
     ]
   }
 };
@@ -2049,7 +2111,9 @@ const FED_SPEECHES = [
   {role:"chair", tag:"主席 / 副主席", who:"Kevin Warsh & Philip N. Jefferson · 资本终规投票", date:"2026-12-10", body:"理事会通过美国版 Basel III 终规与 GSIB 附加费调整：主席 Warsh 声明支持落地；副主席 Jefferson 投反对票，主张先评估此前 eSLR 与压力测试改动。"},
   {role:"chair", tag:"主席", who:"Kevin Warsh · FOMC 新闻发布会", date:"2026-12-09", body:"FOMC 12-0 全票加息 25bp 至 4.00%–4.25%（年内第二次）；指出 10 月 PCE 3.8%、核心 PCE 3.3%（52% 分项涨幅超 3%），提及地缘政治及能源/商品价格带来高度不确定性；维持充足准备金框架并授权 Desk 开展 RMP。"},
   {role:"reg", tag:"克利夫兰联储", who:"Beth M. Hammack（2026 票委）· Brookings 讲话", date:"2026-11-17", body:"界定联储资产负债表三重职能（管道、货币政策、金融稳定）；指出美债流通规模约 $32T，联储介入应保持高门槛，区分正常波动下的流动性变薄与市场失灵，优先使用强化版 SRF，仅在回购不足时考虑临时买债。"},
-  {role:"gov", tag:"监管副主席 / 理事", who:"Michelle W. Bowman & Christopher J. Waller", date:"2026-11-10", body:"Bowman（CFR）指出金融条件收紧、10 月 SLOOS 地产贷款需求走弱、中小及 AI 密集型企业受高利率融资约束及地缘对商品影响；Waller（伦敦）率先明确支持 12 月加息 25bp（若核心 CPI ≥ 0.3% 考虑 50bp）。"}
+  {role:"gov", tag:"监管副主席 / 理事", who:"Michelle W. Bowman & Christopher J. Waller", date:"2026-11-10", body:"Bowman（CFR）指出金融条件收紧、10 月 SLOOS 地产贷款需求走弱、中小及 AI 密集型企业受高利率融资约束及地缘对商品影响；Waller（伦敦）率先明确支持 12 月加息 25bp（若核心 CPI ≥ 0.3% 考虑 50bp）。"},
+  {role:"chair", tag:"政策", who:"10 月 FOMC 暂停", date:"2026-10", body:"9 月目标区间已在 3.75%–4.00%。10 月暂停。12 月再加息 25bp，为 2026 年第二次加息。"},
+  {role:"chair", tag:"主席", who:"Kevin Warsh · 9月 FOMC", date:"2026-09-16", body:"三年来首次加息 25bp，目标区间 3.75%–4.00%，表决 12-0。主席 Warsh 称通胀偏高，且地缘油价抬升不确定性。当日 10Y 5.01%。"}
 ];
 
 const EXOG_SHOCKS = [
@@ -2158,7 +2222,7 @@ const CHECKS = [
   {id:"srf", k:"Layer 02", t:"追踪 SRF 单日用量与 RMP", d:"基准情景 SRF 为 $41.67B，对照线是 $40B。12/14–1/14 NY Fed 计划 RMP ~$10B + 再投资 ~$12.4B。"},
   {id:"move", k:"铁律①", t:"MOVE 是否高于 120", d:"基准情景 MOVE 为 106.5，低于 120。"},
   {id:"xccy", k:"铁律②③", t:"美元对欧/日 3M 基差与 CP-OIS", d:"对照线是 -30bp 和 25bp。基准情景为 EUR/USD -18bp（未破）、USD/JPY -31bp（已破 -30bp）、CP-OIS 14bp。"},
-  {id:"eq", k:"Layer 03", t:"TGA、准备金与三大指数收盘", d:"基准情景 TGA $845B。准备金对照线 $2.85T。记下标普、纳指、道指当日涨跌。"},
+  {id:"eq", k:"Layer 03", t:"TGA、准备金，以及债市 / 波动率 / 黄金", d:"基准情景 TGA $845B。准备金对照线 $2.85T。债市看 10Y 4.86%（2026-12-14，已过 4.80%），股市波动率看 VIX 24.61（已过 20，未过 30），黄金看 GLD 335.36（2026-12-14）。"},
   {id:"fed", k:"Layer 04", t:"核查美联储主席 / 理事发言日程与突发外生冲击", d:"记录 FOMC 决议、主席与理事会公开表态、美伊能源与航运扰动及 12-15 / 12-31 结算窗口变化。"}
 ];
 
@@ -2180,9 +2244,9 @@ let sdPlot = null;
 function loadStore() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY));
-    if (raw && typeof raw === "object") return { checks: raw.checks || {}, stageChecks: raw.stageChecks || {}, memo: raw.memo || "", q1Checks: raw.q1Checks || {}, q1Briefs: raw.q1Briefs || {}, q1Notes: raw.q1Notes && typeof raw.q1Notes === "object" ? raw.q1Notes : {} };
+    if (raw && typeof raw === "object") return { checks: raw.checks || {}, stageChecks: raw.stageChecks || {}, memo: raw.memo || "", q1Checks: raw.q1Checks || {}, q1Briefs: raw.q1Briefs || {}, q1Notes: raw.q1Notes && typeof raw.q1Notes === "object" ? raw.q1Notes : {}, q1Author: typeof raw.q1Author === "string" ? raw.q1Author : "", q1AuthorLog: Array.isArray(raw.q1AuthorLog) ? raw.q1AuthorLog : [], q1Seq: Number.isFinite(raw.q1Seq) ? raw.q1Seq : 0, hawk: raw.hawk && typeof raw.hawk === "object" ? raw.hawk : { log: [] } };
   } catch (e) {}
-  return { checks:{}, stageChecks:{}, memo:"", q1Checks:{}, q1Briefs:{}, q1Notes:{} };
+  return { checks:{}, stageChecks:{}, memo:"", q1Checks:{}, q1Briefs:{}, q1Notes:{}, q1Author:"", q1AuthorLog:[], q1Seq:0, hawk:{ log:[] } };
 }
 function saveStore() {
   localStorage.setItem(KEY, JSON.stringify(state.store));
@@ -2221,7 +2285,7 @@ function applyScenario(key, syncSand) {
   slow.className = "pill " + s.slowTone;
   fast.className = "pill " + s.fastTone;
   document.getElementById("slow-val").textContent = s.slow;
-  document.getElementById("fast-val").textContent = s.fast;
+  document.getElementById("fast-val").textContent = s.stage;
   document.getElementById("tone").textContent = s.tone;
   const iron = document.getElementById("iron");
   iron.hidden = !s.iron;
@@ -2303,9 +2367,8 @@ const STAGE_OBS = [
   { id:"obs_shock", t:"意外冲击和波动加大", d:"10Y COT 12-08 为 261.7 万张，已过极值 ≥ 230 万。10Y−2Y +14bp 已进趋平 < +20bp，未倒挂；10Y−3M +59.6bp 未过 ≤ 0。MOVE 94.2 未过警戒 ≥ 100。EUR 基差 −18bp 未过 −30bp，JPY −31bp 已过。CP−OIS +24bp 已过警戒 ≥ 15bp，未过 ≥ 25bp。合成借贷成本 18.50% 已击穿 ≥ 16.5%。PI +0.46 已过 ≥ +0.30，未过 ≥ +1.00。HYG/LQD 0.732 已进警戒 ≤ 0.740，未过 ≤ 0.700。VIX 24.61 已过 ≥ 20，未过 ≥ 30。阶段三另记伊朗战争、中期选举、AI 监管的已入账冲击。" }
 ];
 function renderMachine() {
-  const s = SC[state.scenario];
   const liveStageN = 2;
-  document.getElementById("stage-now").textContent = "实盘激活：阶段二：回购管道技术摩擦（" + s.score + "分）";
+  document.getElementById("stage-now").textContent = "实盘激活：阶段二：回购管道技术摩擦";
   document.getElementById("stages").innerHTML = STAGES.map(st => {
     const on = st.n === state.stageN;
     const isLive = st.n === liveStageN;
@@ -3408,7 +3471,7 @@ function renderMatrix() {
 }
 
 function drawAll() {
-  if (state.tab === "watch") { drawTerm(); drawDiff(); }
+  if (state.tab === "watch") { drawTerm(); drawDiff(); fitFedFeed(); }
   if (state.tab === "hist") { drawStageChart(); drawHist(); }
 }
 
@@ -3441,11 +3504,73 @@ function renderCrisis() {
   drawHist();
 }
 
+function hawkWord(n) {
+  if (n == null || n === "" || !Number.isFinite(Number(n))) return "";
+  const v = Number(n);
+  if (v > 0) return "偏鹰";
+  if (v < 0) return "偏鸽";
+  return "中性";
+}
+function renderHawk() {
+  const bag = state.store.hawk && typeof state.store.hawk === "object" ? state.store.hawk : { log: [] };
+  const num = document.getElementById("hawk-num");
+  const note = document.getElementById("hawk-note");
+  const tone = document.getElementById("hawk-tone");
+  const mark = document.getElementById("hawk-mark");
+  if (!num || !note) return;
+  if (document.activeElement !== num) num.value = bag.n == null || bag.n === "" ? "" : String(bag.n);
+  if (document.activeElement !== note) note.value = bag.note || "";
+  const word = hawkWord(bag.n);
+  tone.textContent = word;
+  tone.className = word === "偏鹰" ? "bad" : word === "偏鸽" ? "ok" : "";
+  mark.textContent = bag.n != null && bag.n !== "" || (bag.note && String(bag.note).trim()) ? "已记下" : "";
+  const rows = Array.isArray(bag.log) ? bag.log.slice().sort((a, b) => String(b.at).localeCompare(String(a.at)) || ((b.seq || 0) - (a.seq || 0))) : [];
+  document.getElementById("hawk-log").innerHTML = rows.length
+    ? "<ol>" + rows.map(x => {
+        const head = (x.n == null || x.n === "" ? "" : x.n + " " + hawkWord(x.n));
+        const line = [head, x.note || ""].filter(Boolean).join(" · ") || "（已清空）";
+        return "<li><time>" + q1Esc(q1Stamp(x.at)) + "</time><p>" + q1Esc(line) + "</p></li>";
+      }).join("") + "</ol>"
+    : "";
+}
+function hawkWrite(commit) {
+  if (!state.store.hawk || typeof state.store.hawk !== "object") state.store.hawk = { log: [] };
+  const bag = state.store.hawk;
+  const raw = document.getElementById("hawk-num").value.trim();
+  const note = document.getElementById("hawk-note").value.trim();
+  if (raw !== "" && !Number.isFinite(Number(raw))) return;
+  bag.n = raw === "" ? null : Number(raw);
+  bag.note = note;
+  if (commit) {
+    if (!Array.isArray(bag.log)) bag.log = [];
+    const last = bag.log[bag.log.length - 1];
+    const same = last && last.n === bag.n && (last.note || "") === bag.note;
+    const untouched = bag.n == null && !bag.note && !last;
+    if (!same && !untouched) {
+      bag.log.push({ at: new Date().toISOString(), seq: (state.store.q1Seq = (state.store.q1Seq || 0) + 1), n: bag.n, note: bag.note });
+    }
+  }
+  saveStore();
+  renderHawk();
+}
+function fitFedFeed() {
+  const box = document.getElementById("fed-feed");
+  if (!box) return;
+  const items = box.querySelectorAll(".fitem");
+  if (items.length <= 5) {
+    box.style.maxHeight = "";
+    return;
+  }
+  let h = 0;
+  for (let i = 0; i < 5; i++) h += items[i].offsetHeight;
+  box.style.maxHeight = (h + 8 * 4) + "px";
+}
 function renderLayer04() {
   const feds = state.fedRole === "all" ? FED_SPEECHES : FED_SPEECHES.filter(x => x.role === state.fedRole);
   document.getElementById("fed-feed").innerHTML = feds.map(x =>
     '<article class="fitem"><div class="fh"><span class="who"><span class="ftag '+x.role+'">'+x.tag+'</span>'+x.who+'</span><span class="dt">'+x.date+'</span></div><p>'+x.body+'</p></article>'
   ).join("");
+  fitFedFeed();
   document.querySelectorAll("#fed-filter button").forEach(b => b.classList.toggle("on", b.dataset.role === state.fedRole));
 
   const shks = state.shockKind === "all" ? EXOG_SHOCKS : EXOG_SHOCKS.filter(x => x.sk === state.shockKind);
@@ -3614,7 +3739,8 @@ document.getElementById("memo").addEventListener("input", e => {
 });
 document.getElementById("reset").addEventListener("click", () => {
   if (!confirm("清空今日勾选和备忘？")) return;
-  state.store = { checks:{}, memo:"" };
+  state.store.checks = {};
+  state.store.memo = "";
   saveStore();
   renderChecks();
 });
@@ -3801,10 +3927,11 @@ function renderQ1() {
   const nBad = lamps.filter(t => t === "bad").length;
   const nWarn = lamps.filter(t => t === "warn").length;
   const nOk = lamps.filter(t => t === "ok").length;
-  const score = Math.round(100 * (nBad + nWarn * 0.5) / Q1_METRICS.length);
   const tone = nBad ? "bad" : nWarn ? "warn" : "ok";
   const word = nBad ? "已有击穿" : nWarn ? "已有警戒" : "八项都在线内";
-  document.getElementById("q1-score").innerHTML = score + '<small> / 100</small><em class="'+tone+'">'+word+'</em>';
+  const scoreEl = document.getElementById("q1-score");
+  scoreEl.className = "q1-score-n " + tone;
+  scoreEl.textContent = word;
   document.getElementById("q1-lamps").innerHTML =
     '<span class="bad">红灯 '+nBad+' 项</span><span class="warn">黄灯 '+nWarn+' 项</span><span class="ok">绿灯 '+nOk+' 项</span>';
   const sceneHit = ["base","tight","shock"].find(s => Q1_METRICS.every(m => Math.abs(state.q1.vals[m.id] - q1Target(m, s)) < 1e-6)) || "custom";
@@ -3836,6 +3963,7 @@ function renderQ1() {
   const pick = document.querySelector('#panel-q1 .q1-list > li[data-node="'+focusId+'"]');
   document.querySelectorAll("#panel-q1 .q1-list > li").forEach(li => li.classList.toggle("q1-pick", li === pick));
   if (pick) {
+    q1CommitOpen();
     const node = Q1_NODES.find(n => n.id === focusId);
     let left = "已过";
     if (node && sim >= node.start && sim <= node.end) left = "窗口内";
@@ -3843,16 +3971,19 @@ function renderQ1() {
     const savedNote = (state.store.q1Notes || {})[focusId] || {};
     const riskSaved = Object.prototype.hasOwnProperty.call(savedNote, "risk");
     const feelSaved = !!(savedNote.feel && String(savedNote.feel).trim());
+    const author = typeof state.store.q1Author === "string" ? state.store.q1Author : "";
     document.getElementById("q1-detail").innerHTML =
       '<div class="q1-when">'+pick.querySelector(".q1-when").innerHTML+'<em class="left">'+left+'</em></div>'+
       pick.querySelector(".q1-body").innerHTML +
+      '<label class="q1-name"><b>名字</b><input type="text" data-nid="'+focusId+'" data-note="name" maxlength="40" placeholder="写下你的名字" autocomplete="name"><em class="q1-saved">'+(author.trim()?"已记下":"")+'</em></label>' +
       '<div class="q1-edit">' +
         '<label class="q1-note-cell"><b>关注风险点</b><textarea data-nid="'+focusId+'" data-note="risk" rows="3"></textarea><em class="q1-saved">'+(riskSaved?"已记下":"记账")+'</em></label>' +
         '<label class="q1-note-cell"><b>市场感受</b><textarea data-nid="'+focusId+'" data-note="feel" rows="3" placeholder="写下这一节点的市场感受"></textarea><em class="q1-saved">'+(feelSaved?"已记下":"")+'</em></label>' +
-      '</div>';
-    document.querySelectorAll("#q1-detail textarea").forEach(el => {
+      '</div>' + q1LogHtml(focusId);
+    document.querySelectorAll("#q1-detail [data-note]").forEach(el => {
       const bag = (state.store.q1Notes || {})[el.dataset.nid] || {};
-      if (el.dataset.note === "risk") el.value = Object.prototype.hasOwnProperty.call(bag, "risk") ? bag.risk : (Q1_RISK[el.dataset.nid] || "");
+      if (el.dataset.note === "name") el.value = author;
+      else if (el.dataset.note === "risk") el.value = Object.prototype.hasOwnProperty.call(bag, "risk") ? bag.risk : (Q1_RISK[el.dataset.nid] || "");
       else el.value = bag.feel || "";
     });
   }
@@ -3890,14 +4021,14 @@ function q1BriefText(day) {
   const nBad = rows.filter(r => r.t === "bad").length;
   const nWarn = rows.filter(r => r.t === "warn").length;
   const nOk = rows.filter(r => r.t === "ok").length;
-  const score = Math.round(100 * (nBad + nWarn * 0.5) / rows.length);
+  const word = nBad ? "已有击穿" : nWarn ? "已有警戒" : "八项都在线内";
   const bag = q1ReadDay(day);
   const done = Q1_CHECKS.filter(c => bag[c.id]);
   const open = Q1_CHECKS.filter(c => !bag[c.id]);
   const upcoming = Q1_NODES.find(n => n.end >= day);
   const lines = [
     "流动性核查简报 · " + q1FmtDay(day),
-    "读数来源：" + q1SceneWord() + "。压力分 " + score + "/100，红灯 " + nBad + "，黄灯 " + nWarn + "，绿灯 " + nOk + "。"
+    "读数来源：" + q1SceneWord() + "。" + word + "。红灯 " + nBad + "，黄灯 " + nWarn + "，绿灯 " + nOk + "。"
   ];
   ["bad","warn","ok"].forEach(t => {
     const group = rows.filter(r => r.t === t);
@@ -3912,6 +4043,7 @@ function q1BriefText(day) {
     const left = day < upcoming.start ? "还有 " + q1DayDiff(day, upcoming.start) + " 天" : (day > upcoming.end ? "已过" : "窗口内");
     lines.push("临近节点：" + upcoming.title + "（" + upcoming.tag + "，" + left + "）");
     const note = (state.store.q1Notes || {})[upcoming.id] || {};
+    if (state.store.q1Author && String(state.store.q1Author).trim()) lines.push("记录人：" + String(state.store.q1Author).trim());
     if (note.risk && String(note.risk).trim()) lines.push("关注风险点：" + String(note.risk).replace(/\s+/g, " "));
     if (note.feel && String(note.feel).trim()) lines.push("市场感受：" + String(note.feel).replace(/\s+/g, " "));
   }
@@ -3941,23 +4073,121 @@ function q1DayHas(day) {
   const bag = q1ReadDay(day);
   return Q1_CHECKS.some(c => bag[c.id]);
 }
-document.getElementById("q1-detail").addEventListener("input", e => {
-  const el = e.target.closest("textarea[data-note]");
-  if (!el) return;
+function q1Esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+function q1Stamp(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function q1NoteText(key, value) {
+  return key === "risk" ? value : String(value || "").trim();
+}
+function q1LastView(id, key) {
+  const log = key === "name" ? state.store.q1AuthorLog : (((state.store.q1Notes || {})[id] || {}).log);
+  if (!Array.isArray(log)) return null;
+  for (let i = log.length - 1; i >= 0; i--) if (log[i] && log[i].key === key) return log[i];
+  return null;
+}
+function q1ShouldRemember(id, key, text) {
+  const last = q1LastView(id, key);
+  if (last && last.text === text) return false;
+  if (!last) {
+    if (key === "risk") return text !== (Q1_RISK[id] || "");
+    return !!text;
+  }
+  return true;
+}
+function q1ViewLabel(key) {
+  if (key === "name") return "名字";
+  if (key === "risk") return "关注风险点";
+  return "市场感受";
+}
+function q1ViewRows(id) {
+  const rows = [];
+  (state.store.q1AuthorLog || []).forEach(x => { if (x && x.key === "name") rows.push(x); });
+  ((((state.store.q1Notes || {})[id] || {}).log) || []).forEach(x => {
+    if (x && (x.key === "risk" || x.key === "feel")) rows.push(x);
+  });
+  rows.sort((a, b) => String(b.at).localeCompare(String(a.at)) || ((b.seq || 0) - (a.seq || 0)));
+  return rows;
+}
+function q1LogHtml(id) {
+  const rows = q1ViewRows(id);
+  const body = rows.length
+    ? "<ol>" + rows.map(r => {
+        const who = r.key !== "name" && r.name ? " · " + q1Esc(r.name) : "";
+        const written = r.text ? q1Esc(r.text) : "（已清空）";
+        return "<li><time>" + q1Esc(q1Stamp(r.at)) + "</time><em>" + q1ViewLabel(r.key) + who + "</em><p>" + written + "</p></li>";
+      }).join("") + "</ol>"
+    : '<p class="empty">写下名字、风险点或市场感受后，旧版本会留在这里。改写只更新当前文字，以前记下的内容还在。</p>';
+  return '<div class="q1-log" id="q1-view-log"><b>已保存的观点</b>' + body + "</div>";
+}
+function q1PaintLog(id) {
+  const box = document.getElementById("q1-view-log");
+  if (!box) return;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = q1LogHtml(id);
+  box.replaceWith(wrap.firstChild);
+}
+function q1RememberView(el) {
+  if (!el || !el.dataset) return;
   const id = el.dataset.nid;
   const key = el.dataset.note;
-  if (!state.store.q1Notes || typeof state.store.q1Notes !== "object") state.store.q1Notes = {};
-  if (!state.store.q1Notes[id]) state.store.q1Notes[id] = {};
-  const bag = state.store.q1Notes[id];
-  if (key === "feel") {
-    if (el.value.trim()) bag.feel = el.value;
-    else delete bag.feel;
-  } else bag.risk = el.value;
-  if (!Object.keys(bag).length) delete state.store.q1Notes[id];
+  if (!id || (key !== "risk" && key !== "feel" && key !== "name")) return;
+  const text = q1NoteText(key, el.value);
+  if (!q1ShouldRemember(id, key, text)) return;
+  const entry = { at: new Date().toISOString(), seq: (state.store.q1Seq = (state.store.q1Seq || 0) + 1), key: key, text: text, name: typeof state.store.q1Author === "string" ? state.store.q1Author : "" };
+  if (key === "name") {
+    if (!Array.isArray(state.store.q1AuthorLog)) state.store.q1AuthorLog = [];
+    state.store.q1AuthorLog.push(entry);
+  } else {
+    if (!state.store.q1Notes || typeof state.store.q1Notes !== "object") state.store.q1Notes = {};
+    if (!state.store.q1Notes[id]) state.store.q1Notes[id] = {};
+    if (!Array.isArray(state.store.q1Notes[id].log)) state.store.q1Notes[id].log = [];
+    state.store.q1Notes[id].log.push(entry);
+  }
   saveStore();
-  const mark = el.parentElement.querySelector(".q1-saved");
-  if (mark) mark.textContent = key === "feel" ? (el.value.trim() ? "已记下" : "") : "已记下";
+  q1PaintLog(id);
+}
+function q1CommitOpen() {
+  document.querySelectorAll("#q1-detail [data-note]").forEach(q1RememberView);
+}
+function q1WriteNote(el) {
+  if (!el || !el.dataset) return;
+  const id = el.dataset.nid;
+  const key = el.dataset.note;
+  if (!id || (key !== "risk" && key !== "feel" && key !== "name")) return;
+  if (key === "name") {
+    const name = el.value.trim();
+    if (name) state.store.q1Author = name;
+    else delete state.store.q1Author;
+  } else {
+    if (!state.store.q1Notes || typeof state.store.q1Notes !== "object") state.store.q1Notes = {};
+    if (!state.store.q1Notes[id]) state.store.q1Notes[id] = {};
+    const bag = state.store.q1Notes[id];
+    if (key === "feel") {
+      if (el.value.trim()) bag.feel = el.value;
+      else delete bag.feel;
+    } else bag.risk = el.value;
+    const keep = Object.prototype.hasOwnProperty.call(bag, "risk") || Object.prototype.hasOwnProperty.call(bag, "feel") || (Array.isArray(bag.log) && bag.log.length);
+    if (!keep) delete state.store.q1Notes[id];
+  }
+  saveStore();
+  const mark = el.parentElement && el.parentElement.querySelector(".q1-saved");
+  if (mark) mark.textContent = key === "risk" || el.value.trim() ? "已记下" : "";
+}
+document.getElementById("q1-detail").addEventListener("input", e => {
+  q1WriteNote(e.target.closest("[data-note]"));
 });
+document.getElementById("q1-detail").addEventListener("change", e => {
+  const el = e.target.closest("[data-note]");
+  q1WriteNote(el);
+  q1RememberView(el);
+});
+window.addEventListener("pagehide", q1CommitOpen);
 document.querySelector("#panel-q1 .q1-clock").addEventListener("click", e => {
   const shift = e.target.closest("button[data-shift]");
   if (!shift) return;
@@ -4042,6 +4272,13 @@ window.addEventListener("resize", drawAll);
 
 renderExcess();
 renderLayer04();
+renderHawk();
+document.getElementById("hawk-box").addEventListener("input", e => {
+  if (e.target.id === "hawk-num" || e.target.id === "hawk-note") hawkWrite(false);
+});
+document.getElementById("hawk-box").addEventListener("change", e => {
+  if (e.target.id === "hawk-num" || e.target.id === "hawk-note") hawkWrite(true);
+});
 renderChecks();
 renderCrisis();
 renderQ1();
