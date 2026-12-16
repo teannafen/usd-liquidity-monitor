@@ -1,0 +1,749 @@
+{
+  "generated": "2026-12-16 23:13",
+  "sources": {
+    "smh": "/Users/xingfen/AI公共数据库/SMH_IGV比值/data/SMH_IGV_ratio_daily.csv",
+    "credit": "/Users/xingfen/AI公共数据库/合成信贷成本/data/credit_oas_daily.csv",
+    "capex": "/Users/xingfen/AI公共数据库/云厂资本开支/data/五季_实际CapEx.csv",
+    "events": "/Users/xingfen/AI公共数据库/AI数据中心融资事件/data/融资事件.csv"
+  },
+  "smh": {
+    "date": "2026-12-15",
+    "ratio": 4.23996,
+    "high": 5.82479,
+    "high_date": "2026-08-17",
+    "drawdown_pct": -27.21,
+    "pctile_3y": 70.9,
+    "n": 90,
+    "warn": -8,
+    "crit": -15,
+    "series": [
+      {
+        "date": "2026-08-10",
+        "ratio": 5.42244
+      },
+      {
+        "date": "2026-08-11",
+        "ratio": 5.51318
+      },
+      {
+        "date": "2026-08-12",
+        "ratio": 5.67355
+      },
+      {
+        "date": "2026-08-13",
+        "ratio": 5.54309
+      },
+      {
+        "date": "2026-08-14",
+        "ratio": 5.64777
+      },
+      {
+        "date": "2026-08-17",
+        "ratio": 5.82479
+      },
+      {
+        "date": "2026-08-18",
+        "ratio": 5.58817
+      },
+      {
+        "date": "2026-08-19",
+        "ratio": 5.45589
+      },
+      {
+        "date": "2026-08-20",
+        "ratio": 5.52105
+      },
+      {
+        "date": "2026-08-21",
+        "ratio": 5.4215
+      },
+      {
+        "date": "2026-08-24",
+        "ratio": 5.33724
+      },
+      {
+        "date": "2026-08-25",
+        "ratio": 5.45724
+      },
+      {
+        "date": "2026-08-26",
+        "ratio": 5.42797
+      },
+      {
+        "date": "2026-08-27",
+        "ratio": 5.19398
+      },
+      {
+        "date": "2026-08-28",
+        "ratio": 5.05123
+      },
+      {
+        "date": "2026-08-31",
+        "ratio": 5.06119
+      },
+      {
+        "date": "2026-09-01",
+        "ratio": 5.13487
+      },
+      {
+        "date": "2026-09-02",
+        "ratio": 5.32276
+      },
+      {
+        "date": "2026-09-03",
+        "ratio": 5.1669
+      },
+      {
+        "date": "2026-09-04",
+        "ratio": 5.4223
+      },
+      {
+        "date": "2026-09-08",
+        "ratio": 5.58864
+      },
+      {
+        "date": "2026-09-09",
+        "ratio": 5.63969
+      },
+      {
+        "date": "2026-09-10",
+        "ratio": 5.53636
+      },
+      {
+        "date": "2026-09-11",
+        "ratio": 5.60018
+      },
+      {
+        "date": "2026-09-14",
+        "ratio": 5.07783
+      },
+      {
+        "date": "2026-09-15",
+        "ratio": 5.13605
+      },
+      {
+        "date": "2026-09-16",
+        "ratio": 5.19779
+      },
+      {
+        "date": "2026-09-17",
+        "ratio": 5.29977
+      },
+      {
+        "date": "2026-09-18",
+        "ratio": 5.49114
+      },
+      {
+        "date": "2026-09-21",
+        "ratio": 5.56361
+      },
+      {
+        "date": "2026-09-22",
+        "ratio": 5.69049
+      },
+      {
+        "date": "2026-09-23",
+        "ratio": 5.56346
+      },
+      {
+        "date": "2026-09-24",
+        "ratio": 5.60448
+      },
+      {
+        "date": "2026-09-25",
+        "ratio": 5.72172
+      },
+      {
+        "date": "2026-09-28",
+        "ratio": 5.69107
+      },
+      {
+        "date": "2026-09-29",
+        "ratio": 5.76791
+      },
+      {
+        "date": "2026-09-30",
+        "ratio": 5.71938
+      },
+      {
+        "date": "2026-10-01",
+        "ratio": 5.70831
+      },
+      {
+        "date": "2026-10-02",
+        "ratio": 5.81573
+      },
+      {
+        "date": "2026-10-05",
+        "ratio": 5.77743
+      },
+      {
+        "date": "2026-10-06",
+        "ratio": 5.69
+      },
+      {
+        "date": "2026-10-07",
+        "ratio": 5.69037
+      },
+      {
+        "date": "2026-10-08",
+        "ratio": 5.54129
+      },
+      {
+        "date": "2026-10-09",
+        "ratio": 5.35484
+      },
+      {
+        "date": "2026-10-12",
+        "ratio": 5.31084
+      },
+      {
+        "date": "2026-10-13",
+        "ratio": 5.29933
+      },
+      {
+        "date": "2026-10-14",
+        "ratio": 5.24608
+      },
+      {
+        "date": "2026-10-15",
+        "ratio": 5.09891
+      },
+      {
+        "date": "2026-10-16",
+        "ratio": 5.17338
+      },
+      {
+        "date": "2026-10-19",
+        "ratio": 5.17464
+      },
+      {
+        "date": "2026-10-20",
+        "ratio": 5.10951
+      },
+      {
+        "date": "2026-10-21",
+        "ratio": 5.11579
+      },
+      {
+        "date": "2026-10-22",
+        "ratio": 4.81374
+      },
+      {
+        "date": "2026-10-23",
+        "ratio": 4.76716
+      },
+      {
+        "date": "2026-10-26",
+        "ratio": 4.86238
+      },
+      {
+        "date": "2026-10-27",
+        "ratio": 4.99177
+      },
+      {
+        "date": "2026-10-28",
+        "ratio": 5.07256
+      },
+      {
+        "date": "2026-10-29",
+        "ratio": 5.20209
+      },
+      {
+        "date": "2026-10-30",
+        "ratio": 5.00997
+      },
+      {
+        "date": "2026-11-02",
+        "ratio": 4.98832
+      },
+      {
+        "date": "2026-11-03",
+        "ratio": 5.05085
+      },
+      {
+        "date": "2026-11-04",
+        "ratio": 4.86935
+      },
+      {
+        "date": "2026-11-05",
+        "ratio": 4.52207
+      },
+      {
+        "date": "2026-11-06",
+        "ratio": 4.69215
+      },
+      {
+        "date": "2026-11-09",
+        "ratio": 4.80396
+      },
+      {
+        "date": "2026-11-10",
+        "ratio": 4.82039
+      },
+      {
+        "date": "2026-11-11",
+        "ratio": 4.95901
+      },
+      {
+        "date": "2026-11-12",
+        "ratio": 4.94559
+      },
+      {
+        "date": "2026-11-13",
+        "ratio": 4.81026
+      },
+      {
+        "date": "2026-11-16",
+        "ratio": 4.66566
+      },
+      {
+        "date": "2026-11-17",
+        "ratio": 4.80572
+      },
+      {
+        "date": "2026-11-18",
+        "ratio": 4.74046
+      },
+      {
+        "date": "2026-11-19",
+        "ratio": 4.6564
+      },
+      {
+        "date": "2026-11-20",
+        "ratio": 4.36461
+      },
+      {
+        "date": "2026-11-23",
+        "ratio": 4.83078
+      },
+      {
+        "date": "2026-11-24",
+        "ratio": 4.47562
+      },
+      {
+        "date": "2026-11-25",
+        "ratio": 4.44601
+      },
+      {
+        "date": "2026-11-27",
+        "ratio": 4.51205
+      },
+      {
+        "date": "2026-11-30",
+        "ratio": 4.54906
+      },
+      {
+        "date": "2026-12-01",
+        "ratio": 4.68019
+      },
+      {
+        "date": "2026-12-02",
+        "ratio": 4.53606
+      },
+      {
+        "date": "2026-12-03",
+        "ratio": 4.58846
+      },
+      {
+        "date": "2026-12-04",
+        "ratio": 4.36772
+      },
+      {
+        "date": "2026-12-07",
+        "ratio": 4.28635
+      },
+      {
+        "date": "2026-12-08",
+        "ratio": 4.11992
+      },
+      {
+        "date": "2026-12-09",
+        "ratio": 4.30465
+      },
+      {
+        "date": "2026-12-10",
+        "ratio": 4.23094
+      },
+      {
+        "date": "2026-12-11",
+        "ratio": 4.39829
+      },
+      {
+        "date": "2026-12-14",
+        "ratio": 4.32167
+      },
+      {
+        "date": "2026-12-15",
+        "ratio": 4.23996
+      }
+    ]
+  },
+  "credit": {
+    "date": "2026-12-14",
+    "value": 18.44,
+    "change_window": 0.46,
+    "slope_per_day": 0.0281,
+    "n": 30,
+    "warn": 15,
+    "crit": 18,
+    "series": [
+      {
+        "date": "2026-10-30",
+        "value": 17.98
+      },
+      {
+        "date": "2026-11-02",
+        "value": 17.89
+      },
+      {
+        "date": "2026-11-03",
+        "value": 17.9
+      },
+      {
+        "date": "2026-11-04",
+        "value": 17.66
+      },
+      {
+        "date": "2026-11-05",
+        "value": 17.79
+      },
+      {
+        "date": "2026-11-06",
+        "value": 17.81
+      },
+      {
+        "date": "2026-11-09",
+        "value": 17.78
+      },
+      {
+        "date": "2026-11-10",
+        "value": 18.12
+      },
+      {
+        "date": "2026-11-12",
+        "value": 18.09
+      },
+      {
+        "date": "2026-11-13",
+        "value": 18.14
+      },
+      {
+        "date": "2026-11-16",
+        "value": 18.03
+      },
+      {
+        "date": "2026-11-17",
+        "value": 18.19
+      },
+      {
+        "date": "2026-11-18",
+        "value": 18.42
+      },
+      {
+        "date": "2026-11-19",
+        "value": 18.47
+      },
+      {
+        "date": "2026-11-20",
+        "value": 18.73
+      },
+      {
+        "date": "2026-11-23",
+        "value": 18.61
+      },
+      {
+        "date": "2026-11-24",
+        "value": 18.74
+      },
+      {
+        "date": "2026-11-25",
+        "value": 18.82
+      },
+      {
+        "date": "2026-11-27",
+        "value": 18.83
+      },
+      {
+        "date": "2026-11-30",
+        "value": 18.47
+      },
+      {
+        "date": "2026-12-01",
+        "value": 18.42
+      },
+      {
+        "date": "2026-12-02",
+        "value": 18.37
+      },
+      {
+        "date": "2026-12-03",
+        "value": 18.42
+      },
+      {
+        "date": "2026-12-04",
+        "value": 18.43
+      },
+      {
+        "date": "2026-12-07",
+        "value": 18.48
+      },
+      {
+        "date": "2026-12-08",
+        "value": 18.44
+      },
+      {
+        "date": "2026-12-09",
+        "value": 18.47
+      },
+      {
+        "date": "2026-12-10",
+        "value": 18.59
+      },
+      {
+        "date": "2026-12-11",
+        "value": 18.53
+      },
+      {
+        "date": "2026-12-14",
+        "value": 18.44
+      }
+    ]
+  },
+  "capex": {
+    "latest": "2026Q3",
+    "total": 230.005,
+    "qoq": 26.8,
+    "yoy": 118.1,
+    "intensity": 1.45,
+    "warn_yoy": 25,
+    "crit_yoy": 60,
+    "quarters": [
+      {
+        "q": "2025Q3",
+        "total": 105.451,
+        "parts": {
+          "AMZN": 34.228,
+          "MSFT": 19.394,
+          "GOOGL": 23.953,
+          "META": 19.374,
+          "ORCL": 8.502
+        },
+        "note": "观察级·箱内一手",
+        "qoq": null,
+        "yoy": null
+      },
+      {
+        "q": "2025Q4",
+        "total": 130.366,
+        "parts": {
+          "AMZN": 38.469,
+          "MSFT": 29.876,
+          "GOOGL": 27.851,
+          "META": 22.137,
+          "ORCL": 12.033
+        },
+        "note": "观察级·箱内一手",
+        "qoq": 23.6,
+        "yoy": null
+      },
+      {
+        "q": "2026Q1",
+        "total": 148.259,
+        "parts": {
+          "AMZN": 43.234,
+          "MSFT": 30.876,
+          "GOOGL": 35.674,
+          "META": 19.84,
+          "ORCL": 18.635
+        },
+        "note": "观察级·箱内一手",
+        "qoq": 13.7,
+        "yoy": null
+      },
+      {
+        "q": "2026Q2",
+        "total": 181.373,
+        "parts": {
+          "AMZN": 53.076,
+          "MSFT": 35.802,
+          "GOOGL": 44.924,
+          "META": 31.078,
+          "ORCL": 16.493
+        },
+        "note": "观察级·箱内一手",
+        "qoq": 22.3,
+        "yoy": null
+      },
+      {
+        "q": "2026Q3",
+        "total": 230.005,
+        "parts": {
+          "AMZN": 75.878,
+          "MSFT": 39.367,
+          "GOOGL": 51.355,
+          "META": 34.906,
+          "ORCL": 28.499
+        },
+        "note": "观察级·箱内一手",
+        "qoq": 26.8,
+        "yoy": 118.1
+      }
+    ]
+  },
+  "events": {
+    "n": 64,
+    "latest_date": "2026-12-15",
+    "bad_n": 6,
+    "warn_n": 12,
+    "rule": "高风险只认原文里的断融或停工、银团延期、募不满、折价甩售、去杠杆、为保现金终止。折价重开、渠道变窄、待定价、递延提款、已签未提放在观察档。",
+    "latest": [
+      {
+        "date": "2026-12-15",
+        "issuer": "NVIDIA (vendor) → Amazon (buyer)",
+        "instrument": "extended_payment_terms_trade_credit",
+        "size": "FT (non-primary): up to 364 days to pay for tens of billions of $ of AI…",
+        "signal": "供应商用应收账款替云厂垫资_英伟达资产负债表承担时间差",
+        "tone": "ok",
+        "hit": ""
+      },
+      {
+        "date": "2026-12-15",
+        "issuer": "Macquarie Technology Group (ASX: MAQ)",
+        "instrument": "syndicated_corporate_debt_facilities_upsi…",
+        "size": "$950m facilities (AUD per company reporting currency; slide does not pr…",
+        "signal": "投资级AI租户合同落地即放大银团额度_尚未财务关闭",
+        "tone": "warn",
+        "hit": "尚未财务关闭"
+      },
+      {
+        "date": "2026-12-15",
+        "issuer": "Oracle (ORCL)",
+        "instrument": "secured_DDTL_Supplier_Credit_Agreement_+_…",
+        "size": "Supplier Credit Agreement up to $15.7B (fixed 5.50%, draw through 2029-…",
+        "signal": "供应商融资额度已签未提_客户预付有一部分要退",
+        "tone": "warn",
+        "hit": "要退"
+      },
+      {
+        "date": "2026-12-14",
+        "issuer": "Equinix (Equinix Europe 2 Financing Corporation…",
+        "instrument": "senior_notes_6.300%_due_2034_registered",
+        "size": "$750M; 6.300% coupon; ~4.77% effective after cross-currency swap to EUR…",
+        "signal": "投资级机房运营商美元债票息6.3%_与新云高收益债成本差距明显",
+        "tone": "ok",
+        "hit": ""
+      },
+      {
+        "date": "2026-12-14",
+        "issuer": "Oracle (ORCL)",
+        "instrument": "FY27Q2_results_capital_funding_statement",
+        "size": "Q2 capex $30.825B; Q2 FCF -$24.418B; FY27 capex guide $90–95B reaffirme…",
+        "signal": "公司称FY27–FY30已全额落实资金_未突破10月投资者日200亿美元上限（公司…",
+        "tone": "ok",
+        "hit": ""
+      },
+      {
+        "date": "2026-12-14",
+        "issuer": "TeraWulf (Raylan Finance LLC, Justified Data Ca…",
+        "instrument": "proposed_144A_senior_secured_notes_due_20…",
+        "size": "$5.25B proposed; illustrative 8.5625% interest rate in investor slide (…",
+        "signal": "52.5亿美元票据正式启动_规模未缩_定价与是否交割待定",
+        "tone": "warn",
+        "hit": "待定"
+      },
+      {
+        "date": "2026-12-11",
+        "issuer": "CoreWeave (CoreWeave Financing DDTL IV-V, LLC)",
+        "instrument": "delayed_draw_term_loan_DDTL_4.5_non_recou…",
+        "size": "$4.347B commitments; SOFR+3.00% (base rate+2.00%); draws until 2027-09-…",
+        "signal": "投资级客户合同支撑的新云项目贷款仍能以SOFR+300bp落地_信用分层而非全面关闭",
+        "tone": "ok",
+        "hit": ""
+      },
+      {
+        "date": "2026-12-11",
+        "issuer": "Applied Digital (APLD ComputeCo 4 LLC, Delta Fo…",
+        "instrument": "144A_senior_secured_notes_8.5%_due_2031_c…",
+        "size": "$1.49B @95.607%; $989.0M of gross proceeds held in escrow pending Louis…",
+        "signal": "交割完成但约三分之二资金被电力审批托管_电力审批成为债款可用性的前置条件",
+        "tone": "warn",
+        "hit": "托管"
+      },
+      {
+        "date": "2026-12-11",
+        "issuer": "BXDCT 2026-JAN (sponsor per KBRA; Canton, Missi…",
+        "instrument": "single-borrower_floating_rate_CMBS",
+        "size": "$720M mortgage loan; SOFR+~175bp est.; 2y + three 1y extensions; KBRA L…",
+        "signal": "投资级租户资产仍可证券化_利差未见失控",
+        "tone": "ok",
+        "hit": ""
+      },
+      {
+        "date": "2026-12-11",
+        "issuer": "CoreWeave (CRWV)",
+        "instrument": "index_removal_Nasdaq-100_annual_reconstit…",
+        "size": "n/a（被动资金卖出规模未披露）",
+        "signal": "股权融资渠道边际变窄_被动需求减少",
+        "tone": "warn",
+        "hit": "变窄"
+      }
+    ],
+    "flags": [
+      {
+        "date": "2026-11-16",
+        "issuer": "QTS (Blackstone) – QTS Thunder Managing Issuer",
+        "instrument": "private_placement_notes+bank_TL",
+        "size": "~$300M raised vs $800M sought: $100M 7y notes @T+245bp + $200M 5y bank …",
+        "signal": "投资级开发商私募也募不满_买方额度用尽",
+        "tone": "bad",
+        "hit": "募不满"
+      },
+      {
+        "date": "2026-11-16",
+        "issuer": "HSBC – Project Miner (Blue Owl / Oracle Project…",
+        "instrument": "construction_loan_secondary_sale",
+        "size": "~$300M slice of $18B construction loan sold at mid-80s (executed weeks …",
+        "signal": "银行折价甩项目贷_Oracle不可抗力通知后",
+        "tone": "bad",
+        "hit": "折价甩"
+      },
+      {
+        "date": "2026-12-02",
+        "issuer": "STT_GDC",
+        "instrument": "syndicated_loan_3y_SORA",
+        "size": "S$3.1B (~US$2.4B) 3-year (talk SORA+1.65%)",
+        "signal": "亚洲机房银团出现延期_要客户信息尚未提供_非公司一手",
+        "tone": "bad",
+        "hit": "出现延期"
+      },
+      {
+        "date": "2026-12-09",
+        "issuer": "Nscale (Monarch Compute Campus, West Virginia)",
+        "instrument": "project_financing_for_Anthropic_Services_…",
+        "size": "Anthropic Services Agreements up to ~$44.6B aggregate payments (S-1/A 2…",
+        "signal": "前沿实验室合同在手仍融不到项目钱_私营新云融资链断点_等英伟达担保",
+        "tone": "bad",
+        "hit": "融资链断点"
+      },
+      {
+        "date": "2026-12-09",
+        "issuer": "Nscale → Anyscale",
+        "instrument": "acquisition_agreement_terminated_converte…",
+        "size": "$1.65B announced acquisition (2026-07-30) terminated",
+        "signal": "新云主动放弃16.5亿美元并购以保现金_流动性收紧旁证",
+        "tone": "bad",
+        "hit": "保现金"
+      },
+      {
+        "date": "2026-12-10",
+        "issuer": "Bit Digital (BTBT) / WhiteFiber (WYFI)",
+        "instrument": "secured_borrowing_full_repayment",
+        "size": "$50M remaining Galaxy principal repaid (total $100M); $100M bridge loan…",
+        "signal": "母公司卖ETH还清为机房过桥借的钱_去杠杆_WhiteFiber NC-1项目贷含…",
+        "tone": "bad",
+        "hit": "去杠杆"
+      }
+    ]
+  }
+}
