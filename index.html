@@ -66,7 +66,6 @@
   .pill.bad .val { color: var(--red); }
   .pill.ok .val { color: var(--green); }
   .times { align-self: center; color: var(--faint); font-size: 18px; padding: 0 2px; }
-  .tone { flex: 1 1 280px; color: var(--ink); font-size: 13px; padding-top: 2px; }
   .iron { margin-top: 8px; color: var(--iron); font-size: 12.5px; }
   .tabs { display: flex; gap: 0; margin: 16px 0 8px; border-bottom: 1px solid var(--line); }
   .tabs button {
@@ -75,7 +74,6 @@
   }
   .tabs button.on { color: var(--ink); border-bottom-color: var(--blue-2); background: linear-gradient(rgba(61,126,255,.12), transparent); }
   .tabs button b { color: var(--blue); font-weight: 700; margin-right: 6px; }
-  .tabs button small { display: block; color: var(--faint); font-size: 11px; margin-top: 3px; font-weight: 400; }
   .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .stage { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 14px; min-height: 176px; }
   .stage.on { border-color: #3d7eff; box-shadow: inset 0 0 0 1px #3d7eff; }
@@ -116,12 +114,29 @@
   .ruler { position: relative; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #3ddc97, #e4b15a 55%, #ff5d73); opacity: .9; }
   .ruler i { position: absolute; top: -4px; width: 2px; height: 16px; background: #fff; border-radius: 2px; }
   .fine { color: var(--faint); font-size: 12px; margin: 8px 0 0; }
-  .scorebox { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; margin-bottom: 10px; }
-  .scorebox .big { font-size: 42px; font-weight: 720; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .big.warn { color: var(--gold); }
-  .big.bad { color: var(--red); }
-  .scorebox .big span { font-size: 16px; color: var(--muted); font-weight: 500; }
-  .scorebox .stage { color: var(--muted); margin-top: 4px; }
+  .xl-eq { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .xl-eq h3 { margin: 0; font-size: 14px; }
+  .xl-tools { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 8px; }
+  .xl-tools #xl-eq-now { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .xl-range { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .xl-range label { display: flex; align-items: center; gap: 4px; color: var(--faint); font-size: 12px; }
+  .xl-range select { font: inherit; font-size: 12px; color: var(--ink); background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px 6px; }
+  .xl-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+  .xl-legend button:not(.on) { opacity: .4; }
+  .xl-legend i { display: inline-block; width: 16px; height: 2px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+  .xl-legend i.xl { background: #e4b15a; }
+  .xl-legend i.spx { background: #7eb6ff; }
+  .xl-legend i.ndx { background: #5ee0d0; }
+  .xl-legend i.th { height: 0; background: transparent; border-top: 2px dashed #ff5d73; }
+  .xl-phase { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+  .xl-phase i { display: inline-block; width: 12px; height: 8px; margin-right: 5px; border-radius: 2px; vertical-align: middle; }
+  .xl-phase i.flat { background: rgba(148, 163, 184, .55); }
+  .xl-phase i.up { background: rgba(61, 220, 151, .72); }
+  .xl-phase i.dn { background: rgba(255, 93, 115, .72); }
+  .xl-eq canvas { width: 100%; height: 268px; display: block; cursor: crosshair; }
+  #xl-eq-tip { width: 220px; }
+  #xl-eq-tip .tstats { flex-direction: column; gap: 3px; align-items: stretch; }
+  #xl-eq-tip .tstats span { display: flex; justify-content: space-between; gap: 8px; }
   .cols { display: grid; grid-template-columns: 1fr 1.15fr .95fr; gap: 12px; }
   .col { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
   .col h3 { margin: 0 0 8px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
@@ -162,6 +177,19 @@
   .hist-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 10px; }
   .crisis-nav { display: flex; flex-wrap: wrap; gap: 8px; }
   .crisis-nav button.on { color: #fff; border-color: var(--blue-2); background: #152544; }
+  .replay-dom { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .replay-dom button {
+    background: transparent; border: 1px solid var(--line-strong); color: var(--paper);
+    border-radius: 10px; padding: 7px 14px; font-size: 13.5px; font-weight: 620; cursor: pointer;
+  }
+  .replay-dom button.on { color: #fff; border-color: var(--blue-2); background: #152544; }
+  .replay-sub { display: flex; flex-direction: column; gap: 8px; }
+  .era-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .era-nav button {
+    background: var(--btn2); border: 1px solid var(--line-strong); color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer;
+  }
+  .era-nav button.on { color: var(--ink); border-color: var(--blue-2); }
   .hist-modes { display: flex; flex-wrap: wrap; gap: 6px; }
   .hist-modes button {
     background: var(--btn2); border: 1px solid var(--line-strong); color: var(--paper);
@@ -204,8 +232,8 @@
   .hist-tip .tt { font-weight: 700; font-size: 12.5px; color: #fff; margin-bottom: 3px; }
   .hist-tip .tb { color: #c5d2e8; font-size: 11.5px; margin-bottom: 6px; }
   .hist-tip .tstats { display: flex; flex-wrap: wrap; gap: 4px 8px; padding-top: 5px; border-top: 1px solid rgba(150,176,220,.15); font-size: 11px; font-variant-numeric: tabular-nums; }
-  .hist-tip .tstats span { color: var(--muted); }
-  .hist-tip .tstats b { color: var(--ink); font-weight: 650; }
+  .hist-tip .tstats span { color: #9fb0c8; }
+  .hist-tip .tstats b { color: #e6edf7; font-weight: 650; }
   .mk { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; flex-shrink: 0; }
   .mk.red { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid #ff3b5c; }
   .mk.yellow { width: 8px; height: 8px; background: #ffb020; transform: rotate(45deg); margin-right: 6px; vertical-align: 0; }
@@ -232,6 +260,7 @@
   .xmatrix tbody tr:hover { background: rgba(126,182,255,.06); }
   .xmatrix tbody tr.on { background: rgba(61,126,255,.16); }
   .xmatrix td, .xmatrix th { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.replay-hold { display: none; }
   .xmatrix td.evcol { white-space: normal; min-width: 150px; }
   .hist-grid { display: grid; grid-template-columns: 1.45fr .75fr; gap: 12px; }
   .cards { display: flex; flex-direction: column; gap: 8px; max-height: 450px; overflow-y: auto; }
@@ -333,10 +362,6 @@
   }
   .row-btns { display: flex; gap: 8px; margin-top: 10px; }
   .row-btns button { border-radius: 10px; padding: 7px 12px; background: var(--btn3); border: 1px solid var(--line-strong); }
-  footer { margin-top: 28px; color: var(--faint); font-size: 12px; }
-  footer p { margin: 4px 0; }
-  footer .data-date { color: var(--ink); font-size: 13px; font-weight: 650; margin: 0 0 4px; }
-  footer .data-cadence { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
     .stage {
     text-align: left; width: 100%; display: flex; flex-direction: column; justify-content: space-between;
     height: 168px; transition: border-color .15s, background .15s, transform .12s;
@@ -401,7 +426,6 @@
   .sd-win { display: flex; gap: 5px; flex: none; }
   .sd-win button { background: var(--card-2); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; }
   .sd-win button.on { color: #fff; border-color: var(--blue-2); background: #152544; }
-  .sd-ch-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; }
   .sd-ch-wrap { position: relative; flex: 1; min-height: 0; }
   .sd-ch-wrap canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
   .sd-stats {
@@ -459,7 +483,6 @@
     .top, .hist-grid, .cols, .charts, .tx, .ai-grid, .two, .stats, .l4-grid { grid-template-columns: 1fr; display: grid; }
     .top { display: flex; flex-direction: column; }
     .sc-row { justify-content: flex-start; }
-    .tone { margin-left: 0; }
     .stats { grid-template-columns: 1fr 1fr; }
     .tabs { flex-direction: column; }
     .stages, .chain { grid-template-columns: 1fr 1fr; }
@@ -601,6 +624,7 @@
     font-family: var(--mono); font-size: 11px; color: var(--gold); font-weight: 600;
     margin: 0; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .stage .st-trig.off { color: var(--faint); font-weight: 500; }
   .stage .ref {
     font-family: var(--mono); color: var(--faint); font-size: 11px; margin: 3px 0 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -637,16 +661,16 @@
     box-shadow: 0 0 0 1px rgba(56, 189, 248, .35), 0 6px 20px rgba(14, 165, 233, .1);
   }
   .sd-card .val, .sd-card .dt, .sd-card .ft, .sd-stats, .sd-pct-table, .sd-chk-cnt,
-  .stat .v, .tile .v, .scorebox .big, .xrow .vl, .xmatrix td, .pol-pill .v {
+  .stat .v, .tile .v, .xrow .vl, .xmatrix td, .pol-pill .v {
     font-family: var(--mono);
   }
   .sd-chart-card, .sd-chk-card, .sd-pct-card, .l1, .col, .chart-card, .tx article, .l4-box, .xcard, .ai-grid article, .sandbox, .check-card {
     background: var(--surface); border-color: var(--line); border-radius: 14px;
   }
-  .sd-win button.on, .seg button.on, .crisis-nav button.on, .hist-modes button.on, .sand-nav button.on, .fbar button.on, .pin-legend .tip-tgl.on {
+  .sd-win button.on, .seg button.on, .crisis-nav button.on, .hist-modes button.on, .sand-nav button.on, .fbar button.on, .pin-legend .tip-tgl.on, .xl-range button.on, .xl-legend button.on {
     color: #04101d; font-weight: 650; border-color: var(--blue); background: var(--blue);
   }
-  .sd-win button, .seg button, .crisis-nav button, .hist-modes button, .sand-nav button, .fbar button, .mini {
+  .sd-win button, .seg button, .crisis-nav button, .hist-modes button, .sand-nav button, .fbar button, .mini, .xl-range button, .xl-legend button {
     background: var(--btn); border: 1px solid var(--line-strong); color: var(--soft);
   }
   .sd-win button:hover, .seg button:hover, .crisis-nav button:hover, .hist-modes button:hover, .sand-nav button:hover {
@@ -673,12 +697,6 @@
   .tile, .stat, .pol-pill, .fitem, .sd-chk-list label { background: var(--tile); border-color: var(--line); }
   .sd-chk-list label.on { border-color: rgba(16, 185, 129, .5); background: rgba(16, 185, 129, .08); }
   .hist-tip { background: rgba(6, 10, 18, .96); border-color: rgba(56, 189, 248, .38); }
-
-  .scorebox .stage {
-    background: transparent !important; border: 0 !important; padding: 0 !important;
-    height: auto !important; min-height: 0 !important; display: block !important;
-    box-shadow: none !important; color: var(--muted); margin-top: 4px; width: auto !important;
-  }
 
   /* === Stage Deep-Dive v2: Grouped Supply/Demand & Price/Qty + Context Bar (Fixed Height -> 0px Replay Shift) === */
   .sd-cards-box { height: 296px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
@@ -862,13 +880,16 @@
   .q1-note { margin: 0 0 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
   .q1-board { margin: 0 0 14px; }
   .q1-score {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, .16);
   }
-  .q1-score-n { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--title); }
-  .q1-score-n.ok { color: var(--good); }
-  .q1-score-n.warn { color: var(--amber-hi); }
-  .q1-score-n.bad { color: var(--rose); }
+  .q1-score-lab { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
+  .q1-score-n { font-family: var(--mono); font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+  .q1-score-n small { font-size: 14px; color: var(--faint); font-weight: 650; margin-left: 2px; }
+  .q1-score-status { margin-top: 6px; font-size: 13px; font-weight: 700; }
+  .q1-score-n.ok, .q1-score-status.ok { color: var(--good); }
+  .q1-score-n.warn, .q1-score-status.warn { color: var(--amber-hi); }
+  .q1-score-n.bad, .q1-score-status.bad { color: var(--rose); }
   .q1-lamps { display: flex; gap: 6px; flex-wrap: wrap; }
   .q1-lamps span {
     font-family: var(--mono); font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 3px 9px;
@@ -877,6 +898,25 @@
   .q1-lamps .bad { color: var(--rose); background: rgba(244, 63, 94, .1); border-color: rgba(244, 63, 94, .35); }
   .q1-lamps .warn { color: var(--amber-hi); background: rgba(245, 158, 11, .1); border-color: rgba(245, 158, 11, .35); }
   .q1-lamps .ok { color: var(--good); background: rgba(16, 185, 129, .1); border-color: rgba(16, 185, 129, .35); }
+  .fig-note { margin: 8px 0 0; }
+  .fig-note-lab { display: block; font-size: 12px; font-weight: 650; color: var(--muted); margin-bottom: 2px; }
+  .fig-note ol { margin: 0; padding-left: 1.25em; font-size: 12px; line-height: 1.55; color: var(--faint); }
+  .fig-note li { margin: 3px 0; }
+  .home-liq { margin: 0 0 16px; }
+  .home-liq-score { margin: 0 0 10px; }
+  .home-liq canvas { width: 100%; height: 248px; display: block; cursor: crosshair; }
+  #home-liq-tip { width: 232px; }
+  #home-liq-tip .tstats { flex-direction: column; gap: 3px; align-items: stretch; }
+  #home-liq-tip .tstats span { display: flex; justify-content: space-between; gap: 8px; }
+  #home-liq-tip .tstats span.bad b { color: var(--red); }
+  #home-liq-tip .tstats span.warn b { color: var(--gold); }
+  .liq-marks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+  .liq-marks b { font-weight: 650; color: var(--title); }
+  .liq-marks i { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #fbbf24; vertical-align: 1px; }
+  html[data-theme="light"] .liq-marks i { background: #b45309; }
+  html[data-theme="light"] .xl-legend i.xl { background: #b45309; }
+  html[data-theme="light"] .xl-legend i.spx { background: #1d4ed8; }
+  html[data-theme="light"] .xl-legend i.ndx { background: #0f766e; }
   .q1-scenes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 4px; }
   .q1-scenes button {
     font-family: var(--mono); font-size: 12px; font-weight: 650; color: var(--soft);
@@ -1099,13 +1139,20 @@
     background: linear-gradient(180deg, rgba(4, 120, 87, .08), #ffffff 65%);
   }
   html[data-theme="light"] .chip { background: #ffffff; color: #334155; }
+  html[data-theme="light"] .t3-shell { box-shadow: 0 8px 22px rgba(15, 23, 42, .06); }
+  html[data-theme="light"] .ai-metric-pill {
+    color: #0369a1; background: rgba(2, 132, 199, .10); border-color: rgba(2, 132, 199, .28);
+  }
   html[data-theme="light"] .now-tag,
   html[data-theme="light"] .sd-win button.on,
   html[data-theme="light"] .seg button.on,
   html[data-theme="light"] .crisis-nav button.on,
+  html[data-theme="light"] .replay-dom button.on,
   html[data-theme="light"] .hist-modes button.on,
   html[data-theme="light"] .sand-nav button.on,
   html[data-theme="light"] .fbar button.on,
+  html[data-theme="light"] .xl-range button.on,
+  html[data-theme="light"] .xl-legend button.on,
   html[data-theme="light"] .pin-legend .tip-tgl.on,
   html[data-theme="light"] .q1-scenes button.on,
   html[data-theme="light"] .q1-check.on .q1-sw,
@@ -1113,6 +1160,11 @@
     background: #38bdf8; border-color: #38bdf8; color: #04101d;
   }
   html[data-theme="light"] .q1-check.on .q1-sw i { background: #0b101b; }
+  html[data-theme="light"] .seg button.on,
+  html[data-theme="light"] .xl-range button.on,
+  html[data-theme="light"] .xl-legend button.on {
+    background: #8ec3dc; border-color: #7eb4d0; color: #0c2c3d;
+  }
   html[data-theme="light"] .cards button.on { background: #fff7ed; }
   .theme-pick { display: flex; align-items: center; gap: 6px; flex: none; margin-top: 2px; }
   .theme-pick button {
@@ -1143,15 +1195,14 @@
     <div class="pill" id="slow-pill"><div class="lab">慢变量背景</div><div class="val" id="slow-val"></div></div>
     <div class="times">×</div>
     <div class="pill" id="fast-pill"><div class="lab">快变量管道</div><div class="val" id="fast-val"></div></div>
-    <div class="tone" id="tone"></div>
   </div>
   <div class="iron" id="iron" hidden></div>
 
   <nav class="tabs" id="tabs">
-    <button type="button" data-tab="watch"><b>01</b>全景流动性<small>Layer 01 超额流动性 → Layer 02 美元管道 → Layer 03 跨资产 → Layer 04 联储与冲击</small></button>
-    <button type="button" data-tab="hist"><b>02</b>流动性风险演化阶段和流动性危机复盘<small>四阶段指标深度复盘 × 独立 Checklist × 历史危机复盘</small></button>
-    <button type="button" data-tab="ai"><b>03</b>AI流动性风险发展情景分析<small>基准读数 × 越线清单 × 盘后核查</small></button>
-    <button type="button" data-tab="q1"><b>04</b>12月—2027Q1流动性跟踪<small>按日期排列 · 11月下旬至 3/31</small></button>
+    <button type="button" data-tab="watch"><b>01</b>全景流动性</button>
+    <button type="button" data-tab="hist"><b>02</b>流动性风险演化阶段和流动性危机复盘</button>
+    <button type="button" data-tab="ai"><b>03</b>AI流动性风险发展情景分析</button>
+    <button type="button" data-tab="q1"><b>04</b>12月—2027Q1流动性跟踪</button>
   </nav>
 
   <section class="panel" id="panel-watch">
@@ -1164,7 +1215,6 @@
     </div>
     <div class="l1">
       <h2 style="margin:0;font-size:16px;">全球超额流动性（六大经济体合成）</h2>
-        <p class="fine">定义：各国真实 M1 同比减去实际 GDP 同比，再按美元 GDP 权重合成六家（美国 + 中国 + 欧元区 + 日本 + 韩国 + 澳大利亚）。阈值 -1.20。</p>
       <div class="seg" id="excess-seg">
         <button type="button" data-ex="oct">2026-10 最新初步值 (5家)</button>
         <button type="button" data-ex="sep">2026-09 六家齐全终值</button>
@@ -1174,7 +1224,45 @@
         <div class="ruler-lab"><span>相对阈值 -1.20 的位置</span><span id="ruler-note"></span></div>
         <div class="ruler" id="ruler"><i id="ruler-now"></i><i id="ruler-line" style="background:#ff5d73"></i></div>
       </div>
-      <p class="fine">成员：美国 + 中国 + 欧元区 + 日本 + 韩国 + 澳大利亚。负值 = 真实 M1 同比低于实际 GDP 同比。阈值 -1.20。</p>
+      <div class="xl-eq">
+        <h3>长周期：超额流动性与美股</h3>
+        <div class="xl-tools">
+          <div class="xl-range" id="xl-range">
+            <button type="button" data-win="all" class="on">全部</button>
+            <button type="button" data-win="120">近10年</button>
+            <button type="button" data-win="60">近5年</button>
+            <button type="button" data-win="36">近3年</button>
+            <label>从<select id="xl-from" aria-label="起始月份"></select></label>
+            <label>到<select id="xl-to" aria-label="结束月份"></select></label>
+          </div>
+          <span id="xl-eq-now">2026-10 · -0.6642</span>
+        </div>
+        <div class="xl-legend" id="xl-legend">
+          <button type="button" data-line="xl" class="on"><i class="xl"></i>超额流动性</button>
+          <button type="button" data-line="spx" class="on"><i class="spx"></i>标普 500</button>
+          <button type="button" data-line="ndx" class="on"><i class="ndx"></i>纳指</button>
+          <button type="button" data-line="th" class="on"><i class="th"></i>阈值 -1.20</button>
+        </div>
+        <div class="xl-phase">
+          <span><i class="flat"></i>震荡走平</span>
+          <span><i class="up"></i>扩张期</span>
+          <span><i class="dn"></i>收缩期</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="xl-eq"></canvas>
+          <div id="xl-eq-tip" class="hist-tip" hidden></div>
+        </div>
+        <div class="fig-note">
+          <span class="fig-note-lab">说明</span>
+          <ol>
+            <li>各国真实 M1 同比减去实际 GDP 同比，再按美元 GDP 权重合成六家：美国、中国、欧元区、日本、韩国、澳大利亚。</li>
+            <li>左轴是这条合成。2026-10 六家齐全为 -0.6642。上面卡片的 -0.5473 是五家初步值。</li>
+            <li>右轴标普 500 与纳指以所选区间首月为 100。点图例可关掉对应的线。</li>
+            <li>红虚线是阈值 -1.20。负值表示真实 M1 同比低于实际 GDP 同比。</li>
+            <li>背景按相邻月份的差额趋势来分。近 3 个月累计差额高于 +0.8 为扩张，低于 -0.8 为收缩，中间为震荡走平。连续两个月才换一段，短于 4 个月的并入旁边更长的一段。这条序列是月度，没有日度差额。</li>
+          </ol>
+        </div>
+      </div>
     </div>
 
     <div class="layer-h">
@@ -1182,13 +1270,6 @@
         <p class="kicker">LAYER 02 // USD KEY LIQUIDITY &amp; BANK PLUMBING</p>
         <h2>美元关键流动性：联储总闸门、银行管道与离岸外溢</h2>
       </div>
-    </div>
-    <div class="scorebox">
-      <div>
-        <div class="fine" style="margin:0;">情景阶段</div>
-        <div class="stage" id="stage-name"></div>
-      </div>
-      <div class="big" id="score-num" hidden></div>
     </div>
     <div class="cols">
       <section class="col">
@@ -1207,30 +1288,74 @@
     <div class="charts">
       <article class="chart-card">
         <h3>短端资金利率期限结构 vs IORB 警戒红线</h3>
-        <div class="meta"><span>对比 SOFR、1M 回购、3M OIS 与 IORB 走廊锚定基准（%）</span><span id="spread-chip"></span></div>
+        <div class="meta"><span id="spread-chip"></span></div>
         <canvas id="term"></canvas>
+        <div class="fig-note">
+          <span class="fig-note-lab">说明</span>
+          <ol>
+            <li>对比 SOFR、1M 回购、3M OIS 与 IORB 走廊锚定基准（%）。</li>
+          </ol>
+        </div>
       </article>
       <article class="chart-card">
         <h3>相对警戒线的百分比，以及 SRF 相对 $40B</h3>
-        <div class="meta"><span>按各自警戒红线归一化（≥100% 代表击穿）</span><span id="spill-chip"></span></div>
+        <div class="meta"><span id="spill-chip"></span></div>
         <canvas id="diff"></canvas>
+        <div class="fig-note">
+          <span class="fig-note-lab">说明</span>
+          <ol>
+            <li>按各自警戒红线归一化，≥100% 代表击穿。</li>
+          </ol>
+        </div>
       </article>
     </div>
 
     <div class="layer-h">
       <div>
         <p class="kicker">LAYER 03 // CROSS-ASSET TRANSMISSION</p>
-        <h2>跨市场资产传导实时映射：美债曲线 → 美元汇率 → 债市、股市波动率与黄金</h2>
-        <p>三条读数：曲线与 MOVE、美元指数与交叉基差、债市 / 股市波动率 / 黄金。</p>
+        <h2>跨市场资产传导实时映射：美债曲线 → 美元汇率 → 纳指、标普 500 与债市波动率</h2>
       </div>
     </div>
     <div class="tx" id="tx"></div>
 
     <div class="layer-h">
       <div>
+        <p class="kicker">LIQUIDITY RISK INDEX</p>
+        <h2>流动性风险指数</h2>
+      </div>
+      <div class="chip" id="home-liq-now">2026-12 · 67</div>
+    </div>
+    <article class="chart-card home-liq">
+      <div class="home-liq-score">
+        <div class="q1-score-lab">流动性风险综合指数</div>
+        <div class="q1-score-n" id="q1-score">—</div>
+        <div class="q1-score-status" id="q1-status">—</div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="home-series-chart"></canvas>
+        <div id="home-liq-tip" class="hist-tip" hidden></div>
+      </div>
+      <div class="liq-marks">
+        <span><i></i><b>2019-09</b> 回购</span>
+        <span><i></i><b>2020-03</b></span>
+        <span><i></i><b>2023-03</b> 银行</span>
+        <span><i></i><b>2026-09</b> AI 冲击</span>
+      </div>
+      <div class="fig-note">
+        <span class="fig-note-lab">说明</span>
+        <ol>
+          <li>准备金从 2021-09 起加入。2026-10 与 2026-11 的月末准备金没有写入这条序列，图上留空。H.4.1 每周三仍有准备金，已记账的月末值接到 2026-09，下一笔是 2026-12 的 $2.92T。</li>
+          <li>2008 年雷曼在 2013-04 之前，这条月度线从 2013-04 起画。</li>
+          <li>2020 年之后波动明显变大。RMP 与 SRF 成为常规工具之后，流动性风险的传导更容易被截断。</li>
+          <li>读数用来标记风险程度，并不表示一定会蔓延成危机。</li>
+        </ol>
+      </div>
+    </article>
+
+    <div class="layer-h">
+      <div>
         <p class="kicker">LAYER 04 // FED POLICY, BOARD COMMUNICATIONS &amp; EXOGENOUS SHOCKS</p>
         <h2>美联储政策与官员发言 · 意外事件冲击维度</h2>
-        <p>自 2026-09-16 起。这一天看板上 Warsh 已以主席身份主持加息，就任日没有单独记账。只列已写下的声明、表决和日程。</p>
       </div>
       <div class="chip">发言与日程记到 2026-12-15</div>
     </div>
@@ -1285,7 +1410,6 @@
       <div class="layer-h">
         <div>
           <h2>美元流动性危机四阶段演化状态机与核心观察因子</h2>
-          <p>点击任意阶段卡片切换对应重点流动性指标长序列、历史分位变化、风险预警状态与独立 Checklist；下方历史流动性危机复盘位置与内容保持独立不变。</p>
         </div>
         <div class="chip amber-chip" id="stage-now"></div>
       </div>
@@ -1311,13 +1435,16 @@
               <button type="button" data-win="24">近2年</button>
             </div>
           </div>
-          <div class="sd-ch-meta">
-            <span id="sd-ch-src"></span>
-            <span id="sd-ch-rule"></span>
-          </div>
           <div class="sd-ch-wrap">
             <canvas id="sd-chart"></canvas>
             <div id="sd-tip" class="hist-tip" hidden></div>
+          </div>
+          <div class="fig-note">
+            <span class="fig-note-lab">说明</span>
+            <ol>
+              <li id="sd-ch-src"></li>
+              <li id="sd-ch-rule"></li>
+            </ol>
           </div>
           <div class="sd-stats" id="sd-stats"></div>
         </article>
@@ -1366,7 +1493,6 @@
       <div>
         <p class="kicker">TRANSMISSION CHAIN</p>
         <h2>六节点传导链</h2>
-        <p>节点按同一套阈值点亮，随上方四阶段切换展示对应阶段的传导越线轮廓。</p>
       </div>
       <div class="chip" id="chain-chip">当前展示：阶段二（实盘基准）</div>
     </div>
@@ -1375,13 +1501,16 @@
     <div id="crisis-replay-sec">
     <div class="layer-h">
       <div>
-        <p class="kicker">HISTORICAL CRISIS REPLAY · CROSS-ASSET</p>
-        <h2>五次流动性冲击：关键时间点与股、债、汇、商、黄金、美元实测表现</h2>
-        <p>日度收盘取自 Yahoo Finance，按起爆前第 10 个交易日（T-10）归一为 100。点击右侧事件、下方表格行、或拖动日期轴，均可查看当日跨资产读数。</p>
+        <p class="kicker" id="replay-kicker">HISTORICAL CRISIS REPLAY · CROSS-ASSET</p>
+        <h2 id="replay-h2">四次流动性冲击：关键时间点与股、债、汇、商、黄金、美元实测表现</h2>
       </div>
     </div>
+    <div class="replay-dom" id="replay-dom"></div>
     <div class="hist-top">
-      <div class="crisis-nav" id="crisis-nav"></div>
+      <div class="replay-sub">
+        <div class="era-nav" id="era-nav" hidden></div>
+        <div class="crisis-nav" id="crisis-nav"></div>
+      </div>
       <div class="hist-modes" id="hist-mode">
         <button type="button" data-mode="xasset">实测日度 · 股债汇商金</button>
         <button type="button" data-mode="equity">实测日度 · 美股三指数</button>
@@ -1395,12 +1524,12 @@
           <div class="pin-legend">
             <span><i class="mk red"></i>突发事件</span>
             <span><i class="mk yellow"></i>因子异动</span>
-            <span><i class="mk green"></i>联储介入</span>
-            <span><i class="mk purple"></i>联储发言</span>
+            <span><i class="mk green"></i>央行/交易所介入</span>
+            <span><i class="mk purple"></i>政策发言</span>
             <button type="button" id="tip-toggle" class="tip-tgl on">浮框标注：开</button>
           </div>
         </div>
-        <div class="meta"><span id="crisis-range"></span><span id="hist-axis-note">T-10 收盘 = 100</span></div>
+        <div class="meta"><span id="crisis-range"></span></div>
         <div class="series-bar" id="series-bar"></div>
         <div class="chart-wrap">
           <canvas id="hist" style="height:365px;cursor:crosshair;"></canvas>
@@ -1411,14 +1540,18 @@
           <input type="range" id="day-slider" min="0" max="10" value="0">
           <span class="ev" id="scrub-ev">拖动滑块、悬停或点击图面查看任意交易日</span>
         </div>
+        <div class="fig-note" id="hist-read">
+          <span class="fig-note-lab">说明</span>
+          <ol id="hist-read-list"></ol>
+        </div>
       </article>
       <div class="pin-col">
         <div class="fbar" id="pin-filter">
           <button type="button" data-kind="all" class="on">全部节点</button>
           <button type="button" data-kind="red"><i class="mk red"></i>突发事件</button>
           <button type="button" data-kind="yellow"><i class="mk yellow"></i>因子异动</button>
-          <button type="button" data-kind="green"><i class="mk green"></i>联储介入</button>
-          <button type="button" data-kind="purple"><i class="mk purple"></i>联储发言</button>
+          <button type="button" data-kind="green"><i class="mk green"></i>央行/交易所介入</button>
+          <button type="button" data-kind="purple"><i class="mk purple"></i>政策发言</button>
         </div>
         <div class="cards" id="pins"></div>
       </div>
@@ -1429,11 +1562,11 @@
     <div class="chart-card" style="margin-top:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">
         <h3 id="matrix-title">关键时间点跨资产对照（相对 T-10 基准日）</h3>
-        <span class="fine" style="margin:0;">点击任意一行在上方图表中定位该日 · 10Y 收益率列显示当日利率与较 T-10 的 bp 变动</span>
+        <span class="fine" style="margin:0;" id="matrix-note">点击任意一行在上方图表中定位该日 · 10Y 收益率列显示当日利率与较 T-10 的 bp 变动</span>
       </div>
       <div class="tbl-wrap">
         <table class="xmatrix">
-          <thead>
+          <thead id="xmatrix-head">
             <tr>
               <th>日期</th><th>事件</th><th>SPX</th><th>NDX</th><th>美债 10Y</th><th>TLT 长债</th><th>DXY 美元</th><th>EUR/USD</th><th>USD/JPY</th><th>GLD 黄金</th><th>WTI 原油</th><th>DBC 商品</th>
             </tr>
@@ -1443,8 +1576,8 @@
       </div>
     </div>
 
-    <div class="chart-card" style="margin-top:12px;">
-      <h3>五次流动性冲击越线与跨资产极值对照</h3>
+    <div class="chart-card" style="margin-top:12px;" id="xasset-compare">
+      <h3>四次流动性冲击越线与跨资产极值对照</h3>
       <p class="fine">美股三指数为窗口内最高收盘到最低收盘；10Y、TLT、DXY、GLD、WTI 为 SPX 最低收盘日相对 T-10 基准日的变动（括号内为窗口极值区间）。</p>
       <div class="tbl-wrap">
         <table>
@@ -1452,7 +1585,7 @@
             <tr><th>危机</th><th>短端</th><th>MOVE</th><th>基差</th><th>CP-OIS</th><th>SPX</th><th>NDX</th><th>DJIA</th><th>10Y / TLT</th><th>DXY 美元</th><th>GLD 黄金</th><th>WTI 原油</th></tr>
           </thead>
           <tbody>
-            <tr>
+            <tr class="replay-hold">
               <td>2008 雷曼</td><td class="bad">LIBOR-OIS 364bp</td><td class="bad">264.6</td><td class="bad">-120bp</td><td class="bad">&gt;300bp</td>
               <td>-42.2%<br>08-28→11-20</td><td>-46.3%<br>08-22→11-20</td><td>-35.5%<br>08-28→11-20</td>
               <td>-72bp / +12.2%<br><span style="color:var(--faint)">10Y 3.14–4.02%</span></td>
@@ -1506,7 +1639,6 @@
           <span class="t3-bar"></span>
           <div>
             <h2>双层流动性 × AI 传导脆弱性监测（实盘基准 2026.12）</h2>
-            <p>慢变量余粮（Layer 01）× 快变量美元管道（Layer 02）× 信用再融资与离岸美元基差四维交叉监控</p>
           </div>
         </div>
         <span class="t3-pill-r">实盘基准：阶段二 · 回购管道技术摩擦（56分）</span>
@@ -1561,7 +1693,6 @@
           <span class="t3-bar"></span>
           <div>
             <h2>四级情景传导沙盘与越线清单</h2>
-            <p>AI CONTAGION SCENARIO SANDBOX · 点击下方情景标签切换对应传导链路与已越线 / 未越线事实对照</p>
           </div>
         </div>
         <span class="t3-pill-c" id="sand-badge"></span>
@@ -1588,7 +1719,6 @@
           <span class="t3-bar"></span>
           <div>
             <h2>盘后三分钟核查 SOP</h2>
-            <p>DAILY 3-MIN POST-MARKET SOP · 勾选进度与盘后备忘自动持久化至本地浏览器</p>
           </div>
         </div>
         <span class="t3-pill-c" id="check-count">0/7</span>
@@ -1615,10 +1745,8 @@
         </div>
         <span class="t3-pill-r">14 个日期 · 11月下旬到 03-31</span>
       </div>
-      <p class="q1-note">上面按阶段长周期线做步进。基线是已经记账的读数；离开基线之后只代表情景。拍卖日和 QRA 以财政部当日公告为准。</p>
       <div class="q1-board" id="q1-board">
         <div class="q1-score">
-          <div class="q1-score-n" id="q1-score">—</div>
           <div class="q1-lamps" id="q1-lamps"></div>
         </div>
         <div class="q1-scenes" id="q1-scenes">
@@ -1845,12 +1973,6 @@
     </div>
   </section>
 
-  <footer>
-    <p class="data-date" id="data-date">数据日期：快变量公开定盘停在 SOFR、EFFR 2026-12-11，ON RRP 与当日 SRF 2026-12-14。2026-12-15 未出新读数。</p>
-    <p class="data-cadence">日频序列在一级来源出数当日更新，H.4.1 在发布日更新。</p>
-    <p>阈值：超额流动性 -1.20，ON RRP $100B，准备金 $2.85T，SRF $40B，MOVE 120，EUR 基差 -30bp，CP-OIS 25bp。阶段二 = SOFR 高于 IORB，或 SRF 单日高于 $40B。阶段三 = MOVE 高于 120 且 EUR 基差低于 -30bp。阶段四 = CP-OIS 高于 25bp 且准备金低于 $2.85T。</p>
-    <p>基准情景输入：SOFR 4.22、ON RRP $8.0B、SRF $41.67B、TGA $845B，阶段二。Tab 04 按八项灯显示击穿、警戒、未过线。公开定盘：SOFR 2026-12-11 为 4.13（IORB 4.15，利差 -2bp），ON RRP 2026-12-14 为 $0.329B，当日 SRF 约 $0.002B。H.4.1 周三水平：TGA $823B，准备金 $3.043T。</p>
-  </footer>
 </div>
 <script>
 const EXCESS = {
@@ -1878,6 +2000,13 @@ const EXCESS = {
     now: -0.7809,
     note: "2026-09 终值 -0.7809 · 距阈值剩余空间 +0.4191"
   }
+};
+
+const XL_EQ = {
+  start: "2015-01",
+  xl: [7.4277,8.6389,7.0626,7.0562,6.3636,6.6627,6.823,7.3912,6.908,6.0213,6.6642,5.178,4.6408,4.2914,5.3686,5.8871,6.64,6.1102,5.623,7.0517,5.9716,6.3448,5.7361,4.6213,5.055,4.1366,5.1133,4.2962,4.9787,4.9063,5.011,4.1911,3.5088,4.0681,3.7281,3.1933,3.1368,2.0095,1.7471,1.645,0.3133,-0.0469,-0.1592,-0.5489,0.3393,-0.0632,-0.5324,1.478,-1.6886,-0.8029,-0.305,-0.2946,0.1357,0.6364,0.8753,1.0704,1.5005,1.5739,1.9226,1.926,0.7717,2.3422,11.765,18.412,17.2257,22.0169,21.6657,21.8948,16.8173,17.1184,17.8119,16.8113,18.4779,16.9683,8.5436,4.5023,3.7695,-3.7624,-3.8128,-3.8217,2.0525,0.8143,-0.069,-0.538,-2.6172,-1.8232,-1.9175,-2.6279,-3.9226,-2.2743,-2.8063,-3.8389,-5.3257,-6.4558,-7.5423,-7.2458,-7.161,-8.1485,-9.7675,-10.7137,-10.6591,-10.6934,-11.1955,-11.6955,-11.0181,-13.3256,-12.5974,-12.0942,-8.1209,-9.1284,-7.7871,-7.5648,-7.9563,-7.5404,-7.6316,-6.9496,-6.2671,-5.3543,-4.1148,-3.1718,-1.6776,-1.3298,-0.8228,-0.282,-0.073,-0.0706,0.0754,-0.1599,-0.1526,1.8154,-0.2539,0.2305,0.5305,0.9772,0.1995,-0.1974,0.1245,0.0154,-0.069,-0.1619,-0.7809,-0.6642],
+  spx: [1994.99,2104.5,2067.89,2085.51,2107.39,2063.11,2103.84,1972.18,1920.03,2079.36,2080.41,2043.94,1940.24,1932.23,2059.74,2065.3,2096.95,2098.86,2173.6,2170.95,2168.27,2126.15,2198.81,2238.83,2278.87,2363.64,2362.72,2384.2,2411.8,2423.41,2470.3,2471.65,2519.36,2575.26,2647.58,2673.61,2823.81,2713.83,2640.87,2648.05,2705.27,2718.37,2816.29,2901.52,2913.98,2711.74,2760.17,2506.85,2704.1,2784.49,2834.4,2945.83,2752.06,2941.76,2980.38,2926.46,2976.74,3037.56,3140.98,3230.78,3225.52,2954.22,2584.59,2912.43,3044.31,3100.29,3271.12,3500.31,3363,3269.96,3621.63,3756.07,3714.24,3811.15,3972.89,4181.17,4204.11,4297.5,4395.26,4522.68,4307.54,4605.38,4567,4766.18,4515.55,4373.94,4530.41,4131.93,4132.15,3785.38,4130.29,3955,3585.62,3871.98,4080.11,3839.5,4076.6,3970.15,4109.31,4169.48,4179.83,4450.38,4588.96,4507.66,4288.05,4193.8,4567.8,4769.83,4845.65,5096.27,5254.35,5035.69,5277.51,5460.48,5522.3,5648.4,5762.48,5705.45,6032.38,5881.63,6040.53,5954.5,5611.85,5569.06,5911.69,6204.95,6339.39,6460.26,6688.46,6840.2,6849.09,6845.5,6939.03,6878.88,6528.52,7209.01,7580.06,7499.36,7489.72,7686.14,7651.54,7580.07],
+  ndx: [4148.43,4440.67,4333.69,4414.25,4508.25,4396.76,4588.91,4274.58,4181.06,4648.83,4664.51,4593.27,4279.17,4201.12,4483.66,4341.3,4523.89,4417.7,4730.23,4771.05,4875.7,4801.27,4810.81,4863.62,5116.77,5330.31,5436.23,5583.53,5788.8,5646.92,5880.33,5988.6,5979.3,6248.56,6365.56,6396.42,6949.99,6854.42,6581.13,6605.57,6967.73,7040.8,7231.98,7654.55,7627.65,6967.1,6949.01,6329.97,6906.84,7097.53,7378.77,7781.46,7127.96,7671.08,7848.78,7691,7749.45,8083.83,8403.68,8733.07,8991.51,8461.83,7813.5,9000.51,9555.53,10156.85,10905.88,12110.7,11418.06,11052.95,12268.32,12888.28,12925.38,12909.44,13091.44,13860.76,13686.51,14554.8,14959.9,15582.51,14689.62,15850.47,16135.92,16320.08,14930.05,14237.81,14838.49,12854.8,12642.1,11503.72,12947.97,12272.03,10971.22,11405.57,12030.06,10939.76,12101.93,12042.12,13181.35,13245.99,14254.09,15179.21,15757,15501.07,14715.24,14409.78,15947.87,16825.93,17137.24,18043.85,18254.69,17440.69,18536.65,19682.87,19362.43,19574.64,20060.69,19890.42,20930.37,21012.17,21478.05,20884.41,19278.45,19571.02,21340.99,22679.01,23218.12,23415.42,24679.99,25858.13,25434.89,25249.85,25552.39,24960.04,23740.19,27452.12,30333.18,30276.35,28274.2,29456.97,30408.5,28384.85]
 };
 
 const SC = {
@@ -1911,11 +2040,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"2s10s +18bp", line:"MOVE 106.5，低于 120", body:"2s10s +18bp。MOVE 106.5。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 未破 -30bp", line:"DXY 105.6 · EUR/USD -18bp · USD/JPY -31bp", body:"EUR 基差 -18bp，高于 -30bp。JPY 基差 -31bp，低于 -30bp。"},
-      {idx:"03 · 债市 / 波动率 / 黄金", h:"2026-12-14 记账", line:"10Y 已过 4.80% · VIX 已过 20", eq:[
-        {n:"债市 10Y", v:"4.86%", tone:"bad"},
-        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
-        {n:"黄金 GLD", v:"335.36", tone:""}
-      ], body:"10Y 4.86%，已过 4.80%。VIX 24.61，已过 20，未过 30。GLD 335.36。三项都是 2026-12-14 记账。"}
+      {idx:"03 · 纳指 / 标普 500 / 债市波动率", h:"2026-12-15 收盘", line:"MOVE 94.2 · 2026-12-14 · 未过 100", eq:[
+        {n:"纳指", v:"25728.5", tone:""},
+        {n:"标普 500", v:"6893.5", tone:""},
+        {n:"债市波动率", v:"94.2", tone:""}
+      ], body:"纳指（NDX）25728.5，标普 500 6893.5，都是 2026-12-15 收盘，来源 Yahoo Finance。债市波动率是 MOVE 94.2，仍是 2026-12-14 记账，未过 100。"}
     ]
   },
   repo: {
@@ -1949,11 +2078,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"SOFR 4.48%，高于 IORB 33bp", line:"MOVE 118.5，低于 120", body:"SOFR 4.48%。MOVE 118.5。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 未破 -30bp", line:"DXY 107.2 · EUR/USD -28bp · USD/JPY -45bp", body:"EUR 基差 -28bp，高于 -30bp。JPY 基差 -45bp，低于 -30bp。"},
-      {idx:"03 · 债市 / 波动率 / 黄金", h:"仍用 12-14 记账", line:"情景没有另给这三项", eq:[
-        {n:"债市 10Y", v:"4.86%", tone:"bad"},
-        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
-        {n:"黄金 GLD", v:"335.36", tone:""}
-      ], body:"10Y 4.86%，VIX 24.61，GLD 335.36。这三项沿用 2026-12-14 记账。"}
+      {idx:"03 · 纳指 / 标普 500 / 债市波动率", h:"仍用记账", line:"情景没有另给这三项", eq:[
+        {n:"纳指", v:"25728.5", tone:""},
+        {n:"标普 500", v:"6893.5", tone:""},
+        {n:"债市波动率", v:"94.2", tone:""}
+      ], body:"纳指 25728.5，标普 500 6893.5，沿用 2026-12-15 收盘。债市波动率 MOVE 94.2，沿用 2026-12-14 记账。"}
     ]
   },
   basis: {
@@ -1987,11 +2116,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"MOVE 148.0，高于 120", line:"SOFR 4.85%，高于 IORB 70bp", body:"MOVE 148.0。SOFR 4.85%。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 低于 -30bp", line:"DXY 109.5 · EUR/USD -58bp", body:"EUR 基差 -58bp，低于 -30bp。"},
-      {idx:"03 · 债市 / 波动率 / 黄金", h:"仍用 12-14 记账", line:"情景没有另给这三项", eq:[
-        {n:"债市 10Y", v:"4.86%", tone:"bad"},
-        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
-        {n:"黄金 GLD", v:"335.36", tone:""}
-      ], body:"10Y 4.86%，VIX 24.61，GLD 335.36。这三项沿用 2026-12-14 记账。"}
+      {idx:"03 · 纳指 / 标普 500 / 债市波动率", h:"仍用记账", line:"情景没有另给这三项", eq:[
+        {n:"纳指", v:"25728.5", tone:""},
+        {n:"标普 500", v:"6893.5", tone:""},
+        {n:"债市波动率", v:"94.2", tone:""}
+      ], body:"纳指 25728.5，标普 500 6893.5，沿用 2026-12-15 收盘。债市波动率 MOVE 94.2，沿用 2026-12-14 记账。"}
     ]
   },
   qe: {
@@ -2025,11 +2154,11 @@ const SC = {
     tx:[
       {idx:"01 · 曲线与 MOVE", h:"MOVE 175.0，高于 120", line:"3M OIS 3.46%，低于 IORB 69bp", body:"MOVE 175.0。CP-OIS 62bp，高于 25bp。3M OIS 3.46%。"},
       {idx:"02 · 美元与交叉基差", h:"EUR 低于 -30bp", line:"DXY 108.0 · EUR/USD -85bp", body:"EUR 基差 -85bp，低于 -30bp。"},
-      {idx:"03 · 债市 / 波动率 / 黄金", h:"仍用 12-14 记账", line:"情景没有另给这三项", eq:[
-        {n:"债市 10Y", v:"4.86%", tone:"bad"},
-        {n:"股市波动率 VIX", v:"24.61", tone:"warn"},
-        {n:"黄金 GLD", v:"335.36", tone:""}
-      ], body:"10Y 4.86%，VIX 24.61，GLD 335.36。这三项沿用 2026-12-14 记账。"}
+      {idx:"03 · 纳指 / 标普 500 / 债市波动率", h:"仍用记账", line:"情景没有另给这三项", eq:[
+        {n:"纳指", v:"25728.5", tone:""},
+        {n:"标普 500", v:"6893.5", tone:""},
+        {n:"债市波动率", v:"94.2", tone:""}
+      ], body:"纳指 25728.5，标普 500 6893.5，沿用 2026-12-15 收盘。债市波动率 MOVE 94.2，沿用 2026-12-14 记账。"}
     ]
   }
 };
@@ -2098,12 +2227,199 @@ const SERIES_DEF = [
   {k:"jpy", name:"USD/JPY", color:"#94a3b8", def:false}
 ];
 
+const REPLAY_DATA = {"b2008":{"d":["2008-08-28","2008-08-29","2008-09-02","2008-09-03","2008-09-04","2008-09-05","2008-09-08","2008-09-09","2008-09-10","2008-09-11","2008-09-12","2008-09-15","2008-09-16","2008-09-17","2008-09-18","2008-09-19","2008-09-22","2008-09-23","2008-09-24","2008-09-25","2008-09-26","2008-09-29","2008-09-30","2008-10-01","2008-10-02","2008-10-03","2008-10-06","2008-10-07","2008-10-08","2008-10-09","2008-10-10","2008-10-13","2008-10-14","2008-10-15","2008-10-16","2008-10-17","2008-10-20","2008-10-21","2008-10-22","2008-10-23","2008-10-24","2008-10-27","2008-10-28","2008-10-29","2008-10-30","2008-10-31","2008-11-03","2008-11-04","2008-11-05","2008-11-06","2008-11-07","2008-11-10","2008-11-11","2008-11-12","2008-11-13","2008-11-14","2008-11-17","2008-11-18","2008-11-19","2008-11-20"],"tnx":[3.795,3.813,3.746,3.697,3.643,3.66,3.665,3.596,3.641,3.622,3.73,3.483,3.491,3.41,3.437,3.769,3.826,3.841,3.771,3.862,3.827,3.632,3.827,3.768,3.646,3.644,3.426,3.506,3.715,3.834,3.861,3.861,4.023,4.011,3.936,3.938,3.886,3.703,3.618,3.534,3.697,3.729,3.82,3.874,3.939,3.97,3.904,3.765,3.694,3.707,3.78,3.76,3.755,3.665,3.818,3.75,3.684,3.535,3.391,3.144],"tyx":[4.389,4.412,4.362,4.318,4.281,4.276,4.269,4.192,4.225,4.214,4.326,4.152,4.095,4.081,4.113,4.366,4.407,4.434,4.378,4.414,4.357,4.161,4.305,4.248,4.154,4.123,3.942,4.027,4.063,4.12,4.137,4.137,4.26,4.248,4.227,4.312,4.284,4.194,4.088,3.969,4.087,4.105,4.172,4.238,4.284,4.369,4.321,4.222,4.154,4.2,4.261,4.214,4.208,4.19,4.333,4.23,4.206,4.144,3.972,3.699],"sp":[110,112,112,114,116,116,113,119,120,124,136,179,204,303,297,224,191,240,298,302,290,292,315,331,359,383,375,351,385,417,458,null,430,433,405,362,282,274,251,258,266,267,270,281,279,259,237,223,212,208,199,194,null,195,194,210,212,210,210,212],"tlt":[94.26,93.84,94.37,94.77,95.53,95.48,95.88,96.83,96.23,96.18,94.94,98.02,98.0,98.49,97.05,93.97,93.96,93.6,94.01,93.82,94.5,97.25,94.88,95.78,96.55,97.4,99.17,98.87,97.45,96.63,95.95,94.72,94.11,95.01,94.52,93.87,94.62,95.12,97.05,97.77,96.73,96.8,95.39,94.91,94.05,92.83,92.71,94.45,95.57,94.88,94.26,94.72,95.0,95.61,93.32,95.17,95.59,96.82,99.3,104.43],"move":[103.0,103.0,102.4,105.9,115.2,111.8,116.3,123.8,123.7,126.1,125.4,160.3,168.4,162.0,163.5,162.3,158.1,159.5,163.8,176.3,183.6,201.0,208.5,200.5,206.7,204.8,217.3,221.1,239.8,250.1,264.6,null,230.4,220.5,218.9,207.3,191.6,192.9,203.8,229.7,239.4,237.0,229.9,217.2,209.4,207.2,204.6,203.0,217.5,189.0,178.1,173.2,173.2,173.2,181.4,189.5,188.4,191.6,192.0,211.6],"dxy":[77.15,77.38,78.06,78.09,78.61,78.93,79.59,79.25,79.85,80.15,78.97,78.91,79.07,78.1,78.02,77.68,76.15,76.47,76.79,76.99,76.95,77.47,79.45,79.46,80.44,80.31,81.68,80.97,80.91,81.16,83.0,81.88,81.36,82.05,82.46,82.41,83.1,83.99,85.37,85.36,86.44,86.93,87.03,85.07,84.56,85.63,86.35,84.78,84.61,85.89,85.91,85.91,87.07,87.47,86.94,86.36,86.81,87.37,87.31,87.97],"eur":[1.4714,1.4671,1.4516,1.4486,1.4265,1.4275,null,1.4148,1.3984,1.3996,1.424,1.4269,1.4135,1.4329,1.4305,1.4418,1.4796,1.4693,1.4633,1.4642,1.4599,1.4393,1.4096,1.4016,1.3808,1.3785,1.3505,1.3588,null,1.3598,1.3398,1.3622,1.3618,1.3444,1.349,1.3423,1.3313,1.3061,1.2817,1.2945,1.263,1.2465,1.2809,1.2959,1.2868,1.2702,1.2618,1.2984,1.2918,1.2695,1.2714,1.2748,1.2516,1.2459,1.2789,1.2597,1.2644,1.2637,1.2505,1.2439],"jpy":[109.42,108.79,108.65,108.35,106.73,107.68,108.11,107.28,107.72,106.98,107.94,104.251,105.52,104.319,105.5,107.42,105.56,105.719,106.08,106.32,106.05,103.843,106.07,105.94,105.21,105.3,101.88,101.46,null,99.51,101.1,102.28,101.96,99.72,101.24,101.65,101.97,100.327,97.86,97.478,94.27,93.194,98.2,97.52,98.79,98.44,99.0,99.733,98.22,97.276,98.09,97.97,97.291,94.8,97.57,97.02,96.41,96.746,96.003,94.05],"gbp":[1.8298,1.8218,1.7817,1.7733,1.7614,1.7686,1.7617,1.7623,1.7529,1.7556,1.7923,1.7958,1.7836,1.815,1.8154,1.8309,1.858,1.8555,1.8495,1.8404,1.8403,1.8011,1.7821,1.7699,1.7645,1.772,1.7431,1.7455,1.7275,1.7086,1.704,1.7443,1.7418,1.7184,1.7343,1.7302,1.7131,1.6674,1.6201,1.6227,1.5915,1.5539,1.609,1.6372,1.6371,1.6073,1.5771,1.5937,1.5845,1.5583,1.5651,1.5636,1.5384,1.4915,1.4907,1.4753,1.4995,1.496,1.497,1.4738]},"b2011":{"d":["2011-10-24","2011-10-25","2011-10-26","2011-10-27","2011-10-28","2011-10-31","2011-11-01","2011-11-02","2011-11-03","2011-11-04","2011-11-07","2011-11-08","2011-11-09","2011-11-10","2011-11-11","2011-11-14","2011-11-15","2011-11-16","2011-11-17","2011-11-18","2011-11-21","2011-11-22","2011-11-23","2011-11-25","2011-11-28","2011-11-29","2011-11-30","2011-12-01","2011-12-02","2011-12-05","2011-12-06","2011-12-07","2011-12-08","2011-12-09","2011-12-12","2011-12-13","2011-12-14","2011-12-15","2011-12-16","2011-12-19","2011-12-20"],"tnx":[2.234,2.128,2.203,2.395,2.306,2.175,2.001,2.006,2.066,2.05,1.994,2.065,1.955,2.056,2.056,2.043,2.057,2.024,1.958,2.012,1.962,1.939,1.879,1.967,1.958,1.996,2.068,2.117,2.042,2.054,2.093,2.017,1.972,2.052,2.009,1.962,1.901,1.913,1.854,1.813,1.925],"tyx":[3.278,3.144,3.224,3.446,3.352,3.199,3.012,3.038,3.119,3.104,3.035,3.125,3.016,3.111,3.11,3.092,3.097,3.055,2.975,2.996,2.945,2.91,2.823,2.922,2.911,2.956,3.062,3.135,3.036,3.042,3.107,3.043,2.997,3.1,3.046,2.999,2.905,2.926,2.855,2.801,2.927],"sp":[40,41,40,41,42,42,42,42,42,43,43,43,44,44,null,45,46,46,46,48,48,48,49,50,49,51,52,52,51,52,53,52,53,53,53,54,55,56,56,56,56],"tlt":[113.32,116.2,114.17,110.3,111.46,115.88,119.45,117.96,116.34,116.48,117.22,115.72,118.12,116.36,115.65,117.51,117.35,118.42,119.37,119.34,120.05,121.39,122.58,120.8,120.74,119.75,117.88,117.0,118.64,118.4,117.27,117.69,119.16,116.71,118.01,119.11,121.36,120.91,122.32,123.87,120.78],"move":[103.6,102.1,105.2,108.1,107.4,107.2,116.0,111.9,109.2,106.6,106.3,105.6,111.8,113.7,null,113.1,108.6,106.1,111.7,109.8,107.5,103.6,104.7,102.3,102.8,103.1,99.7,100.8,98.6,94.0,93.0,94.3,95.0,99.9,95.8,90.3,91.7,87.2,89.4,87.6,92.3],"dxy":[76.02,76.25,76.2,74.87,75.09,76.17,77.26,77.01,76.67,76.91,76.96,76.67,77.93,77.64,76.94,77.56,77.88,78.16,78.29,78.02,78.3,78.23,79.0,79.61,79.29,79.0,78.39,78.32,78.63,78.61,78.51,78.48,78.81,78.63,79.57,80.25,80.53,80.24,80.25,80.25,79.88],"eur":[1.3848,1.3922,1.3905,1.3877,1.4174,1.414,1.386,1.3656,1.369,1.383,1.3789,1.376,1.3826,1.3527,1.361,1.3787,1.3624,1.3507,1.3441,1.3458,1.353,1.3484,1.3522,1.3331,1.3313,1.3317,1.3324,1.3444,1.3467,1.3419,1.3387,1.3412,1.3404,1.3345,1.3372,1.3171,1.3019,1.2988,1.303,1.3037,1.3008],"jpy":[76.21,76.132,76.109,76.184,75.93,75.74,78.308,78.306,78.139,78.053,78.13,78.077,77.708,77.758,77.652,77.156,77.079,77.06,77.061,76.958,76.839,76.9,76.97,77.166,77.667,78.081,77.96,77.583,77.75,78.08,77.812,77.75,77.673,77.68,77.612,77.939,77.961,78.108,77.84,77.81,78.01],"gbp":[1.5943,1.5997,1.5998,1.596,1.6088,1.6112,1.608,1.594,1.5912,1.6037,1.6033,1.6062,1.6099,1.5915,1.5942,1.6077,1.59,1.5806,1.5708,1.5752,1.5777,1.5639,1.5649,1.5477,1.549,1.5501,1.5598,1.5707,1.5683,1.561,1.5643,1.5607,1.57,1.5638,1.5654,1.5581,1.548,1.5475,1.5523,1.5525,1.551]},"b2013":{"d":["2013-05-01","2013-05-02","2013-05-03","2013-05-06","2013-05-07","2013-05-08","2013-05-09","2013-05-10","2013-05-13","2013-05-14","2013-05-15","2013-05-16","2013-05-17","2013-05-20","2013-05-21","2013-05-22","2013-05-23","2013-05-24","2013-05-28","2013-05-29","2013-05-30","2013-05-31","2013-06-03","2013-06-04","2013-06-05","2013-06-06","2013-06-07","2013-06-10","2013-06-11","2013-06-12","2013-06-13","2013-06-14","2013-06-17","2013-06-18","2013-06-19","2013-06-20","2013-06-21","2013-06-24","2013-06-25","2013-06-26","2013-06-27","2013-06-28","2013-07-01","2013-07-02","2013-07-03","2013-07-05","2013-07-08","2013-07-09","2013-07-10"],"tnx":[1.639,1.631,1.752,1.771,1.783,1.76,1.813,1.9,1.923,1.952,1.943,1.865,1.949,1.965,1.944,2.026,2.023,2.011,2.135,2.124,2.124,2.164,2.134,2.137,2.1,2.075,2.161,2.215,2.195,2.23,2.174,2.126,2.171,2.182,2.311,2.419,2.514,2.548,2.589,2.539,2.483,2.478,2.49,2.469,2.501,2.715,2.645,2.63,2.68],"tyx":[2.84,2.828,2.966,2.986,3.002,2.978,2.997,3.104,3.129,3.163,3.159,3.086,3.165,3.174,3.149,3.209,3.197,3.175,3.29,3.272,3.287,3.308,3.276,3.297,3.26,3.232,3.324,3.37,3.334,3.375,3.326,3.297,3.348,3.342,3.414,3.514,3.567,3.559,3.612,3.574,3.547,3.498,3.489,3.469,3.497,3.677,3.643,3.654,3.688],"sp":[21,22,23,null,24,24,24,24,23,22,23,24,23,22,23,23,22,23,22,23,23,24,22,23,22,22,24,22,22,22,22,22,22,22,22,22,22,22,22,22,21,23,23,24,22,23,22,23,23],"tlt":[124.01,123.85,120.93,120.63,120.16,120.35,120.04,118.75,117.84,116.56,117.34,118.56,117.06,116.92,117.84,116.09,116.64,116.8,113.84,115.12,114.84,114.45,114.78,113.72,115.29,115.22,113.16,112.62,113.96,112.33,114.09,113.82,113.22,113.28,112.11,110.27,108.4,108.85,107.88,108.58,109.69,110.44,110.41,110.34,110.01,106.26,107.29,107.4,106.56],"move":[49.0,49.0,null,49.49,49.49,49.49,48.87,55.32,56.51,57.74,null,null,61.3,60.5,59.8,65.4,68.2,65.1,75.5,81.2,77.4,80.0,79.2,82.8,83.6,84.7,81.5,84.7,82.3,81.9,82.4,78.5,78.5,81.0,86.9,96.0,103.7,111.0,108.4,103.5,97.1,99.8,101.3,null,109.3,117.9,107.8,99.5,99.0],"dxy":[81.64,82.21,82.1,82.32,82.3,81.9,82.79,83.14,83.26,83.57,83.83,83.77,84.28,83.81,83.86,84.25,83.8,83.7,84.14,83.64,83.01,83.38,82.68,82.77,82.57,81.52,81.69,81.65,81.06,80.96,80.62,80.67,80.57,80.62,81.43,81.84,82.32,82.43,82.58,82.95,82.91,83.17,82.98,83.54,83.23,84.42,84.2,84.58,84.04],"eur":[1.3168,1.3182,1.3065,1.3123,1.307,1.3077,1.3161,1.3034,1.2965,1.2988,1.2937,1.2882,1.2883,1.2836,1.2891,1.2919,1.2842,1.2925,1.2934,1.2846,1.2948,1.3044,1.2996,1.3073,1.3073,1.3093,1.3246,1.3224,1.3224,1.3224,1.334,1.3368,1.3349,1.3363,1.339,1.3292,1.3236,1.3105,1.3132,1.308,1.3013,1.3036,1.3014,1.3068,1.2979,1.2908,1.2829,1.2871,1.2782],"jpy":[97.269,97.132,97.946,99.1,99.344,98.776,98.878,100.765,101.923,101.667,102.21,102.258,102.135,102.701,102.166,102.442,103.176,102.41,101.105,102.446,100.916,101.1,100.476,99.738,100.25,98.952,97.327,98.238,98.849,96.102,95.929,95.494,94.242,94.68,95.517,96.59,97.141,98.423,97.531,98.147,97.77,98.476,99.38,99.657,100.733,100.22,101.386,100.85,101.153],"gbp":[1.5538,1.5572,1.5537,1.5579,1.5538,1.548,1.5543,1.5446,1.5342,1.5309,1.5227,1.524,1.5277,1.5181,1.5262,1.516,1.5035,1.5095,1.5109,1.5026,1.5131,1.5229,1.5209,1.5321,1.5304,1.5403,1.5603,1.5531,1.5531,1.5531,1.5681,1.5714,1.5723,1.5718,1.5637,1.5483,1.5517,1.5389,1.5447,1.5417,1.5326,1.5258,1.5205,1.5217,1.5153,1.5039,1.4879,1.4954,1.4861]},"b2016":{"d":["2016-09-26","2016-09-27","2016-09-28","2016-09-29","2016-09-30","2016-10-03","2016-10-04","2016-10-05","2016-10-06","2016-10-07","2016-10-10","2016-10-11","2016-10-12","2016-10-13","2016-10-14","2016-10-17","2016-10-18","2016-10-19","2016-10-20","2016-10-21","2016-10-24","2016-10-25","2016-10-26","2016-10-27","2016-10-28","2016-10-31","2016-11-01","2016-11-02","2016-11-03","2016-11-04","2016-11-07","2016-11-08","2016-11-09","2016-11-10","2016-11-11","2016-11-14","2016-11-15","2016-11-16","2016-11-17","2016-11-18","2016-11-21","2016-11-22","2016-11-23","2016-11-25","2016-11-28","2016-11-29","2016-11-30","2016-12-01","2016-12-02","2016-12-05","2016-12-06","2016-12-07","2016-12-08","2016-12-09","2016-12-12","2016-12-13","2016-12-14","2016-12-15","2016-12-16","2016-12-19","2016-12-20"],"tnx":[1.589,1.556,1.567,1.557,1.608,1.622,1.683,1.716,1.742,1.736,1.723,1.759,1.778,1.738,1.794,1.766,1.749,1.752,1.747,1.74,1.763,1.758,1.79,1.843,1.845,1.834,1.82,1.799,1.812,1.783,1.828,1.862,2.072,2.117,null,2.222,2.238,2.223,2.276,2.335,2.339,2.321,2.357,2.372,2.32,2.302,2.368,2.441,2.39,2.387,2.396,2.347,2.387,2.464,2.479,2.481,2.525,2.58,2.597,2.542,2.568],"tyx":[2.326,2.279,2.288,2.275,2.336,2.335,2.406,2.436,2.46,2.468,2.455,2.493,2.508,2.474,2.555,2.523,2.512,2.516,2.499,2.492,2.516,2.501,2.536,2.601,2.616,2.589,2.571,2.563,2.6,2.571,2.602,2.626,2.882,2.928,null,2.982,2.973,2.926,2.986,3.016,3.013,3.009,3.023,3.022,2.983,2.95,3.017,3.095,3.061,3.056,3.082,3.029,3.085,3.154,3.162,3.147,3.149,3.145,3.184,3.121,3.151],"sp":[60,59,57,59,57,54,53,55,55,56,null,53,52,59,57,54,54,54,54,55,55,55,56,60,60,54,53,52,51,51,48,45,45,43,null,37,41,45,48,49,46,44,43,46,46,45,45,47,47,46,46,44,45,43,45,42,43,49,50,47,48],"tlt":[137.69,138.7,138.4,138.75,137.51,136.81,135.21,134.58,133.83,133.92,133.13,132.83,132.96,133.46,131.59,132.43,132.86,132.97,133.11,133.31,132.73,133.08,132.18,130.74,130.45,131.25,131.01,131.58,130.57,131.74,130.62,130.09,124.57,122.73,122.04,121.31,121.91,123.01,121.2,120.85,121.15,121.11,120.64,120.82,121.71,122.22,120.24,118.73,119.6,119.47,119.38,120.4,118.98,117.5,117.72,118.14,116.82,117.41,117.14,118.4,117.81],"move":[58.85,59.23,57.62,58.85,60.56,60.43,62.08,62.57,64.29,62.84,null,null,63.95,null,64.98,64.42,63.18,61.64,59.62,57.09,null,57.41,59.51,null,64.38,65.47,67.76,69.25,72.57,74.61,null,68.47,76.33,82.57,null,89.22,84.12,80.12,77.54,81.65,80.58,76.46,78.64,79.69,78.74,77.3,80.96,86.63,82.06,79.84,76.57,73.44,73.11,75.55,76.39,75.36,75.84,78.61,78.22,75.24,75.46],"dxy":[95.31,95.44,95.43,95.54,95.46,95.75,96.12,96.13,96.66,96.52,null,97.7,97.97,97.52,98.02,97.89,97.9,97.87,98.32,98.7,98.67,98.72,98.63,98.89,98.35,98.45,97.7,97.4,97.16,97.07,97.78,97.86,98.5,98.79,null,100.11,100.19,100.41,100.89,101.21,101.05,101.04,101.7,101.49,101.33,100.93,101.5,101.04,100.77,100.14,100.49,100.23,101.07,101.57,100.96,101.03,102.0,103.13,102.95,103.14,103.29],"eur":[1.1239,1.125,1.122,1.1225,1.122,1.1235,1.121,1.1211,1.1208,1.1145,1.1197,1.1141,1.1062,1.1012,1.105,1.0968,1.1016,1.0977,1.0975,1.093,1.0883,1.0875,1.0887,1.0912,1.09,1.0985,1.0973,1.1057,1.1098,1.1102,1.1101,1.1052,1.1019,1.0921,1.089,1.0825,1.075,1.0727,1.0707,1.0623,1.0584,1.0639,1.0634,1.0562,1.0612,1.0621,1.0648,1.0592,1.0663,1.0582,1.0757,1.072,1.0762,1.0621,1.0547,1.0642,1.0629,1.0514,1.0419,1.045,1.0406],"jpy":[100.889,100.359,100.468,100.935,101.199,101.563,101.817,102.88,103.46,103.765,103.018,103.697,103.342,104.304,103.722,104.039,103.851,103.865,103.391,104.109,103.917,104.321,104.154,104.563,105.209,104.565,104.82,104.092,103.378,103.052,104.195,104.438,105.03,105.853,106.856,106.871,108.202,109.038,108.785,110.256,110.973,110.65,111.006,113.292,112.652,111.69,112.47,114.694,113.909,113.505,113.863,114.052,113.713,114.075,115.412,115.002,115.224,117.211,118.241,117.791,117.037],"gbp":[1.2979,1.2969,1.3012,1.304,1.2963,1.2932,1.2849,1.2732,1.2755,1.2402,1.2435,1.2341,1.2279,1.2188,1.2222,1.2183,1.2219,1.2305,1.229,1.2256,1.2219,1.2217,1.2176,1.2235,1.2171,1.2216,1.2237,1.2239,1.2305,1.2469,1.2489,1.2399,1.2389,1.2421,1.2553,1.2574,1.252,1.2456,1.2442,1.241,1.2324,1.2494,1.2424,1.2453,1.2481,1.2412,1.2492,1.2517,1.259,1.2668,1.2728,1.2671,1.2628,1.2585,1.2598,1.2676,1.2663,1.2538,1.2424,1.2489,1.239]},"b2019":{"d":["2019-09-03","2019-09-04","2019-09-05","2019-09-06","2019-09-09","2019-09-10","2019-09-11","2019-09-12","2019-09-13","2019-09-16","2019-09-17","2019-09-18","2019-09-19","2019-09-20","2019-09-23","2019-09-24","2019-09-25","2019-09-26","2019-09-27","2019-09-30","2019-10-01","2019-10-02","2019-10-03","2019-10-04","2019-10-07","2019-10-08","2019-10-09","2019-10-10","2019-10-11","2019-10-14","2019-10-15","2019-10-16","2019-10-17","2019-10-18"],"tnx":[1.466,1.459,1.565,1.55,1.622,1.702,1.733,1.791,1.903,1.841,1.812,1.786,1.774,1.755,1.708,1.635,1.732,1.685,1.675,1.675,1.644,1.596,1.536,1.515,1.553,1.537,1.589,1.658,1.752,1.733,1.771,1.748,1.757,1.747],"tyx":[1.949,1.956,2.054,2.02,2.098,2.182,2.208,2.264,2.378,2.308,2.28,2.236,2.213,2.199,2.154,2.095,2.184,2.128,2.124,2.121,2.105,2.086,2.038,2.015,2.045,2.041,2.087,2.152,2.215,2.197,2.233,2.233,2.243,2.246],"sp":[7,11,11,5,2,4,5,10,10,33,315,45,15,6,5,16,21,5,2,55,8,5,4,2,3,5,5,5,5,null,20,25,15,8],"tlt":[147.21,147.43,144.76,145.79,143.2,140.69,140.44,139.52,136.54,138.28,139.03,139.62,140.04,141.89,141.86,143.57,141.47,142.38,142.73,143.08,143.26,143.61,144.92,145.99,144.78,145.17,144.35,142.2,140.44,141.46,139.75,139.92,139.58,139.58],"move":[85.27,81.6,79.92,78.82,76.44,76.78,76.7,77.57,85.53,85.95,84.76,79.66,78.14,80.07,81.01,83.07,80.22,79.87,79.97,77.2,85.61,89.39,87.94,83.15,81.86,80.47,79.31,80.14,79.86,null,80.06,77.94,77.61,78.35],"dxy":[98.95,98.45,98.41,98.39,98.28,98.33,98.65,98.31,98.26,98.65,98.26,98.6,98.27,98.51,98.6,98.34,99.04,99.21,99.11,99.38,99.13,99.04,98.86,98.81,98.99,99.14,99.12,98.71,98.3,98.45,98.29,98.01,97.61,97.28],"eur":[1.0969,1.0975,1.1035,1.1036,1.1021,1.1048,1.105,1.1013,1.1058,1.1083,1.1006,1.1075,1.1031,1.1049,1.1019,1.0994,1.1017,1.0953,1.0923,1.0943,1.09,1.0935,1.0964,1.0975,1.0987,1.0972,1.096,1.0988,1.1011,1.103,1.1029,1.1035,1.1075,1.1127],"jpy":[106.193,105.861,106.325,107.072,106.945,107.337,107.6,108.021,108.176,107.765,108.161,108.087,108.425,108.041,107.652,107.614,107.163,107.692,107.756,107.944,108.069,107.737,107.163,106.826,106.764,107.251,106.961,107.178,107.88,108.459,108.388,108.817,108.677,108.581],"gbp":[1.2067,1.209,1.2249,1.2324,1.2283,1.2345,1.2355,1.2335,1.2329,1.2497,1.2429,1.2503,1.2471,1.2525,1.2472,1.2435,1.2486,1.236,1.2332,1.2293,1.229,1.2292,1.2304,1.2342,1.2334,1.2288,1.222,1.2213,1.2433,1.2619,1.2612,1.2761,1.2824,1.2869]},"b2020":{"d":["2020-02-19","2020-02-20","2020-02-21","2020-02-24","2020-02-25","2020-02-26","2020-02-27","2020-02-28","2020-03-02","2020-03-03","2020-03-04","2020-03-05","2020-03-06","2020-03-09","2020-03-10","2020-03-11","2020-03-12","2020-03-13","2020-03-16","2020-03-17","2020-03-18","2020-03-19","2020-03-20","2020-03-23","2020-03-24","2020-03-25","2020-03-26","2020-03-27","2020-03-30","2020-03-31","2020-04-01","2020-04-02","2020-04-03","2020-04-06","2020-04-07","2020-04-08","2020-04-09"],"tnx":[1.57,1.525,1.471,1.377,1.33,1.31,1.299,1.127,1.088,1.01,0.992,0.926,0.706,0.499,0.748,0.82,0.849,0.951,0.728,0.997,1.266,1.119,0.938,0.764,0.816,0.858,0.811,0.749,0.67,0.698,0.635,0.627,0.587,0.676,0.736,0.764,0.729],"tyx":[2.016,1.972,1.918,1.837,1.804,1.796,1.784,1.671,1.646,1.63,1.635,1.571,1.215,0.937,1.219,1.308,1.407,1.552,1.334,1.582,1.897,1.74,1.556,1.344,1.369,1.423,1.395,1.337,1.282,1.351,1.289,1.27,1.214,1.284,1.332,1.364,1.353],"sp":[-1,0,-2,-2,-1,-2,-2,0,-1,4,13,2,0,-1,1,5,10,0,16,44,0,-4,-6,-8,-9,-9,-9,-9,-9,-9,-9,-9,-9,-9,-9,-9,-9],"tlt":[145.53,146.67,148.04,150.25,151.05,150.25,151.88,155.31,153.94,156.33,154.67,158.52,166.77,171.29,162.51,156.53,157.5,153.94,163.91,152.98,144.35,148.28,159.43,166.0,162.91,162.54,163.34,167.7,166.32,164.97,167.04,168.1,168.5,168.06,166.3,165.09,165.39],"move":[68.04,69.6,74.54,86.92,87.38,87.0,92.59,109.67,104.89,102.97,89.59,96.96,125.21,163.7,123.72,127.84,152.62,138.4,124.53,109.85,124.14,141.13,133.37,135.38,111.09,87.14,88.48,88.33,90.7,83.87,83.13,71.99,65.01,66.28,72.21,75.71,74.39],"dxy":[99.6,99.87,99.26,99.29,98.97,99.0,98.44,98.13,97.36,97.15,97.34,96.82,95.95,94.9,96.41,96.51,97.47,98.75,98.09,99.58,101.16,102.76,102.82,102.49,101.74,101.05,99.42,98.37,99.18,99.05,99.67,100.18,100.58,100.69,99.98,100.12,99.52],"eur":[1.0795,1.081,1.0788,1.0839,1.0849,1.0882,1.0886,1.0997,1.1051,1.1144,1.1181,1.1139,1.1224,1.1386,1.1398,1.1317,1.1262,1.1185,1.1155,1.1163,1.1016,1.0962,1.0657,1.0694,1.0765,1.0803,1.089,1.1048,1.1139,1.103,1.1027,1.0954,1.0847,1.0807,1.0804,1.0895,1.0864],"jpy":[109.919,111.21,111.954,111.557,110.857,110.286,110.363,109.66,107.697,108.487,107.037,107.677,106.248,103.938,103.112,105.026,104.55,104.61,106.688,106.175,107.377,108.36,111.291,110.462,110.827,111.12,110.876,109.109,107.413,108.035,107.508,107.257,108.001,108.693,109.115,108.651,108.922],"gbp":[1.3002,1.2928,1.2883,1.2954,1.2927,1.3003,1.2907,1.2889,1.2807,1.2767,1.2821,1.2875,1.2951,1.3099,1.3075,1.291,1.2818,1.257,1.24,1.2267,1.2122,1.1625,1.1494,1.1623,1.1596,1.1792,1.1851,1.2201,1.2453,1.2372,1.2408,1.2382,1.2395,1.222,1.2241,1.2339,1.2393]},"b2022":{"d":["2022-09-08","2022-09-09","2022-09-12","2022-09-13","2022-09-14","2022-09-15","2022-09-16","2022-09-19","2022-09-20","2022-09-21","2022-09-22","2022-09-23","2022-09-26","2022-09-27","2022-09-28","2022-09-29","2022-09-30","2022-10-03","2022-10-04","2022-10-05","2022-10-06","2022-10-07","2022-10-10","2022-10-11","2022-10-12","2022-10-13","2022-10-14","2022-10-17","2022-10-18","2022-10-19","2022-10-20"],"tnx":[3.292,3.321,3.362,3.422,3.412,3.459,3.448,3.49,3.571,3.51,3.708,3.697,3.878,3.964,3.705,3.747,3.804,3.651,3.617,3.759,3.826,3.883,3.888,3.939,3.902,3.952,4.01,4.015,3.998,4.127,4.226],"tyx":[3.442,3.456,3.513,3.507,3.469,3.48,3.519,3.505,3.581,3.518,3.639,3.612,3.698,3.829,3.681,3.693,3.765,3.706,3.687,3.765,3.794,3.841,3.848,3.902,3.884,3.932,3.978,4.015,4.021,4.126,4.216],"sp":[-12,-12,-12,-12,-13,-12,-13,-13,-14,-15,-16,-16,-16,-17,-17,-19,-17,-15,-11,-11,-10,-10,null,-10,-11,-11,-11,-10,-11,-11,-12],"tlt":[108.07,108.31,107.42,107.67,108.04,107.97,107.07,107.32,106.25,108.03,105.27,105.7,103.68,100.95,104.33,103.79,102.45,103.83,103.54,102.55,101.98,100.99,99.42,99.86,100.35,99.39,98.57,98.09,98.32,96.53,94.88],"move":[124.14,121.54,123.07,128.87,125.35,124.07,124.95,133.79,134.66,130.54,131.93,137.28,153.61,158.12,158.99,148.14,141.89,152.94,151.21,152.01,153.29,148.46,null,155.57,160.72,155.08,152.89,150.42,145.79,147.73,155.61],"dxy":[109.71,109.0,108.33,109.82,109.66,109.74,109.76,109.74,110.22,110.64,111.35,113.19,114.1,114.11,112.6,112.25,112.12,111.75,110.07,111.07,112.26,112.8,113.14,113.22,113.32,112.36,113.31,112.04,112.13,112.98,112.88],"eur":[0.9996,1.0012,1.0071,1.013,0.9982,0.9984,0.9988,1.0022,1.003,0.9971,0.9831,0.9842,0.969,0.9624,0.9596,0.9708,0.983,0.9793,0.9832,0.9984,0.9911,0.9789,0.9735,0.971,0.97,0.9708,0.9751,0.9739,0.9846,0.9864,0.9766],"jpy":[144.128,143.856,142.596,142.585,144.404,142.923,143.365,142.765,143.223,143.602,144.316,142.28,143.511,144.459,144.691,144.398,144.431,144.816,144.519,143.787,144.449,145.039,145.482,145.674,145.87,146.737,147.293,148.632,148.971,149.209,149.821],"gbp":[1.152,1.1522,1.1619,1.169,1.1506,1.1545,1.1453,1.1433,1.1443,1.1381,1.1256,1.1264,1.0797,1.0773,1.0728,1.0836,1.1169,1.1141,1.1334,1.1451,1.1355,1.1162,1.1073,1.1076,1.0968,1.1106,1.1304,1.1244,1.1354,1.1344,1.1211]},"b2025":{"d":["2025-03-19","2025-03-20","2025-03-21","2025-03-24","2025-03-25","2025-03-26","2025-03-27","2025-03-28","2025-03-31","2025-04-01","2025-04-02","2025-04-03","2025-04-04","2025-04-07","2025-04-08","2025-04-09","2025-04-10","2025-04-11","2025-04-14","2025-04-15","2025-04-16","2025-04-17","2025-04-21","2025-04-22","2025-04-23","2025-04-24","2025-04-25","2025-04-28","2025-04-29","2025-04-30","2025-05-01","2025-05-02","2025-05-05"],"tnx":[4.256,4.233,4.252,4.331,4.307,4.338,4.369,4.255,4.246,4.156,4.196,4.055,3.985,4.155,4.262,4.4,4.394,4.493,4.364,4.323,4.279,4.333,4.405,4.389,4.387,4.305,4.266,4.216,4.173,4.177,4.231,4.322,4.343],"tyx":[4.568,4.557,4.596,4.655,4.656,4.683,4.728,4.633,4.613,4.516,4.553,4.485,4.388,4.593,4.715,4.793,4.849,4.877,4.798,4.776,4.747,4.809,4.911,4.879,4.833,4.765,4.738,4.694,4.648,4.681,4.737,4.795,4.83],"sp":[-11,-11,-10,-9,-7,-5,-4,-6,1,-1,-3,-1,-5,-7,0,2,-3,-7,-7,-4,-9,-8,-8,-10,-12,-11,-7,-4,-4,1,-1,-4,-7],"tlt":[91.18,91.24,90.7,89.77,89.76,89.17,88.91,90.14,91.03,91.49,91.43,91.85,92.85,90.05,88.35,88.87,86.42,86.89,87.51,87.82,88.31,87.53,86.0,86.48,87.32,88.24,88.89,89.45,90.2,89.47,88.69,87.73,87.24],"move":[91.4,95.74,94.54,95.22,93.57,91.41,91.03,96.83,101.35,104.73,106.39,112.0,125.71,137.3,139.88,128.83,128.35,137.26,132.46,122.56,119.4,114.64,128.56,118.35,116.6,108.28,105.79,110.01,112.27,112.48,107.33,101.4,104.45],"dxy":[103.43,103.85,104.09,104.26,104.18,104.55,104.07,104.04,104.21,104.26,103.81,102.07,103.02,103.26,102.96,102.9,100.87,99.78,99.64,100.22,99.38,99.38,98.28,98.92,99.84,99.29,99.47,99.01,99.24,99.47,100.25,100.0,99.83],"eur":[1.0939,1.0912,1.0857,1.0836,1.0804,1.0787,1.0742,1.0801,1.0824,1.0819,1.0796,1.0909,1.1044,1.0985,1.0915,1.098,1.0952,1.1258,1.1343,1.134,1.1293,1.1397,null,1.1513,1.1351,1.1327,1.1372,1.1343,1.1409,1.1389,1.1325,1.1296,1.1323],"jpy":[149.452,148.49,148.596,149.677,150.774,149.95,150.473,150.847,149.617,149.913,149.783,147.872,146.231,145.433,147.789,145.845,147.399,143.747,143.696,143.221,143.181,141.928,null,140.876,142.688,143.223,142.879,143.841,142.178,142.299,143.009,145.448,144.624],"gbp":[1.3001,1.3011,1.2968,1.2925,1.2924,1.2943,1.2878,1.2952,1.2938,1.2921,1.2923,1.3046,1.3089,1.2911,1.2735,1.2791,1.2825,1.2992,1.3085,1.3175,1.3231,1.3234,null,1.338,1.3273,1.3265,1.3326,1.329,1.3436,1.3411,1.3324,1.3286,1.3272]},"k2008":{"d":["2008-06-26","2008-06-27","2008-06-30","2008-07-01","2008-07-02","2008-07-03","2008-07-07","2008-07-08","2008-07-09","2008-07-10","2008-07-11","2008-07-14","2008-07-15","2008-07-16","2008-07-17","2008-07-18","2008-07-21","2008-07-22","2008-07-23","2008-07-24","2008-07-25","2008-07-28","2008-07-29","2008-07-30","2008-07-31","2008-08-01","2008-08-04","2008-08-05","2008-08-06","2008-08-07","2008-08-08","2008-08-11","2008-08-12","2008-08-13","2008-08-14","2008-08-15","2008-08-18","2008-08-19","2008-08-20","2008-08-21","2008-08-22","2008-08-25","2008-08-26","2008-08-27","2008-08-28","2008-08-29","2008-09-02","2008-09-03","2008-09-04","2008-09-05","2008-09-08","2008-09-09","2008-09-10","2008-09-11","2008-09-12","2008-09-15","2008-09-16","2008-09-17","2008-09-18","2008-09-19","2008-09-22","2008-09-23","2008-09-24","2008-09-25","2008-09-26","2008-09-29","2008-09-30","2008-10-01","2008-10-02","2008-10-03","2008-10-06","2008-10-07","2008-10-08","2008-10-09","2008-10-10","2008-10-13","2008-10-14","2008-10-15","2008-10-16","2008-10-17","2008-10-20","2008-10-21","2008-10-22","2008-10-23","2008-10-24","2008-10-27","2008-10-28","2008-10-29","2008-10-30","2008-10-31","2008-11-03","2008-11-04","2008-11-05","2008-11-06","2008-11-07","2008-11-10","2008-11-11","2008-11-12","2008-11-13","2008-11-14","2008-11-17","2008-11-18","2008-11-19","2008-11-20","2008-11-21","2008-11-24","2008-11-25","2008-11-26","2008-11-28","2008-12-01","2008-12-02","2008-12-03","2008-12-04","2008-12-05","2008-12-08","2008-12-09","2008-12-10","2008-12-11","2008-12-12","2008-12-15","2008-12-16","2008-12-17","2008-12-18","2008-12-19","2008-12-22","2008-12-23","2008-12-24"],"gc":[913.1,929.3,926.2,942.5,944.8,931.9,927.3,921.9,927.3,940.9,959.5,972.7,977.7,961.8,970.0,957.3,963.1,948.0,922.4,922.0,926.6,927.6,916.4,902.9,913.9,909.0,900.1,878.6,875.6,870.7,857.8,821.5,808.2,825.0,808.2,786.0,799.7,811.1,810.3,833.0,827.4,819.8,822.2,828.1,830.9,829.3,805.0,802.7,797.9,797.6,797.5,787.1,757.9,741.3,760.3,783.1,776.5,846.6,892.7,860.6,903.9,885.5,889.0,877.7,882.9,888.2,874.2,880.7,839.0,828.9,862.7,878.4,903.1,883.1,855.4,838.9,836.3,835.5,801.5,785.1,787.6,766.1,733.3,713.3,729.1,741.7,739.3,752.8,737.2,716.8,725.4,756.0,741.3,731.2,733.2,745.6,732.0,717.7,704.9,742.4,741.9,732.6,735.9,748.6,791.7,819.4,818.4,808.5,816.2,774.6,781.3,768.8,763.8,750.5,767.4,772.4,807.1,824.9,818.9,835.4,841.7,867.5,859.6,836.4,846.2,837.2,847.1],"gld":[90.61,91.47,91.4,92.66,93.17,92.06,91.23,90.86,91.5,93.53,95.16,95.91,96.17,94.44,94.22,94.17,95.12,93.06,90.57,91.33,91.69,91.73,90.59,89.52,90.08,89.57,88.14,86.08,86.64,86.09,84.43,81.13,80.52,81.56,79.35,77.63,78.8,80.43,80.06,82.3,81.08,80.93,81.23,81.36,82.18,81.71,79.2,78.89,78.39,78.98,78.86,76.49,74.22,73.08,75.55,77.56,76.79,85.46,82.8,85.98,89.18,88.32,86.71,86.45,86.64,89.57,85.07,85.97,82.33,82.59,84.28,87.27,89.42,89.9,83.22,81.99,82.2,83.31,79.29,77.21,78.5,76.03,71.71,70.65,72.21,72.18,73.79,74.0,72.71,71.34,71.1,75.48,72.8,72.22,72.5,73.58,72.05,70.0,72.15,73.3,72.65,72.51,72.26,73.45,78.85,80.91,80.87,80.38,80.31,75.65,76.95,76.18,75.5,74.52,76.2,76.33,79.75,80.65,80.81,82.6,84.46,85.43,83.87,82.63,83.46,82.63,83.46],"cl":[139.64,140.21,140.0,140.97,143.57,145.29,141.37,136.04,136.05,141.65,145.08,145.18,138.74,134.6,129.29,128.88,131.04,127.95,124.44,125.49,123.26,124.73,122.19,126.77,124.08,125.1,121.41,119.17,118.58,120.02,115.2,114.45,113.01,116.0,115.01,113.77,112.87,114.53,114.98,121.18,114.59,115.11,116.27,118.15,115.59,115.46,109.71,109.35,107.89,106.23,106.34,103.26,102.58,100.87,101.18,95.71,91.15,97.16,97.88,104.55,120.92,106.61,105.73,108.02,106.89,96.37,100.64,98.53,93.97,93.88,87.81,90.06,88.95,86.59,77.7,81.19,78.63,74.54,69.85,71.85,74.25,70.89,66.75,67.84,64.15,63.22,62.73,67.5,65.96,67.81,63.91,70.53,65.3,60.77,61.04,62.41,59.33,56.16,58.24,57.04,54.95,54.39,53.62,49.62,49.93,54.5,50.77,54.44,54.43,49.28,46.96,46.79,43.67,40.81,43.71,42.07,43.52,47.98,46.28,44.51,43.6,40.06,36.22,33.87,39.91,38.98,35.35],"bz":[139.83,140.31,139.83,140.67,144.26,146.08,141.87,136.43,136.58,142.03,144.49,143.92,138.75,135.81,131.07,130.19,132.61,129.55,125.29,126.44,124.52,125.84,122.71,127.1,123.98,124.18,120.68,117.7,117.0,117.86,113.33,112.67,111.15,113.47,113.68,112.55,111.94,113.25,114.36,120.16,113.92,114.03,114.63,116.22,114.17,114.05,108.34,108.06,106.3,104.09,103.44,100.34,98.97,97.64,97.58,94.24,89.22,94.84,95.19,99.61,106.04,103.08,102.45,104.6,103.54,93.98,98.17,95.33,90.56,90.25,83.68,84.66,84.36,82.66,74.09,77.46,74.53,70.8,null,69.6,72.03,69.72,64.52,65.92,62.05,61.41,60.29,65.47,63.71,65.32,60.48,66.44,61.87,57.43,57.35,59.08,55.71,52.37,null,54.24,52.31,51.84,51.72,48.08,49.19,53.93,50.35,53.92,53.49,47.97,45.44,45.44,42.28,39.74,43.42,41.53,42.4,47.39,46.41,44.6,null,45.53,43.36,44.0,41.45,40.36,36.61],"hg":[3.8235,3.884,3.8955,3.9225,4.0775,3.963,3.865,3.7125,3.755,3.7335,3.7555,3.7695,3.722,3.677,3.735,3.6865,3.71,3.7355,3.7165,3.677,3.704,3.7095,3.6835,3.6795,3.7165,3.6285,3.4875,3.457,3.463,3.458,3.4005,3.359,3.235,3.367,3.323,3.3425,3.355,3.4475,3.41,3.561,3.5085,3.519,3.4785,3.5075,3.427,3.4295,3.3225,3.354,3.297,3.1235,3.109,3.095,3.1235,3.1345,3.209,3.184,3.113,3.071,3.0955,3.185,3.266,3.167,3.1215,3.1455,3.0795,2.9175,2.888,2.797,2.6525,2.705,2.504,2.5445,2.3665,2.424,2.1565,2.328,2.4095,2.2235,2.099,2.181,2.119,2.007,1.851,1.7955,1.675,1.786,1.8415,2.0715,1.8885,1.844,1.8375,1.951,1.814,1.7225,1.6925,1.7465,1.6425,1.6495,1.615,1.7015,1.6495,1.655,1.5945,1.5685,1.571,1.666,1.646,1.668,1.6235,1.6035,1.5785,1.5335,1.452,1.355,1.478,1.4215,1.469,1.4865,1.406,1.385,1.3545,1.347,1.2695,1.305,1.317,1.253,1.2475],"si":[17.123,17.62,17.42,18.2,18.337,18.285,17.838,17.88,18.1,18.245,18.745,19.175,18.941,18.735,18.667,18.135,18.362,17.945,17.4,17.246,17.325,17.417,17.33,17.422,17.75,17.481,17.103,16.537,16.472,16.227,15.303,14.595,14.462,14.824,14.214,12.801,13.087,13.093,13.029,13.719,13.47,13.365,13.572,13.468,13.604,13.607,13.05,12.86,12.856,12.245,11.99,11.64,10.817,10.49,10.735,11.075,10.462,11.62,12.648,12.425,13.4,13.12,13.384,13.222,13.458,12.981,12.231,12.72,11.065,11.27,11.23,11.325,11.717,11.82,10.545,10.737,11.018,10.142,9.607,9.31,9.665,10.05,9.452,9.5,9.295,9.195,8.79,9.805,9.785,9.73,9.75,10.13,10.455,10.055,9.963,10.22,9.805,9.48,8.8,9.49,9.33,9.55,9.31,9.025,9.48,10.355,10.27,10.22,10.185,9.35,9.59,9.564,9.491,9.401,9.94,9.815,10.165,10.39,10.199,10.589,10.674,11.389,11.089,10.819,10.829,10.233,10.323],"ng":[13.105,13.198,13.353,13.505,13.389,13.577,12.977,12.368,12.006,12.3,11.904,11.959,11.477,11.398,10.537,10.57,10.51,10.067,9.788,9.323,9.084,9.163,9.217,9.248,9.119,9.389,8.726,8.726,8.773,8.571,8.248,8.349,8.33,8.456,8.136,8.092,7.888,7.976,8.077,8.252,7.843,7.825,8.278,8.394,8.05,7.943,7.261,7.264,7.322,7.449,7.527,7.535,7.393,7.248,7.366,7.374,7.279,7.91,7.621,7.531,7.658,7.931,7.679,7.724,7.472,7.221,7.438,7.728,7.481,7.358,6.835,6.768,6.742,6.825,6.535,6.688,6.727,6.592,6.703,6.786,6.741,6.844,6.777,6.419,6.239,6.121,6.186,6.469,6.431,6.783,6.838,7.219,7.249,6.979,6.757,7.248,6.705,6.405,6.318,6.312,6.533,6.516,6.743,6.316,6.48,6.888,6.386,6.878,6.51,6.604,6.424,6.347,6.017,5.742,5.566,5.579,5.686,5.598,5.488,5.645,5.751,5.619,5.548,5.334,5.294,5.737,5.91]},"k2011":{"d":["2011-04-15","2011-04-18","2011-04-19","2011-04-20","2011-04-21","2011-04-25","2011-04-26","2011-04-27","2011-04-28","2011-04-29","2011-05-02","2011-05-03","2011-05-04","2011-05-05","2011-05-06","2011-05-09","2011-05-10","2011-05-11","2011-05-12","2011-05-13","2011-05-16","2011-05-17","2011-05-18","2011-05-19","2011-05-20"],"gc":[1485.3,1492.3,1494.5,1498.3,1503.2,1508.6,1503.0,1516.7,1530.8,1556.0,1556.7,1540.1,1514.9,1480.9,1491.2,1502.9,1516.6,1501.1,1506.6,1493.4,1490.4,1479.8,1495.6,1492.2,1508.8],"gld":[145.05,145.93,145.93,146.5,146.74,146.87,146.38,149.2,149.82,152.37,150.41,149.88,147.73,143.47,145.3,147.38,147.9,146.54,146.59,145.63,145.37,144.74,145.6,145.65,147.49],"cl":[109.66,107.12,108.15,111.45,112.29,112.28,112.21,112.76,112.86,113.93,113.52,111.05,109.24,99.8,97.18,102.55,103.88,98.21,98.97,99.65,97.37,96.91,100.1,98.44,99.49],"bz":[123.45,121.61,121.33,null,123.99,123.66,124.14,125.13,125.02,125.89,125.12,122.45,121.19,110.8,109.13,115.9,117.63,112.57,112.98,113.83,112.73,109.99,112.3,111.42,112.39],"hg":[4.253,4.194,4.225,4.3365,4.398,4.301,4.3185,4.2285,4.245,4.1655,4.1825,4.24,4.1205,3.9855,3.9635,4.004,4.0295,3.902,3.9605,3.975,3.983,3.991,4.0995,4.047,4.119],"si":[42.566,42.957,43.919,44.465,46.062,47.151,45.058,45.964,47.52,48.584,46.078,42.576,39.383,36.231,35.283,37.11,38.48,35.509,34.793,35.011,34.129,33.488,35.094,34.927,35.082],"ng":[4.204,4.138,4.262,4.31,4.412,4.389,4.387,4.377,4.571,4.698,4.693,4.67,4.577,4.261,4.235,4.154,4.246,4.181,4.194,4.246,4.318,4.182,4.198,4.094,4.23]},"k2014":{"d":["2014-10-01","2014-10-02","2014-10-03","2014-10-06","2014-10-07","2014-10-08","2014-10-09","2014-10-10","2014-10-13","2014-10-14","2014-10-15","2014-10-16","2014-10-17","2014-10-20","2014-10-21","2014-10-22","2014-10-23","2014-10-24","2014-10-27","2014-10-28","2014-10-29","2014-10-30","2014-10-31","2014-11-03","2014-11-04","2014-11-05","2014-11-06","2014-11-07","2014-11-10","2014-11-11","2014-11-12","2014-11-13","2014-11-14","2014-11-17","2014-11-18","2014-11-19","2014-11-20","2014-11-21","2014-11-24","2014-11-25","2014-11-26","2014-11-28","2014-12-01","2014-12-02","2014-12-03","2014-12-04","2014-12-05","2014-12-08","2014-12-09","2014-12-10","2014-12-11","2014-12-12","2014-12-15","2014-12-16","2014-12-17","2014-12-18","2014-12-19","2014-12-22","2014-12-23","2014-12-24","2014-12-26","2014-12-29","2014-12-30","2014-12-31","2015-01-02","2015-01-05","2015-01-06","2015-01-07","2015-01-08","2015-01-09","2015-01-12","2015-01-13","2015-01-14","2015-01-15","2015-01-16","2015-01-20","2015-01-21","2015-01-22","2015-01-23","2015-01-26","2015-01-27","2015-01-28","2015-01-29","2015-01-30"],"gc":[1214.6,1214.2,1192.2,1206.7,1211.7,1205.3,1224.6,1221.0,1229.3,1233.6,1244.1,1240.5,1238.3,1244.0,1251.0,1244.8,1228.5,1231.2,1229.1,1229.2,1224.3,1198.1,1171.1,1169.4,1167.4,1145.4,1142.3,1169.6,1159.6,1162.8,1158.9,1161.1,1185.0,1183.0,1196.7,1193.6,1190.7,1197.5,1195.5,1197.1,1196.6,1175.2,1218.0,1199.2,1208.5,1207.5,1190.1,1194.7,1231.5,1228.9,1225.1,1222.0,1207.2,1193.9,1194.3,1194.7,1195.9,1179.7,1177.9,1173.5,1195.3,1181.7,1200.2,1183.9,1186.0,1203.9,1219.3,1210.6,1208.4,1216.0,1232.7,1234.3,1234.4,1264.7,1276.9,1294.2,1293.7,1300.7,1292.6,1279.4,1291.7,1285.9,1254.6,1278.5],"gld":[116.77,116.74,114.61,116.03,116.36,117.47,117.64,117.59,118.52,118.59,118.99,119.22,118.99,119.8,120.02,119.34,118.52,118.35,118.06,118.1,116.41,115.19,112.66,112.15,112.22,109.79,109.88,112.97,110.46,112.04,111.5,111.67,114.47,114.05,115.05,113.68,114.86,115.39,115.11,115.38,115.16,112.11,116.58,115.14,116.33,115.88,114.43,115.78,118.19,117.96,117.69,117.41,114.39,114.95,114.27,115.15,114.77,112.55,112.74,112.77,114.83,113.67,115.2,113.58,114.08,115.8,117.12,116.43,115.94,117.26,118.56,118.16,117.97,120.94,122.52,124.2,124.23,125.23,124.23,122.99,124.4,123.42,120.76,123.45],"cl":[90.73,91.01,89.74,90.34,88.85,87.31,85.77,85.82,85.74,81.84,81.78,82.7,82.75,82.71,82.81,80.52,82.09,81.01,81.0,81.42,82.2,81.12,80.54,78.78,77.19,78.68,77.91,78.65,77.4,77.94,77.18,74.21,75.82,75.64,74.61,74.58,75.58,76.51,75.78,74.09,73.69,66.15,69.0,66.88,67.38,66.81,65.84,63.05,63.82,60.94,59.95,57.81,55.91,55.93,56.47,54.11,56.52,55.26,57.12,55.84,54.73,53.61,54.12,53.27,52.69,50.04,47.93,48.65,48.79,48.36,46.07,45.89,48.48,46.25,48.69,46.39,47.78,46.31,45.59,45.15,46.23,44.45,44.53,48.24],"bz":[94.16,93.42,92.31,92.79,92.11,91.38,90.05,90.21,88.89,85.04,83.78,84.47,84.54,85.4,86.22,84.71,86.83,86.13,85.83,86.03,87.12,86.24,85.86,84.78,82.82,82.95,82.86,83.39,82.34,81.67,80.38,77.92,77.74,79.31,78.47,78.1,79.33,80.36,79.68,78.33,77.75,70.15,72.54,70.54,69.92,69.64,69.07,66.19,66.84,64.24,63.68,61.85,61.06,59.86,59.8,59.27,61.38,60.11,61.69,60.24,59.45,57.88,57.9,57.33,56.42,53.11,51.1,51.15,50.96,50.11,47.43,46.59,48.69,47.67,47.69,47.99,49.03,48.52,48.79,48.16,49.6,48.47,49.13,52.99],"hg":[3.0335,2.9965,2.9945,3.0305,3.0345,3.0,3.028,3.032,3.0365,3.085,3.0045,2.9785,3.001,2.9905,3.031,3.0225,3.05,3.051,3.078,3.1085,3.112,3.072,3.061,3.0795,3.0335,3.0225,3.0305,3.0525,3.0275,3.0415,3.0345,2.9995,3.058,3.0495,3.011,3.047,3.0275,3.035,3.004,2.961,2.96,2.86,2.9305,2.9135,2.893,2.9325,2.9255,2.9105,2.9465,2.914,2.941,2.9465,2.898,2.8775,2.8875,2.8725,2.908,2.9035,2.902,2.8745,2.8355,2.838,2.869,2.8385,2.8385,2.793,2.804,2.796,2.807,2.7905,2.763,2.679,2.553,2.611,2.654,2.6155,2.615,2.6005,2.5375,2.5735,2.5135,2.5215,2.4705,2.528],"si":[17.21,17.001,16.78,17.18,17.191,17.015,17.367,17.252,17.294,17.353,17.415,17.388,17.282,17.304,17.504,17.186,17.114,17.136,17.115,17.185,17.219,16.391,16.077,16.175,15.927,15.418,15.392,15.699,15.657,15.664,15.619,15.617,16.31,16.053,16.17,16.29,16.133,16.391,16.377,16.554,16.548,15.489,16.648,16.408,16.359,16.52,16.196,16.216,17.081,17.133,17.059,17.019,16.527,15.715,15.891,15.894,15.991,15.649,15.73,15.673,16.112,15.744,16.24,15.565,15.734,16.179,16.603,16.51,16.351,16.386,16.535,17.125,16.956,17.073,17.739,17.947,18.179,18.346,18.284,17.967,18.068,18.068,16.758,17.192],"ng":[4.023,3.932,4.039,3.898,3.957,3.855,3.845,3.859,3.916,3.816,3.8,3.796,3.766,3.67,3.711,3.659,3.622,3.623,3.561,3.649,3.728,3.827,3.873,4.046,4.129,4.194,4.404,4.412,4.255,4.247,4.185,3.977,4.02,4.341,4.244,4.371,4.489,4.266,4.151,4.282,4.355,4.088,4.007,3.874,3.805,3.649,3.802,3.595,3.652,3.706,3.634,3.795,3.719,3.619,3.702,3.642,3.464,3.144,3.171,3.03,3.007,3.189,3.094,2.889,3.003,2.882,2.938,2.871,2.927,2.946,2.795,2.943,3.233,3.158,3.127,2.831,2.974,2.835,2.986,2.881,2.981,2.866,2.719,2.691]},"k2016":{"d":["2016-03-28","2016-03-29","2016-03-30","2016-03-31","2016-04-01","2016-04-04","2016-04-05","2016-04-06","2016-04-07","2016-04-08","2016-04-11","2016-04-12","2016-04-13","2016-04-14","2016-04-15","2016-04-18","2016-04-19","2016-04-20","2016-04-21","2016-04-22","2016-04-25","2016-04-26","2016-04-27","2016-04-28","2016-04-29","2016-05-02","2016-05-03","2016-05-04","2016-05-05","2016-05-06","2016-05-09","2016-05-10","2016-05-11","2016-05-12","2016-05-13","2016-05-16","2016-05-17","2016-05-18","2016-05-19","2016-05-20"],"gc":[1219.9,1235.6,1226.9,1234.2,1222.2,1218.0,1228.4,1222.5,1236.2,1242.5,1256.7,1259.4,1246.8,1225.0,1233.1,1233.6,1253.0,1253.2,1249.0,1228.7,1238.9,1242.2,1249.2,1265.5,1289.2,1294.7,1290.7,1273.3,1271.4,1292.9,1265.6,1263.9,1274.6,1270.3,1271.9,1273.4,1276.2,1273.7,1254.2,1252.4],"gld":[116.6,118.76,117.1,117.64,116.93,116.15,117.66,116.94,118.61,118.43,120.03,120.05,118.77,117.11,117.92,117.74,119.58,118.97,119.42,117.89,118.23,118.7,119.04,121.29,123.65,123.24,122.96,122.21,122.07,123.18,120.65,120.98,122.12,121.16,121.71,121.8,122.22,120.1,119.87,119.71],"cl":[39.39,38.28,38.32,38.34,36.79,35.7,35.89,37.75,37.26,39.72,40.36,42.17,41.76,41.5,40.36,39.78,41.08,42.63,43.18,43.73,42.64,44.04,45.33,46.03,45.92,44.78,43.65,43.78,44.32,44.66,43.44,44.66,46.23,46.7,46.21,47.72,48.31,48.19,48.16,47.75],"bz":[40.27,39.14,39.26,39.6,39.66,37.69,37.87,39.84,39.43,41.94,42.83,44.69,44.18,43.84,43.1,42.91,44.03,45.8,44.53,45.11,44.48,45.74,47.18,48.14,48.13,48.1,46.75,44.62,45.01,45.37,43.63,45.52,47.6,48.08,47.83,48.97,49.28,48.93,48.81,48.72],"hg":[2.2415,2.2085,2.187,2.1815,2.161,2.138,2.135,2.1405,2.0745,2.0865,2.0885,2.145,2.1675,2.171,2.152,2.164,2.223,2.242,2.252,2.269,2.2585,2.2485,2.2205,2.2245,2.279,2.2615,2.2145,2.183,2.151,2.151,2.104,2.09,2.101,2.073,2.075,2.091,2.092,2.0815,2.063,2.0585],"si":[15.194,15.237,15.206,15.46,15.042,14.942,15.114,15.052,15.156,15.382,15.974,16.22,16.323,16.169,16.309,16.249,16.968,17.131,17.086,16.896,17.005,17.106,17.286,17.553,17.789,17.656,17.474,17.277,17.302,17.507,17.07,17.075,17.302,17.087,17.115,17.142,17.235,17.12,16.479,16.519],"ng":[1.848,1.903,1.996,1.959,1.956,1.998,1.954,1.911,2.018,1.99,1.912,2.004,2.036,1.97,1.902,1.94,2.088,2.069,2.068,2.14,2.063,2.032,1.995,2.078,2.178,2.042,2.086,2.141,2.076,2.101,2.098,2.158,2.173,2.155,2.096,2.029,2.048,2.001,2.039,2.062]},"k2018":{"d":["2018-10-29","2018-10-30","2018-10-31","2018-11-01","2018-11-02","2018-11-05","2018-11-06","2018-11-07","2018-11-08","2018-11-09","2018-11-12","2018-11-13","2018-11-14","2018-11-15","2018-11-16","2018-11-19","2018-11-20","2018-11-21","2018-11-23","2018-11-26","2018-11-27","2018-11-28","2018-11-29","2018-11-30","2018-12-03","2018-12-04","2018-12-06","2018-12-07","2018-12-10"],"gc":[1224.5,1222.6,1212.3,1236.0,1230.9,1229.8,1223.8,1226.2,1222.9,1206.4,1201.3,1199.2,1207.9,1212.8,1220.8,1223.1,1219.0,1225.8,1221.0,1220.2,1211.2,1221.4,1224.1,1220.2,1233.9,1241.1,1238.1,1246.8,1243.7],"gld":[116.31,115.8,115.15,116.63,116.65,116.37,116.04,116.03,115.78,114.48,113.66,113.7,114.64,114.77,115.62,115.67,115.67,115.86,115.77,115.64,114.95,115.38,115.74,115.54,116.41,117.12,117.14,118.09,117.68],"cl":[67.04,66.18,65.31,63.69,63.14,63.1,62.21,61.67,60.67,60.19,59.93,55.69,56.25,56.46,56.46,56.76,53.43,54.63,50.42,51.63,51.56,50.29,51.45,50.93,52.95,53.25,51.49,52.61,51.0],"bz":[77.34,75.91,75.47,75.5,72.83,73.17,72.13,72.07,70.65,70.18,70.12,65.47,66.12,66.62,66.76,66.79,62.53,63.48,58.8,60.48,60.21,58.76,59.51,58.71,61.69,62.08,60.06,61.67,59.97],"hg":[2.7385,2.663,2.6635,2.7215,2.803,2.7555,2.7305,2.7525,2.737,2.6865,2.678,2.687,2.7095,2.749,2.804,2.8045,2.7665,2.7945,2.7705,2.7585,2.7105,2.796,2.778,2.7775,2.7995,2.7485,2.7405,2.7575,2.7185],"si":[14.377,14.403,14.229,14.729,14.707,14.604,14.458,14.528,14.386,14.103,13.974,13.952,14.055,14.237,14.358,14.381,14.247,14.48,14.221,14.183,14.062,14.303,14.273,14.094,14.381,14.521,14.39,14.572,14.478],"ng":[3.185,3.187,3.261,3.237,3.284,3.567,3.555,3.555,3.543,3.719,3.788,4.101,4.837,4.038,4.272,4.7,4.523,4.451,4.308,4.248,4.262,4.715,4.646,4.612,4.339,4.457,4.327,4.488,4.545]},"k2020g":{"d":["2020-03-02","2020-03-03","2020-03-04","2020-03-05","2020-03-06","2020-03-09","2020-03-10","2020-03-11","2020-03-12","2020-03-13","2020-03-16","2020-03-17","2020-03-18","2020-03-19","2020-03-20","2020-03-23","2020-03-24","2020-03-25","2020-03-26","2020-03-27","2020-03-30","2020-03-31","2020-04-01","2020-04-02","2020-04-03","2020-04-06","2020-04-07","2020-04-08","2020-04-09","2020-04-13","2020-04-14","2020-04-15"],"gc":[1592.3,1642.1,1641.1,1666.4,1670.8,1674.5,1659.1,1641.4,1589.3,1515.7,1485.9,1524.9,1477.3,1478.6,1484.0,1567.0,1660.2,1632.3,1650.1,1623.9,1622.0,1583.4,1578.2,1625.7,1633.7,1677.0,1664.8,1665.4,1736.2,1744.8,1756.7,1727.2],"gld":[149.2,153.89,154.16,157.49,157.55,157.81,154.48,153.93,147.79,143.28,141.64,143.56,140.7,138.04,140.11,146.3,153.4,151.3,153.24,152.25,152.92,148.05,149.45,151.9,152.65,156.88,156.04,154.65,158.69,161.41,162.68,161.85],"cl":[46.75,47.18,46.78,45.9,41.28,31.13,34.36,32.98,31.5,31.73,28.7,26.95,20.37,25.22,22.43,23.36,24.01,24.49,22.6,21.51,20.09,20.48,20.31,25.32,28.34,26.08,23.63,25.09,22.76,22.41,20.11,19.87],"bz":[51.9,51.86,51.13,49.99,45.27,34.36,37.22,35.79,33.22,33.85,30.05,28.73,24.88,28.47,26.98,27.03,27.15,27.39,26.34,24.93,22.76,22.74,24.74,29.94,34.11,33.05,31.87,32.84,31.48,31.74,29.6,27.69],"hg":[2.601,2.5795,2.593,2.5825,2.573,2.524,2.534,2.512,2.481,2.474,2.3985,2.3155,2.1605,2.2,2.1905,2.1195,2.1975,2.234,2.208,2.197,2.162,2.24,2.192,2.233,2.21,2.235,2.2885,2.278,2.2775,2.3205,2.347,2.3125],"si":[16.679,17.129,17.187,17.342,17.214,17.001,16.906,16.729,15.961,14.456,12.772,12.469,11.735,12.097,12.349,13.225,14.229,14.837,14.64,14.498,14.074,14.098,13.926,14.596,14.436,15.111,15.422,15.147,15.995,15.479,16.072,15.447],"ng":[1.756,1.8,1.827,1.772,1.708,1.778,1.936,1.878,1.841,1.869,1.815,1.729,1.604,1.654,1.604,1.602,1.653,1.659,1.637,1.634,1.69,1.64,1.587,1.552,1.621,1.731,1.852,1.783,1.733,1.724,1.65,1.598]},"k2020w":{"d":["2020-03-25","2020-03-26","2020-03-27","2020-03-30","2020-03-31","2020-04-01","2020-04-02","2020-04-03","2020-04-06","2020-04-07","2020-04-08","2020-04-09","2020-04-13","2020-04-14","2020-04-15","2020-04-16","2020-04-17","2020-04-20","2020-04-21","2020-04-22","2020-04-23","2020-04-24","2020-04-27","2020-04-28","2020-04-29","2020-04-30","2020-05-01","2020-05-04","2020-05-05"],"gc":[1632.3,1650.1,1623.9,1622.0,1583.4,1578.2,1625.7,1633.7,1677.0,1664.8,1665.4,1736.2,1744.8,1756.7,1727.2,1720.4,1689.2,1701.6,1678.2,1728.7,1733.3,1723.5,1711.9,1710.5,1703.4,1684.2,1694.5,1706.9,1704.4],"gld":[151.3,153.24,152.25,152.92,148.05,149.45,151.9,152.65,156.88,156.04,154.65,158.69,161.41,162.68,161.85,161.71,158.57,159.7,158.61,161.73,163.34,162.64,161.56,160.84,161.73,158.8,159.78,160.34,161.02],"cl":[24.49,22.6,21.51,20.09,20.48,20.31,25.32,28.34,26.08,23.63,25.09,22.76,22.41,20.11,19.87,19.87,18.27,-37.63,10.01,13.78,16.5,16.94,12.78,12.34,15.06,18.84,19.78,20.39,24.56],"bz":[27.39,26.34,24.93,22.76,22.74,24.74,29.94,34.11,33.05,31.87,32.84,31.48,31.74,29.6,27.69,27.82,28.08,25.57,19.33,20.37,21.33,21.44,19.99,20.46,22.54,25.27,26.44,27.2,30.97],"hg":[2.234,2.208,2.197,2.162,2.24,2.192,2.233,2.21,2.235,2.2885,2.278,2.2775,2.3205,2.347,2.3125,2.3045,2.3535,2.3345,2.267,2.3175,2.324,2.348,2.382,2.379,2.3745,2.354,2.3185,2.324,2.341],"si":[14.837,14.64,14.498,14.074,14.098,13.926,14.596,14.436,15.111,15.422,15.147,15.995,15.479,16.072,15.447,15.564,15.237,15.556,14.818,15.277,15.348,15.254,15.201,15.162,15.16,14.898,14.863,14.722,15.057],"ng":[1.659,1.637,1.634,1.69,1.64,1.587,1.552,1.621,1.731,1.852,1.783,1.733,1.724,1.65,1.598,1.686,1.753,1.924,1.821,1.939,1.815,1.746,1.819,1.794,1.869,1.949,1.89,1.993,2.134]},"k2022":{"d":["2022-02-22","2022-02-23","2022-02-24","2022-02-25","2022-02-28","2022-03-01","2022-03-02","2022-03-03","2022-03-04","2022-03-07","2022-03-08","2022-03-09","2022-03-10","2022-03-11","2022-03-14","2022-03-15","2022-03-16","2022-03-17","2022-03-18","2022-03-21","2022-03-22","2022-03-23","2022-03-24","2022-03-25","2022-03-28","2022-03-29","2022-03-30","2022-03-31","2022-04-01","2022-04-04","2022-04-05","2022-04-06","2022-04-07","2022-04-08"],"gc":[1907.4,1910.4,1926.3,1887.6,1900.7,1943.8,1922.3,1935.9,1966.6,1995.9,2043.3,1988.2,2000.4,1985.0,1960.8,1929.7,1909.2,1943.2,1929.3,1929.5,1921.5,1937.3,1962.2,1954.2,1939.8,1912.2,1933.5,1949.2,1923.7,1934.0,1927.5,1923.1,1937.8,1945.6],"gld":[177.49,178.29,177.14,176.55,178.38,181.62,179.73,180.8,183.68,186.41,191.51,185.82,186.4,185.09,182.3,178.89,180.01,180.89,179.3,180.67,179.36,181.81,183.13,182.38,179.06,179.14,180.58,180.65,179.5,180.37,179.24,179.66,180.34,181.47],"cl":[92.35,92.1,92.81,91.59,95.72,103.41,110.6,107.67,115.68,119.4,123.7,108.7,106.02,109.33,103.01,96.44,95.04,102.98,104.7,112.12,111.76,114.93,112.34,113.9,105.96,104.24,107.82,100.28,99.27,103.28,101.96,96.23,96.03,98.26],"bz":[96.84,96.84,99.08,97.93,100.99,104.97,112.93,110.46,118.11,123.21,127.98,111.14,109.33,112.67,106.9,99.91,98.02,106.64,107.93,115.62,115.48,121.6,119.03,120.65,112.48,110.23,113.45,107.91,104.39,107.53,106.64,101.07,100.58,102.78],"hg":[4.51,4.4815,4.454,4.472,4.4445,4.5865,4.6555,4.7715,4.929,4.722,4.7005,4.564,4.6435,4.616,4.5125,4.5015,4.588,4.6905,4.7305,4.7015,4.689,4.7625,4.729,4.686,4.714,4.7165,4.7395,4.743,4.6825,4.7765,4.791,4.7335,4.695,4.72],"si":[24.311,24.555,24.686,23.997,24.361,25.534,25.183,25.205,25.782,25.713,26.888,25.757,26.202,26.106,25.244,25.123,24.67,25.584,25.055,25.282,24.885,25.17,25.9,25.595,25.176,24.716,25.103,25.121,24.642,24.584,24.528,24.455,24.733,24.819],"ng":[4.498,4.623,4.568,4.47,4.402,4.573,4.762,4.722,5.016,4.833,4.527,4.526,4.631,4.725,4.658,4.568,4.748,4.99,4.863,4.9,5.187,5.232,5.401,5.571,5.508,5.336,5.605,5.642,5.72,5.712,6.032,6.029,6.359,6.278]}};
+
 const EVENT_META = {
   red:    { label:"突发事件", shape:"triUp",   color:"#ff3b5c", bg:"rgba(255,59,92,.18)",   dash:[5,3] },
   yellow: { label:"因子异动", shape:"diamond", color:"#ffb020", bg:"rgba(255,176,32,.18)",  dash:[2,3] },
-  green:  { label:"联储介入", shape:"square",  color:"#10e58a", bg:"rgba(16,229,138,.18)",  dash:[7,3] },
-  purple: { label:"联储发言", shape:"triDn",   color:"#e879f9", bg:"rgba(232,121,249,.18)", dash:[2,2] }
+  green:  { label:"央行/交易所介入", shape:"square",  color:"#10e58a", bg:"rgba(16,229,138,.18)",  dash:[7,3] },
+  purple: { label:"政策发言", shape:"triDn",   color:"#e879f9", bg:"rgba(232,121,249,.18)", dash:[2,2] }
 };
+
+const REPLAY_DOMS = [
+  { id:"xasset", label:"[01] 流动性危机事件" },
+  { id:"basis",  label:"[02] 国债和外汇的基差风险事件" },
+  { id:"cmd",    label:"[03] 大宗衍生品流动性风险" }
+];
+const REPLAY_ERAS = [
+  { id:"all",   label:"全部" },
+  { id:"2000s", label:"2000s–2010s" },
+  { id:"2020s", label:"2020s" }
+];
+
+const SPECIAL = {
+  basis: {
+    kicker:"HISTORICAL BASIS REPLAY · TREASURY & FX",
+    h2:"国债与外汇基差专场：美债、短端利差、MOVE、美元与日元欧元",
+    lead:"Yahoo 日度收盘，FRED 短端利差。",
+    axis:"Yahoo / FRED 日度 · 左轴 T-10 = 100 · 右轴较 T-10 的 bp",
+    def:"basis",
+    series:[
+      {k:"tnx",  name:"10Y 美债（bp）", color:"#60a5fa", def:true,  bp:100},
+      {k:"tyx",  name:"30Y 美债（bp）", color:"#93c5fd", def:false, bp:100},
+      {k:"sp",   name:"短端利差（bp）", color:"#ff5d73", def:true,  bp:1},
+      {k:"tlt",  name:"TLT 长债",      color:"#2dd4bf", def:true},
+      {k:"move", name:"MOVE 波动率",   color:"#fde047", def:true},
+      {k:"dxy",  name:"DXY 美元",      color:"#f472b6", def:true},
+      {k:"eur",  name:"EUR/USD",       color:"#38bdf8", def:false},
+      {k:"jpy",  name:"USD/JPY",       color:"#94a3b8", def:true},
+      {k:"gbp",  name:"GBP/USD",       color:"#a78bfa", def:false}
+    ],
+  },
+  cmd: {
+    kicker:"HISTORICAL DELIVERY REPLAY · COMMODITIES",
+    h2:"大宗商品交割与逼仓专场：黄金、原油、铜、白银与天然气",
+    lead:"Yahoo 连续期货与 GLD 的日度收盘。",
+    axis:"Yahoo 连续期货日度 · T-10 = 100",
+    def:"cmd",
+    series:[
+      {k:"gc",  name:"COMEX 黄金", color:"#fde047", def:true},
+      {k:"gld", name:"GLD 黄金",   color:"#facc15", def:false},
+      {k:"cl",  name:"WTI 原油",   color:"#fb923c", def:true},
+      {k:"bz",  name:"布伦特",     color:"#f97316", def:true},
+      {k:"hg",  name:"COMEX 铜",   color:"#2dd4bf", def:true},
+      {k:"si",  name:"白银",       color:"#cbd5e1", def:false},
+      {k:"ng",  name:"天然气",     color:"#60a5fa", def:false}
+    ],
+  }
+};
+
+const SPECIAL_CRISES = {
+  basis: [
+    { id:"b2008", hidden:true, era:"2000s", name:"2008-09 雷曼", range:"2008-08-28 至 2008-11-20", ign:"2008-09-15", spName:"TED 利差（3M LIBOR − 3M 国库券）", cards:[
+      {date:"2008-09-15", kind:"red", tag:"雷曼", title:"雷曼申请破产", body:"TED 利差 179bp，前一日 136bp。MOVE 160.3，10Y 3.48%，避险买债。"},
+      {date:"2008-09-17", kind:"yellow", tag:"TED", title:"美元拆借冻结", body:"TED 利差 303bp，单日上行 99bp。前一日 Reserve Primary 货币基金跌破面值。"},
+      {date:"2008-09-18", kind:"green", tag:"互换", title:"联储扩大央行美元互换额度", body:"联储与多家央行扩大美元互换，向欧洲、日本银行体系供应美元。当日 TED 297bp。"},
+      {date:"2008-10-07", kind:"purple", tag:"伯南克", title:"伯南克讲话", body:"伯南克表示将视情况调整政策。当日 MOVE 221.1，10Y 3.51%。"},
+      {date:"2008-10-10", kind:"yellow", tag:"峰值", title:"TED 与 MOVE 同时见顶", body:"TED 利差 458bp，MOVE 264.6，都是窗口最高。DXY 83.00。欧元 3M 基差约 −120bp（事件记录，无公开日度）。"},
+      {date:"2008-10-14", kind:"green", tag:"无上限", title:"美元互换额度不设上限", body:"联储对欧央行、英央行、瑞士央行的美元互换取消额度上限（10-13 公布）。TED 回到 430bp。"},
+      {date:"2008-11-20", kind:"yellow", tag:"窗口末", title:"利率下行，美元走强", body:"10Y 3.14%，较 T-10 下行 67bp。DXY 87.97，USD/JPY 94.05，日元避险升值。"}
+    ]},
+    { id:"b2011", era:"2000s", name:"2011-11 欧债", range:"2011-10-24 至 2011-12-20", ign:"2011-11-09", spName:"TED 利差（3M LIBOR − 3M 国库券）", cards:[
+      {date:"2011-11-09", kind:"red", tag:"意债", title:"意大利国债收益率越过 7%", body:"LCH 上调意大利国债回购保证金（事件记录）。当日 10Y 美债 1.96%，MOVE 111.8，DXY 77.93。"},
+      {date:"2011-11-23", kind:"yellow", tag:"德债", title:"德国国债拍卖认购不足", body:"欧元资产整体承压。EUR/USD 1.3522，DXY 79.00，TED 49bp。"},
+      {date:"2011-11-30", kind:"green", tag:"互换", title:"六家央行下调美元互换利率", body:"联储与欧央行、英央行、日央行、瑞士央行、加央行协调下调美元互换定价 50bp。欧元 3M 基差此前约 −150bp（事件记录，无公开日度）。当日 TED 52bp。"},
+      {date:"2011-12-08", kind:"green", tag:"LTRO", title:"欧央行宣布 3 年期 LTRO", body:"欧央行以长期再融资向银行体系供应流动性。当日 10Y 1.97%，MOVE 95.0。"},
+      {date:"2011-12-20", kind:"yellow", tag:"窗口末", title:"TED 升到窗口高位", body:"TED 56bp，较 T-10 的 40bp 上行 16bp。EUR/USD 1.3008，较 T-10 下跌。"}
+    ]},
+    { id:"b2013", era:"2000s", name:"2013-05 缩减恐慌", range:"2013-05-01 至 2013-07-10", ign:"2013-05-22", spName:"TED 利差（3M LIBOR − 3M 国库券）", cards:[
+      {date:"2013-05-22", kind:"purple", tag:"伯南克", title:"伯南克国会证词提到放缓购债", body:"10Y 2.03%，MOVE 65.4。"},
+      {date:"2013-06-19", kind:"purple", tag:"FOMC", title:"FOMC 发布会给出缩减路线", body:"10Y 2.31%，单日上行 13bp。"},
+      {date:"2013-06-24", kind:"yellow", tag:"MOVE", title:"MOVE 升到 111.0", body:"10Y 2.55%，TLT 108.85。短端没有失灵，TED 一直在 21–24bp。"},
+      {date:"2013-07-05", kind:"red", tag:"非农", title:"非农超预期，长端再跳", body:"10Y 2.72%，较 05-02 的 1.63% 上行 108bp。MOVE 117.9，窗口最高。"}
+    ]},
+    { id:"b2016", era:"2000s", name:"2016-10 货基改革", range:"2016-09-26 至 2016-12-20", ign:"2016-10-14", spName:"TED 利差（3M LIBOR − 3M 国库券）", cards:[
+      {date:"2016-10-14", kind:"red", tag:"货基", title:"美国货基改革生效", body:"机构优先型货基改为浮动净值，可设赎回费与赎回闸门，资金转向政府货基，银行商票与存单的买家变少。当日 TED 57bp。日元 3M 基差在 −70 到 −90bp（事件记录，无公开日度）。"},
+      {date:"2016-10-27", kind:"yellow", tag:"TED", title:"TED 利差 60bp", body:"窗口内最高。USD/JPY 104.56。"},
+      {date:"2016-11-09", kind:"red", tag:"大选", title:"美国大选结果公布", body:"10Y 2.07%，单日上行 21bp，TLT 124.57。"},
+      {date:"2016-11-14", kind:"yellow", tag:"MOVE", title:"MOVE 89.22，DXY 过 100", body:"MOVE 为窗口最高，DXY 100.11。"},
+      {date:"2016-12-14", kind:"green", tag:"FOMC", title:"FOMC 加息 25bp", body:"10Y 2.53%，DXY 102.00。"}
+    ]},
+    { id:"b2019", era:"2000s", name:"2019-09 回购", range:"2019-09-02 至 2019-10-18", ign:"2019-09-17", spName:"SOFR − IOER", cards:[
+      {date:"2019-09-16", kind:"red", tag:"季税", title:"季税缴款与国债结算同日", body:"准备金被抽走。SOFR − IOER 33bp。"},
+      {date:"2019-09-17", kind:"yellow", tag:"SOFR", title:"SOFR 5.25%", body:"SOFR − IOER 315bp，窗口最高。"},
+      {date:"2019-09-17", kind:"green", tag:"回购", title:"纽约联储重启隔夜回购", body:"2008 年之后第一次。次日 SOFR − IOER 回到 45bp。"},
+      {date:"2019-09-18", kind:"green", tag:"FOMC", title:"FOMC 降息并下调 IOER", body:"SOFR − IOER 45bp，09-19 回到 15bp。"},
+      {date:"2019-09-30", kind:"yellow", tag:"季末", title:"季末再跳", body:"SOFR − IOER 55bp。"},
+      {date:"2019-10-08", kind:"purple", tag:"鲍威尔", title:"鲍威尔预告扩大资产负债表", body:"SOFR − IOER 5bp。"},
+      {date:"2019-10-11", kind:"green", tag:"买券", title:"联储宣布购买国库券", body:"补充准备金。SOFR − IOER 5bp，10Y 1.75%。"}
+    ]},
+    { id:"b2020", era:"2020s", name:"2020-03 美元荒", range:"2020-02-19 至 2020-04-09", ign:"2020-03-09", spName:"SOFR − IOER", cards:[
+      {date:"2020-03-09", kind:"red", tag:"油价战", title:"油价战叠加疫情冲击", body:"10Y 0.50%，MOVE 163.7，都是窗口极值。DXY 94.90。"},
+      {date:"2020-03-12", kind:"green", tag:"回购", title:"纽约联储扩大回购操作", body:"现券流动性恶化，10Y 0.85%，MOVE 152.62。"},
+      {date:"2020-03-16", kind:"green", tag:"降息", title:"降息到 0–0.25% 并重启购债", body:"六家央行同时下调美元互换定价（03-15 公布）。SOFR − IOER 16bp。"},
+      {date:"2020-03-18", kind:"yellow", tag:"卖债", title:"抛美债换现金", body:"10Y 1.27%，较 03-09 上行 77bp。TLT 144.35，DXY 101.16。"},
+      {date:"2020-03-19", kind:"green", tag:"互换", title:"美元互换扩展到 9 家央行", body:"GBP/USD 1.1625，DXY 102.76。"},
+      {date:"2020-03-20", kind:"yellow", tag:"美元", title:"DXY 102.82", body:"窗口最高。日元 3M 基差约 −140bp（事件记录，无公开日度）。"},
+      {date:"2020-03-23", kind:"green", tag:"QE", title:"联储宣布不设上限购债", body:"10Y 0.76%，MOVE 135.38。"},
+      {date:"2020-03-31", kind:"green", tag:"FIMA", title:"联储推出 FIMA 回购工具", body:"海外央行可用美债换美元。MOVE 83.87，SOFR − IOER −9bp。"}
+    ]},
+    { id:"b2022", era:"2020s", name:"2022-09 英国 LDI", range:"2022-09-08 至 2022-10-20", ign:"2022-09-23", spName:"SOFR − IORB", focus:["gbp"], cards:[
+      {date:"2022-09-21", kind:"green", tag:"FOMC", title:"FOMC 加息 75bp", body:"10Y 3.51%，DXY 110.64。"},
+      {date:"2022-09-23", kind:"red", tag:"迷你预算", title:"英国公布迷你预算", body:"GBP/USD 1.1264，10Y 美债 3.70%，MOVE 137.28。"},
+      {date:"2022-09-26", kind:"yellow", tag:"金边债", title:"英镑与金边债同跌", body:"GBP/USD 收 1.0797。英国 30Y 金边债几天内上行超过 100bp（事件记录，无公开日度），LDI 被追保证金。MOVE 153.61。"},
+      {date:"2022-09-28", kind:"green", tag:"英央行", title:"英央行临时买入长期金边债", body:"GBP/USD 1.0728，窗口收盘最低。10Y 美债 3.71%，前一日 3.96%。"},
+      {date:"2022-10-12", kind:"yellow", tag:"MOVE", title:"MOVE 160.72", body:"窗口最高。英央行购债计划临近结束。"},
+      {date:"2022-10-14", kind:"purple", tag:"财相", title:"英国财相更替", body:"英央行临时购债同日结束。GBP/USD 1.1304，10Y 美债 4.01%。"}
+    ]},
+    { id:"b2025", era:"2020s", name:"2025-04 关税去杠杆", range:"2025-03-20 至 2025-05-05", ign:"2025-04-02", spName:"SOFR − IORB", cards:[
+      {date:"2025-04-02", kind:"purple", tag:"关税", title:"对等关税公布", body:"盘后公布。当日 10Y 4.20%，MOVE 106.39。"},
+      {date:"2025-04-04", kind:"yellow", tag:"避险", title:"避险买债", body:"10Y 3.99%，窗口最低。MOVE 125.71。"},
+      {date:"2025-04-08", kind:"red", tag:"去杠杆", title:"基差交易与掉期利差去杠杆", body:"30Y 4.72%，MOVE 139.88，窗口最高。SOFR − IORB 0bp。"},
+      {date:"2025-04-09", kind:"purple", tag:"暂缓", title:"关税暂缓 90 天", body:"10Y 4.40%，较 04-04 的 3.99% 回升。"},
+      {date:"2025-04-11", kind:"yellow", tag:"股债汇", title:"美债、美元同跌", body:"10Y 4.49%，较 04-04 上行 51bp。DXY 99.78，跌破 100，EUR/USD 1.1258。"},
+      {date:"2025-04-21", kind:"purple", tag:"联储独立", title:"白宫公开施压联储", body:"DXY 98.28，窗口最低。30Y 4.91%。"}
+    ]}
+  ],
+  cmd: [
+    { id:"k2008", hidden:true, era:"2000s", name:"2008-07 商品泡沫破裂", range:"2008-07-01 至 2008-12-24", ign:"2008-07-11", core:"si", cards:[
+      {date:"2008-07-03", kind:"yellow", tag:"高点", title:"WTI 收 145.29", body:"窗口收盘最高，布伦特 146.08。"},
+      {date:"2008-07-11", kind:"red", tag:"147", title:"WTI 盘中触及约 147 美元", body:"收盘 145.08（盘中点位为事件记录）。"},
+      {date:"2008-07-15", kind:"purple", tag:"伯南克", title:"伯南克国会证词", body:"WTI 138.74，单日下跌 4.4%。"},
+      {date:"2008-09-15", kind:"red", tag:"雷曼", title:"雷曼破产", body:"WTI 95.71，铜 3.184。"},
+      {date:"2008-09-22", kind:"yellow", tag:"逼仓", title:"10 月合约到期前逼仓", body:"WTI 120.92，单日上涨 16.37 美元。布伦特只到 106.04。"},
+      {date:"2008-10-24", kind:"purple", tag:"OPEC", title:"OPEC 宣布减产", body:"WTI 64.15，铜 1.675。"},
+      {date:"2008-12-16", kind:"green", tag:"FOMC", title:"联储降息到 0–0.25%", body:"WTI 43.60，黄金 841.7。"},
+      {date:"2008-12-19", kind:"yellow", tag:"低点", title:"WTI 33.87", body:"较 07-03 收盘高点下跌 77%。"}
+    ]},
+    { id:"k2011", era:"2000s", name:"2011-05 白银", range:"2011-04-15 至 2011-05-20", ign:"2011-05-02", core:"si", focus:["si"], cards:[
+      {date:"2011-04-25", kind:"green", tag:"保证金", title:"CME 上调白银保证金", body:"4 月 25 日到 5 月 9 日之间多次上调。白银 47.151。"},
+      {date:"2011-04-29", kind:"yellow", tag:"高点", title:"白银 48.584", body:"窗口收盘最高。"},
+      {date:"2011-05-02", kind:"red", tag:"夜盘", title:"周日夜盘急跌", body:"白银收 46.078。"},
+      {date:"2011-05-05", kind:"red", tag:"商品", title:"商品集体下跌", body:"白银 36.231，WTI 99.80，单日下跌 8.6%。"},
+      {date:"2011-05-09", kind:"green", tag:"保证金", title:"CME 再次上调白银保证金", body:"白银 37.110。"},
+      {date:"2011-05-17", kind:"yellow", tag:"低点", title:"白银 33.488", body:"较 04-29 下跌 31%。"}
+    ]},
+    { id:"k2014", era:"2000s", name:"2014-11 OPEC", range:"2014-10-01 至 2015-01-30", ign:"2014-11-28", core:"si", cards:[
+      {date:"2014-10-14", kind:"yellow", tag:"布伦特", title:"布伦特跌到 85.04", body:"单日下跌 4.3%，WTI 81.84。"},
+      {date:"2014-11-28", kind:"red", tag:"OPEC", title:"OPEC 维持产量", body:"11-27 维也纳会议，美国感恩节休市，次日 WTI 66.15，下跌 10.2%。"},
+      {date:"2014-12-16", kind:"green", tag:"俄央行", title:"俄央行大幅加息", body:"卢布危机。WTI 55.93。"},
+      {date:"2015-01-14", kind:"yellow", tag:"铜", title:"铜跌到 2.553", body:"单日下跌 4.7%，WTI 48.48。"},
+      {date:"2015-01-15", kind:"green", tag:"瑞郎", title:"瑞士央行取消汇率下限", body:"黄金 1264.7，单日上涨 2.5%。"}
+    ]},
+    { id:"k2016", era:"2000s", name:"2016-04 中国黑色系", range:"2016-03-28 至 2016-05-20", ign:"2016-04-21", core:"si", cards:[
+      {date:"2016-04-18", kind:"purple", tag:"多哈", title:"多哈冻产会谈未达成协议", body:"04-17 会谈，次日 WTI 39.78。"},
+      {date:"2016-04-21", kind:"red", tag:"黑色系", title:"螺纹钢、焦炭成交放大", body:"日内成交额创纪录（事件记录）。上期所、大商所螺纹钢与焦炭没有公开日度序列，本图放铜、原油、黄金作对照。铜 2.252。"},
+      {date:"2016-04-22", kind:"green", tag:"交易所", title:"交易所提高保证金与手续费", body:"上期所、大商所连续上调（事件记录）。铜 2.269。"},
+      {date:"2016-04-29", kind:"yellow", tag:"铜", title:"铜 2.279", body:"窗口最高，之后回落。黄金 1289.2。"},
+      {date:"2016-05-12", kind:"yellow", tag:"回落", title:"铜回到 2.073", body:"较 04-29 下跌 9%。"}
+    ]},
+    { id:"k2018", era:"2000s", name:"2018-11 美国天然气", range:"2018-10-29 至 2018-12-10", ign:"2018-11-14", core:"ng", focus:["ng"], cards:[
+      {date:"2018-11-13", kind:"red", tag:"WTI", title:"WTI 单日下跌 7.1%", body:"WTI 55.69（连跌行情，事件记录）。天然气 4.101。"},
+      {date:"2018-11-14", kind:"red", tag:"天然气", title:"天然气单日上涨 18%", body:"天然气 4.837。卖出看涨期权的账户被迫平仓（事件记录）。"},
+      {date:"2018-11-15", kind:"yellow", tag:"回落", title:"天然气回落 16.5%", body:"天然气 4.038。"},
+      {date:"2018-11-23", kind:"yellow", tag:"WTI", title:"WTI 50.42", body:"单日下跌 7.7%。"},
+      {date:"2018-12-07", kind:"purple", tag:"OPEC+", title:"OPEC+ 同意减产", body:"WTI 52.61，天然气 4.488。"}
+    ]},
+    { id:"k2020g", era:"2020s", name:"2020-03 黄金 EFP", range:"2020-03-02 至 2020-04-15", ign:"2020-03-24", core:"si", cards:[
+      {date:"2020-03-09", kind:"red", tag:"油价战", title:"油价战叠加疫情冲击", body:"WTI 31.13，黄金 1674.5。"},
+      {date:"2020-03-16", kind:"yellow", tag:"卖金", title:"黄金被抛售换现金", body:"黄金 1485.9，较 03-09 下跌 11.3%。白银 12.772。"},
+      {date:"2020-03-23", kind:"green", tag:"QE", title:"联储宣布不设上限购债", body:"黄金 1567.0，单日上涨 5.6%。"},
+      {date:"2020-03-24", kind:"red", tag:"EFP", title:"伦敦现货与 COMEX 期货脱节", body:"炼厂停工、航班停运，金条运不到纽约。EFP 价差扩大到 70–100 美元（事件记录，无公开日度）。黄金期货 1660.2，单日上涨 5.9%。"},
+      {date:"2020-03-24", kind:"green", tag:"CME", title:"CME 推出可用 400 盎司金条交割的合约", body:"缓解交割约束。GLD 153.40。"},
+      {date:"2020-04-14", kind:"yellow", tag:"高点", title:"黄金期货 1756.7", body:"窗口最高。"}
+    ]},
+    { id:"k2020w", era:"2020s", name:"2020-04 WTI 负油价", range:"2020-03-25 至 2020-05-05", ign:"2020-04-20", core:"si", cards:[
+      {date:"2020-04-02", kind:"purple", tag:"减产", title:"白宫称沙特与俄罗斯将减产", body:"WTI 25.32，单日上涨 24.7%。"},
+      {date:"2020-04-09", kind:"purple", tag:"OPEC+", title:"OPEC+ 视频会议谈减产", body:"WTI 22.76，布伦特 31.48。"},
+      {date:"2020-04-15", kind:"green", tag:"CME", title:"CME 确认结算系统可处理负价格", body:"WTI 19.87。"},
+      {date:"2020-04-20", kind:"red", tag:"−37.63", title:"WTI 05 合约收 −37.63", body:"到期前一日，库欣库容紧张，多头无处交割。布伦特 25.57。近月对次月价差约 −58 美元（事件记录，无公开日度）。"},
+      {date:"2020-04-21", kind:"yellow", tag:"到期", title:"05 合约到期", body:"收 10.01。连续期货次日换到 06 合约。"},
+      {date:"2020-04-27", kind:"yellow", tag:"移仓", title:"原油 ETF 移仓", body:"WTI 12.78（事件记录：USO 调整持仓）。"}
+    ]},
+    { id:"k2022", era:"2020s", name:"2022-03 LME 镍", range:"2022-02-21 至 2022-04-08", ign:"2022-03-08", core:"si", cards:[
+      {date:"2022-02-24", kind:"red", tag:"俄乌", title:"俄乌冲突爆发", body:"黄金 1926.3，WTI 92.81。"},
+      {date:"2022-03-07", kind:"yellow", tag:"镍", title:"LME 镍日内翻倍", body:"空头被逼仓（事件记录，LME 镍无公开日度）。铜 4.722。"},
+      {date:"2022-03-08", kind:"green", tag:"LME", title:"LME 暂停镍交易并取消当日成交", body:"盘中触及每吨 101,365 美元（事件记录）。WTI 123.70，布伦特 127.98，黄金 2043.3，都是窗口最高。"},
+      {date:"2022-03-09", kind:"yellow", tag:"回落", title:"商品回落", body:"WTI 108.70，单日下跌 12.1%。"},
+      {date:"2022-03-16", kind:"green", tag:"复牌", title:"LME 镍复牌并设涨跌限制，FOMC 加息 25bp", body:"WTI 95.04，铜 4.588。"}
+    ]}
+  ]
+};
+SPECIAL_CRISES.basis.concat(SPECIAL_CRISES.cmd).forEach(c => {
+  c.x = REPLAY_DATA[c.id];
+  c.cards.forEach((card, i) => { card.i = i; });
+});
 
 const FED_SPEECHES = [
   {role:"gov", tag:"监管副主席", who:"Michelle W. Bowman（日程）", date:"2026-12-15 / 12-16", body:"12 月 15 日参议院银行委员会审慎监管听证、FSB 线上会议发言；12 月 16 日耶鲁 CEO 峰会《货币政策与监管》讲话。"},
@@ -2127,7 +2443,7 @@ const EXOG_SHOCKS = [
 
 const CRISES = [
   {
-    id:"c2008", name:"2008 雷曼", range:"2008-09-08 至 2008-11-20",
+    id:"c2008", hidden:true, name:"2008 雷曼", range:"2008-09-08 至 2008-11-20",
     ign:"2008-09-08", statEnd:"2008-11-20",
     labels:["T-10","09.08 接管","09.15 雷曼","09.29 否决","10.07 伯南克","10.10 峰值","11.20 低点","11.25 QE1"],
     spx:[100,98.1,92.3,85.6,77.1,69.6,58.2,66.4], ndx:[100,94.6,90.4,79.9,71.0,66.3,53.7,60.6], dji:[100,99.0,93.9,89.8,81.8,72.7,64.9,72.9],
@@ -2222,7 +2538,7 @@ const CHECKS = [
   {id:"srf", k:"Layer 02", t:"追踪 SRF 单日用量与 RMP", d:"基准情景 SRF 为 $41.67B，对照线是 $40B。12/14–1/14 NY Fed 计划 RMP ~$10B + 再投资 ~$12.4B。"},
   {id:"move", k:"铁律①", t:"MOVE 是否高于 120", d:"基准情景 MOVE 为 106.5，低于 120。"},
   {id:"xccy", k:"铁律②③", t:"美元对欧/日 3M 基差与 CP-OIS", d:"对照线是 -30bp 和 25bp。基准情景为 EUR/USD -18bp（未破）、USD/JPY -31bp（已破 -30bp）、CP-OIS 14bp。"},
-  {id:"eq", k:"Layer 03", t:"TGA、准备金，以及债市 / 波动率 / 黄金", d:"基准情景 TGA $845B。准备金对照线 $2.85T。债市看 10Y 4.86%（2026-12-14，已过 4.80%），股市波动率看 VIX 24.61（已过 20，未过 30），黄金看 GLD 335.36（2026-12-14）。"},
+  {id:"eq", k:"Layer 03", t:"TGA、准备金，以及纳指 / 标普 500 / 债市波动率", d:"基准情景 TGA $845B。准备金对照线 $2.85T。纳指 25728.5、标普 500 6893.5（2026-12-15 收盘）。债市波动率 MOVE 94.2（2026-12-14，未过 100）。"},
   {id:"fed", k:"Layer 04", t:"核查美联储主席 / 理事发言日程与突发外生冲击", d:"记录 FOMC 决议、主席与理事会公开表态、美伊能源与航运扰动及 12-15 / 12-31 结算窗口变化。"}
 ];
 
@@ -2231,14 +2547,41 @@ const STAGE_DEEP = {"1":{"stageN":1,"layout":"grouped","groups":[{"key":"supply"
 
 const state = {
   scenario:"base", tab:"watch", excess:"oct", crisis:"c2026",
-  stageN:2, stageInd:{1:0, 2:0, 3:0, 4:0}, stageSub:{1:"dealer"}, shockTab:"iran", stageWin:"all", sdHoverIdx:null,
+  stageN:2, stageInd:{1:0, 2:0, 3:0, 4:0}, stageSub:{1:"dealer"}, shockTab:"iran", stageWin:"all", sdHoverIdx:null, q1Hover:null, xlHover:null,
+  xlFrom:0, xlTo:null, xlLines:{ xl:true, spx:true, ndx:true, th:true },
   histMode:"xasset", dayIdx:null, hoverIdx:null, pin:null, pinKind:"all", showTip:true,
   fedRole:"all", shockKind:"all",
   q1:{ scenario:"base", day:"2026-12-15", vals:null, focus:null },
   activeSeries: Object.fromEntries(SERIES_DEF.map(s => [s.k, s.def])),
+  replayDom:"xasset", replayEra:"all", domCrisis:{ basis:"b2020", cmd:"k2020w" }, domSeries:{},
   sandbox:"s1", store:loadStore()
 };
 let histPlot = null;
+
+function specialDom() { return state.replayDom === "xasset" ? null : SPECIAL[state.replayDom]; }
+function shownCrises(dom) {
+  const list = dom === "xasset" ? CRISES : SPECIAL_CRISES[dom];
+  return list.filter(c => !c.hidden);
+}
+function curCrisis() {
+  if (state.replayDom === "xasset") {
+    const list = shownCrises("xasset");
+    return list.find(x => x.id === state.crisis) || list[0];
+  }
+  const list = shownCrises(state.replayDom);
+  return list.find(x => x.id === state.domCrisis[state.replayDom]) || list[0];
+}
+function domSeriesDefault(c) {
+  const sd = specialDom();
+  return Object.fromEntries(sd.series.map(s => [s.k, s.def || (c.focus || []).includes(s.k)]));
+}
+function curSeriesDefs() { return specialDom() ? specialDom().series : SERIES_DEF; }
+function curActive() {
+  if (!specialDom()) return state.activeSeries;
+  const c = curCrisis();
+  if (!state.domSeries[c.id]) state.domSeries[c.id] = domSeriesDefault(c);
+  return state.domSeries[c.id];
+}
 let sdPlot = null;
 
 function loadStore() {
@@ -2286,14 +2629,9 @@ function applyScenario(key, syncSand) {
   fast.className = "pill " + s.fastTone;
   document.getElementById("slow-val").textContent = s.slow;
   document.getElementById("fast-val").textContent = s.stage;
-  document.getElementById("tone").textContent = s.tone;
   const iron = document.getElementById("iron");
   iron.hidden = !s.iron;
   iron.textContent = s.iron;
-  document.getElementById("stage-name").textContent = s.stage;
-  const num = document.getElementById("score-num");
-  num.className = "big " + (s.score >= 75 ? "bad" : "warn");
-  num.innerHTML = s.score + '<span>/100</span>';
   document.getElementById("gates").innerHTML = s.gates.map(tile).join("");
   document.getElementById("pipes").innerHTML = s.pipes.map(tile).join("");
   document.getElementById("rules").innerHTML = s.rules.map(ruleTile).join("");
@@ -2309,9 +2647,9 @@ function applyScenario(key, syncSand) {
 
 const STAGES = [
   {n:1, band:"0 - 30 分", name:"储备充裕稳态", desc:"ON RRP 缓冲垫厚实，货币市场运行平稳，无短端脉冲。", rule:"触发: SOFR - IORB < 0bp 且 ON RRP > $300B", ref:"参照: 2022-2023 常规时段 / QE 周期"},
-  {n:2, band:"31 - 60 分", name:"回购管道技术摩擦", desc:"蓄水池耗尽，季节性抽水引发短端脉冲，联储启用 SRF/RMP 技术托底。", rule:"触发: SOFR > IORB 或 SRF 单日用量 > $40B", ref:"参照: 2019.09 回购钱荒 / 2026.12 现状"},
-  {n:3, band:"61 - 82 分", name:"基差平仓与离岸荒", desc:"回购高成本迫使对冲基金抛售美债现货；一级交易商收缩海外美元拆借。", rule:"触发: MOVE > 120 且 EUR/USD 基差 < -30bp", ref:"参照: 2020.03 疫情流动性踩踏初期"},
-  {n:4, band:"83 - 100 分", name:"信用冻结与被迫 QE", desc:"恐慌蔓延至商票与货基赎回，跨资产抛售迫使联储降息并全面重启 QE。", rule:"触发: CP-OIS > 25bp 且 准备金 < $2.85T", ref:"参照: 2008.10 雷曼危机 / 2020.03.23"}
+  {n:2, band:"31 - 74 分", name:"回购管道技术摩擦", desc:"蓄水池耗尽，季节性抽水引发短端脉冲，联储启用 SRF/RMP 技术托底。", rule:"触发: SOFR > IORB 或 SRF 单日用量 > $40B", ref:"参照: 2019.09 回购钱荒 / 2026.12 综合指数 69"},
+  {n:3, band:"75 - 87 分", name:"基差平仓与离岸荒", desc:"回购高成本迫使对冲基金抛售美债现货；一级交易商收缩海外美元拆借。", rule:"触发: MOVE > 120 且 EUR/USD 基差 < -30bp", ref:"参照: 2020.03 疫情流动性踩踏初期"},
+  {n:4, band:"88 - 100 分", name:"信用冻结与被迫 QE", desc:"恐慌蔓延至商票与货基赎回，跨资产抛售迫使联储降息并全面重启 QE。", rule:"触发: CP-OIS > 25bp 且 准备金 < $2.85T", ref:"参照: 2008.10 雷曼危机 / 2020.03.23"}
 ];
 
 const WATCH = {
@@ -2366,9 +2704,71 @@ const STAGE_OBS = [
   { id:"obs_secondary", t:"二级市场", d:"月峰 SOFR−IORB 12-11 为 +12bp，已击穿 ≥ +10bp；同日定盘 −2bp，未过 0。GCF−Tri-Party +4bp，已过常态 0–+3bp，未过摩擦 > +8bp。日内离散度 28bp，已过警戒 ≥ 15bp，未过 ≥ 30bp。未能收取 $119.5B 已过 ≥ $110B，未过 ≥ $160B；未能交付 $88.5B 未过 ≥ $115B。周成交 $962B，未进萎缩 < $450B。SRF 11-30 为 $41.67B，已过 $40B；12-14 当日约 $0.002B。" },
   { id:"obs_shock", t:"意外冲击和波动加大", d:"10Y COT 12-08 为 261.7 万张，已过极值 ≥ 230 万。10Y−2Y +14bp 已进趋平 < +20bp，未倒挂；10Y−3M +59.6bp 未过 ≤ 0。MOVE 94.2 未过警戒 ≥ 100。EUR 基差 −18bp 未过 −30bp，JPY −31bp 已过。CP−OIS +24bp 已过警戒 ≥ 15bp，未过 ≥ 25bp。合成借贷成本 18.50% 已击穿 ≥ 16.5%。PI +0.46 已过 ≥ +0.30，未过 ≥ +1.00。HYG/LQD 0.732 已进警戒 ≤ 0.740，未过 ≤ 0.700。VIX 24.61 已过 ≥ 20，未过 ≥ 30。阶段三另记伊朗战争、中期选举、AI 监管的已入账冲击。" }
 ];
+function q1BookScore() {
+  let acc = 0;
+  Q1_METRICS.forEach(m => {
+    const tone = q1Lamp(m, m.base);
+    acc += tone === "bad" ? 1 : tone === "warn" ? 0.5 : 0;
+  });
+  return Math.round(100 * acc / Q1_METRICS.length);
+}
+function stageFromScore(score) {
+  const hit = STAGES.find(st => {
+    const m = st.band.match(/(\d+)\s*-\s*(\d+)/);
+    return m && score >= +m[1] && score <= +m[2];
+  });
+  return hit ? hit.n : STAGES[STAGES.length - 1].n;
+}
+function indLiveStatus(ind) {
+  if (ind.mode === "terminal") return "term";
+  if (ind.now == null || !isFinite(ind.now)) return "normal";
+  return indRiskStatus(ind, ind.now);
+}
+function refreshStageStatuses() {
+  Object.keys(STAGE_DEEP).forEach(k => {
+    (STAGE_DEEP[k].indicators || []).forEach(ind => {
+      ind.status = indLiveStatus(ind);
+    });
+  });
+}
+function stageInd(id) {
+  let found = null;
+  Object.keys(STAGE_DEEP).forEach(k => {
+    (STAGE_DEEP[k].indicators || []).forEach(ind => { if (ind.id === id) found = ind; });
+  });
+  return found;
+}
+function stageNow(id) {
+  const ind = stageInd(id);
+  return ind && isFinite(ind.now) ? ind.now : null;
+}
+function stageTriggerMet(n) {
+  const sofr = stageNow("sofr_iorb");
+  const rrp = stageNow("on_rrp");
+  const move = stageNow("move_pk");
+  const basis = stageNow("xccy_eur_jpy");
+  const cp = stageNow("cp_ois");
+  const res = stageNow("wresbal");
+  if (n === 1) return sofr != null && rrp != null && sofr < 0 && rrp > 300;
+  if (n === 2) return sofr != null && sofr > 0;
+  if (n === 3) return move != null && basis != null && move > 120 && basis < -30;
+  if (n === 4) return cp != null && res != null && cp > 25 && res < 2.85;
+  return false;
+}
+let stagePinned = false;
 function renderMachine() {
-  const liveStageN = 2;
-  document.getElementById("stage-now").textContent = "实盘激活：阶段二：回购管道技术摩擦";
+  refreshStageStatuses();
+  const score = q1BookScore();
+  const liveStageN = stageFromScore(score);
+  if (!stagePinned) {
+    state.stageN = liveStageN;
+    stagePinned = true;
+  }
+  const live = STAGES.find(st => st.n === liveStageN);
+  const cn = "一二三四"[liveStageN - 1];
+  document.getElementById("stage-now").textContent = "实盘激活：阶段" + cn + " · " + live.name + " · 综合指数 " + score;
+  const pill = document.querySelector(".t3-pill-r");
+  if (pill) pill.textContent = "实盘基准：阶段" + cn + " · " + live.name + "（" + score + "分）";
   document.getElementById("stages").innerHTML = STAGES.map(st => {
     const on = st.n === state.stageN;
     const isLive = st.n === liveStageN;
@@ -2379,9 +2779,10 @@ function renderMachine() {
     const cOk   = vis.filter(x => x.status === "normal").length;
     const sc = (state.store.stageChecks && state.store.stageChecks.obs) || {};
     const done = STAGE_OBS.filter(c => sc[c.id]).length;
-    const rightBadge = on
-      ? '<span class="tags">' + (isLive ? '<span class="live-tag">实盘</span>' : '') + '<span class="now-tag">' + (isLive ? '当前定位' : '复盘定位') + '</span></span>'
-      : (isLive ? '<span class="tags"><span class="live-tag">实盘当前</span></span>' : '<span class="st-score">' + st.band + '</span>');
+    const marks = ['<span class="st-score">' + st.band + '</span>'];
+    if (isLive) marks.push('<span class="live-tag">' + (on ? "实盘" : "实盘当前") + '</span>');
+    if (on) marks.push('<span class="now-tag">' + (isLive ? "当前定位" : "复盘定位") + '</span>');
+    const rightBadge = '<span class="tags">' + marks.join("") + '</span>';
     return '<button type="button" class="stage'+(on?' on':'')+'" data-stage="'+st.n+'">' +
       '<div>' +
         '<div class="band"><span class="st-code">STAGE 0'+st.n+'</span>'+rightBadge+'</div>' +
@@ -2389,7 +2790,7 @@ function renderMachine() {
         '<p class="st-desc">'+st.desc+'</p>' +
       '</div>' +
       '<div class="st-meta">' +
-        '<p class="st-trig">'+st.rule+'</p>' +
+        '<p class="st-trig'+(stageTriggerMet(st.n)?'':' off')+'">'+(stageTriggerMet(st.n)?'已触发':'未触发')+' · '+st.rule.replace(/^触发:\s*/,'')+'</p>' +
         '<p class="ref">'+st.ref+'</p>' +
         '<div class="st-foot">' +
           '<span class="st-pills">' +
@@ -2467,6 +2868,7 @@ function renderShockPanel() {
 }
 
 function renderStageDeepDive() {
+  refreshStageStatuses();
   const stN = state.stageN;
   renderShockPanel();
   const sd = STAGE_DEEP[String(stN)];
@@ -2922,7 +3324,7 @@ function drawDiff() {
 }
 
 function crisisMeta(c) {
-  const x = XASSET[c.id];
+  const x = c.x || XASSET[c.id];
   const dates = x.d;
   const ignI = Math.max(0, dates.findIndex(d => d >= c.ign));
   const baseI = Math.max(0, ignI - 10);
@@ -2970,8 +3372,9 @@ function renderSeriesBar() {
   const bar = document.getElementById("series-bar");
   if (state.histMode === "xasset") {
     bar.hidden = false;
-    bar.innerHTML = SERIES_DEF.map(s =>
-      '<button type="button" data-sk="'+s.k+'" class="'+(state.activeSeries[s.k]?'on':'')+'"><i style="background:'+s.color+'"></i>'+s.name+'</button>'
+    const act = curActive();
+    bar.innerHTML = curSeriesDefs().map(s =>
+      '<button type="button" data-sk="'+s.k+'" class="'+(act[s.k]?'on':'')+'"><i style="background:'+s.color+(s.bp?';height:0;border-top:2px dashed '+s.color+';background:none':'')+'"></i>'+s.name+'</button>'
     ).join("");
   } else if (state.histMode === "equity") {
     bar.hidden = false;
@@ -3109,7 +3512,7 @@ function renderHistTip(focusIdx, px, visItems) {
     tip.hidden = true;
     return;
   }
-  const c = CRISES.find(x => x.id === state.crisis);
+  const c = curCrisis();
   const { x, dates } = crisisMeta(c);
   const evs = visItems.filter(it => it.idx === focusIdx).map(it => it.card);
 
@@ -3142,11 +3545,26 @@ function renderHistTip(focusIdx, px, visItems) {
       const d1 = focusIdx > 0 && pv != null ? fmtPct(v / pv - 1) : v.toFixed(1);
       chips.push('<span>'+lbl+' <b>'+d1+'</b></span>');
     };
-    addPct("SPX", "spx");
-    if (x.tnx[focusIdx] != null) chips.push('<span>10Y <b>'+x.tnx[focusIdx].toFixed(2)+'%</b></span>');
-    addPct("DXY", "dxy");
-    addPct("GLD", "gld");
-    addPct("WTI", "oil");
+    if (state.replayDom === "basis") {
+      if (x.tnx[focusIdx] != null) chips.push('<span>10Y <b>'+x.tnx[focusIdx].toFixed(2)+'%</b></span>');
+      if (x.sp[focusIdx] != null) chips.push('<span>短端利差 <b>'+x.sp[focusIdx]+'bp</b></span>');
+      if (x.move[focusIdx] != null) chips.push('<span>MOVE <b>'+x.move[focusIdx].toFixed(1)+'</b></span>');
+      addPct("DXY", "dxy");
+      addPct("USD/JPY", "jpy");
+    } else if (state.replayDom === "cmd") {
+      const raw = (lbl, key, dec) => { const v = x[key][focusIdx]; if (v != null) chips.push('<span>'+lbl+' <b>'+v.toFixed(dec)+'</b></span>'); };
+      raw("黄金", "gc", 1);
+      raw("WTI", "cl", 2);
+      raw("布伦特", "bz", 2);
+      raw("铜", "hg", 3);
+      raw(c.core === "ng" ? "天然气" : "白银", c.core, 3);
+    } else {
+      addPct("SPX", "spx");
+      if (x.tnx[focusIdx] != null) chips.push('<span>10Y <b>'+x.tnx[focusIdx].toFixed(2)+'%</b></span>');
+      addPct("DXY", "dxy");
+      addPct("GLD", "gld");
+      addPct("WTI", "oil");
+    }
     if (chips.length) html += '<div class="tstats">' + chips.join("") + '</div>';
   }
 
@@ -3165,7 +3583,7 @@ function renderHistTip(focusIdx, px, visItems) {
 function drawHist() {
   const canvas = document.getElementById("hist");
   if (state.tab !== "hist") return;
-  const c = CRISES.find(x => x.id === state.crisis);
+  const c = curCrisis();
   const { x, dates, baseI } = crisisMeta(c);
   const { ctx, w, h } = setup(canvas);
   ctx.clearRect(0, 0, w, h);
@@ -3245,19 +3663,29 @@ function drawHist() {
       lines.push({ k, color:col, norm: x[k].map(v => v == null ? null : v / bv * 100) });
     });
   } else {
-    SERIES_DEF.forEach(sd => {
-      if (!state.activeSeries[sd.k]) return;
+    const act = curActive();
+    curSeriesDefs().forEach(sd => {
+      if (!act[sd.k]) return;
       const bv = baseValOf(x[sd.k], baseI).v;
       if (bv == null) return;
-      lines.push({ k:sd.k, color:sd.color, norm: x[sd.k].map(v => v == null ? null : v / bv * 100) });
+      lines.push(sd.bp
+        ? { k:sd.k, color:sd.color, bp:true, norm: x[sd.k].map(v => v == null ? null : (v - bv) * sd.bp) }
+        : { k:sd.k, color:sd.color, norm: x[sd.k].map(v => v == null ? null : v / bv * 100) });
     });
   }
 
   let min = 96, max = 104;
-  lines.forEach(l => l.norm.forEach(v => { if (v != null) { if (v < min) min = v; if (v > max) max = v; } }));
+  lines.forEach(l => { if (!l.bp) l.norm.forEach(v => { if (v != null) { if (v < min) min = v; if (v > max) max = v; } }); });
   const span = Math.max(8, max - min);
   min -= span * 0.08; max += span * 0.08;
   const Y = v => pad.t + (max - v) / (max - min) * plotH;
+  const bpLines = lines.filter(l => l.bp);
+  let bMin = -10, bMax = 10;
+  bpLines.forEach(l => l.norm.forEach(v => { if (v != null) { if (v < bMin) bMin = v; if (v > bMax) bMax = v; } }));
+  const bSpan = bMax - bMin;
+  bMin -= bSpan * 0.08; bMax += bSpan * 0.08;
+  const Yb = v => pad.t + (bMax - v) / (bMax - bMin) * plotH;
+  lines.forEach(l => { l.Y = l.bp ? Yb : Y; });
   const yS = v => pad.t + (100 - v) / 100 * plotH;
   const items = visCards.map(card => {
     const idx = dates.findIndex(d => d >= card.date);
@@ -3275,12 +3703,16 @@ function drawHist() {
     const yy = Y(v);
     ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy); ctx.stroke();
     ctx.fillText(Math.round(v), 6, yy + 3);
+    if (bpLines.length) {
+      const bv = Math.round(bMin + (bMax - bMin) * g / 4);
+      ctx.fillText((bv > 0 ? "+" : "") + bv + "bp", w - pad.r + 4, yy + 3);
+    }
   }
   // 100 baseline
   ctx.strokeStyle = "rgba(150,176,220,.4)"; ctx.setLineDash([4, 4]);
   ctx.beginPath(); ctx.moveTo(pad.l, Y(100)); ctx.lineTo(w - pad.r, Y(100)); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = chartInk("#c5d2e8", "#334155"); ctx.fillText("100", w - pad.r + 6, Y(100) + 3);
+  if (!bpLines.length) { ctx.fillStyle = chartInk("#c5d2e8", "#334155"); ctx.fillText("100", w - pad.r + 6, Y(100) + 3); }
 
   // T-10 marker
   ctx.strokeStyle = "rgba(150,176,220,.22)";
@@ -3304,12 +3736,14 @@ function drawHist() {
     let started = false;
     l.norm.forEach((v, i) => {
       if (v == null) { started = false; return; }
-      const px = X(i), py = Y(v);
+      const px = X(i), py = l.Y(v);
       if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
     });
     ctx.strokeStyle = l.color;
     ctx.lineWidth = l.k === "spx" ? 2.4 : 1.85;
+    ctx.setLineDash(l.bp ? [5, 3] : []);
     ctx.stroke();
+    ctx.setLineDash([]);
   });
 
   // Geometric event pins + staggered top floating callout tags
@@ -3323,7 +3757,7 @@ function drawHist() {
   lines.forEach(l => {
     const v = l.norm[focus];
     if (v == null) return;
-    ctx.beginPath(); ctx.arc(sx, Y(v), 3.8, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(sx, l.Y(v), 3.8, 0, Math.PI * 2);
     ctx.fillStyle = l.color; ctx.fill();
     ctx.strokeStyle = "#070b14"; ctx.lineWidth = 1.5; ctx.stroke();
   });
@@ -3343,7 +3777,7 @@ function drawHist() {
 }
 
 function renderSnap() {
-  const c = CRISES.find(x => x.id === state.crisis);
+  const c = curCrisis();
   const { x, dates, baseI } = crisisMeta(c);
   const idx = state.dayIdx != null ? Math.max(0, Math.min(dates.length - 1, state.dayIdx)) : baseI;
   const dt = dates[idx];
@@ -3368,11 +3802,12 @@ function renderSnap() {
     const bv = bInfo.v;
     const pv = x[key][prevI];
     if (v == null) return '<div class="xrow"><span class="nm">'+label+'</span><span class="vl"><b>—</b><small class="flat">当日无报价</small></span></div>';
-    const raw = v.toFixed(dec) + (unit || "");
+    const sc = unit === "bp" ? 0.01 : 1;
+    const raw = unit === "bp" ? Math.round(v) + "bp" : v.toFixed(dec) + (unit || "");
     let chgText = "—", chgCls = "flat";
     if (bv != null) {
       if (isBp) {
-        const diff = v - bv;
+        const diff = (v - bv) * sc;
         chgText = fmtBp(diff);
         chgCls = clsOf(diff);
       } else {
@@ -3383,13 +3818,36 @@ function renderSnap() {
     }
     let d1 = "";
     if (idx > 0 && pv != null) {
-      d1 = isBp ? " · 日 " + fmtBp(v - pv) : " · 日 " + fmtPct(v / pv - 1);
+      d1 = isBp ? " · 日 " + fmtBp((v - pv) * sc) : " · 日 " + fmtPct(v / pv - 1);
     }
     const baseNote = bInfo.i !== baseI ? "（较" + dates[bInfo.i].slice(5) + "）" : "";
     return '<div class="xrow"><span class="nm">'+label+'</span><span class="vl"><b>'+raw+'</b><small class="'+chgCls+'">'+chgText+baseNote+d1+'</small></span></div>';
   }
+  function naRow(label) {
+    return '<div class="xrow"><span class="nm">'+label+'</span><span class="vl"><b>—</b><small class="flat">无公开日度，读事件卡</small></span></div>';
+  }
+  function card(cls, right, rows) {
+    return '<article class="xcard"><div class="cls"><span>'+cls+'</span><span>'+right+'</span></div>' + rows.join("") + '</article>';
+  }
 
-  document.getElementById("xsnap").innerHTML = [
+  if (state.replayDom === "basis") {
+    document.getElementById("xsnap").innerHTML = [
+      card("债 · RATES", dt.slice(5), [rowHtml("美债 10Y", "tnx", 2, "%", true), rowHtml("美债 30Y", "tyx", 2, "%", true), rowHtml("TLT 20Y+", "tlt", 2, "", false)]),
+      card("短端 · FUNDING", "利差", [rowHtml(c.spName, "sp", 0, "bp", true)]),
+      card("波动 · MOVE", "指数", [rowHtml("MOVE", "move", 1, "", false)]),
+      card("美元 · USD", "指数", [rowHtml("DXY 美元", "dxy", 2, "", false)]),
+      card("汇 · FX", "主要货币", [rowHtml("EUR/USD", "eur", 4, "", false), rowHtml("USD/JPY", "jpy", 2, "", false), rowHtml("GBP/USD", "gbp", 4, "", false)]),
+      card("基差 · BASIS", "3M", [naRow("欧元 3M 交叉货币基差"), naRow("日元 3M 交叉货币基差")])
+    ].join("");
+  } else if (state.replayDom === "cmd") {
+    document.getElementById("xsnap").innerHTML = [
+      card("黄金 · GOLD", dt.slice(5), [rowHtml("COMEX 黄金", "gc", 1, "", false), rowHtml("GLD", "gld", 2, "", false)]),
+      card("原油 · CRUDE", "期货", [rowHtml("WTI 原油", "cl", 2, "", false), rowHtml("布伦特", "bz", 2, "", false)]),
+      card("价差 · SPREADS", "交割", [naRow("黄金 EFP 价差"), naRow("WTI 近月 − 次月")]),
+      card("金属 · METALS", "期货", [rowHtml("COMEX 铜", "hg", 4, "", false), naRow("LME 镍")]),
+      card("白银 · 天然气", "期货", [rowHtml("白银", "si", 3, "", false), rowHtml("天然气", "ng", 3, "", false)])
+    ].join("");
+  } else document.getElementById("xsnap").innerHTML = [
     '<article class="xcard"><div class="cls"><span>股 · EQUITIES</span><span>'+dt.slice(5)+'</span></div>' +
       rowHtml("S&P 500", "spx", 1, "", false) +
       rowHtml("Nasdaq 100", "ndx", 1, "", false) +
@@ -3420,7 +3878,7 @@ function renderSnap() {
 }
 
 function renderMatrix() {
-  const c = CRISES.find(x => x.id === state.crisis);
+  const c = curCrisis();
   const { x, dates, baseI } = crisisMeta(c);
   document.getElementById("matrix-title").textContent = c.name + " · 关键时间点跨资产对照（较 T-10 " + dates[baseI] + "）";
 
@@ -3443,15 +3901,50 @@ function renderMatrix() {
     const cls = pct == null ? "" : (pct > 0.0005 ? "ok" : pct < -0.0005 ? "bad" : "");
     return '<td class="'+cls+'">' + fmtPct(pct) + '<br><span style="color:var(--faint)">' + v.toFixed(dec) + '</span></td>';
   }
-  function cellBp(idx) {
-    const v = x.tnx[idx], bv = x.tnx[baseI];
+  function cellBp(idx, key) {
+    const arr = x[key || "tnx"];
+    const v = arr[idx], bv = baseValOf(arr, baseI).v;
     if (v == null) return "<td>—</td>";
     if (idx === baseI) return "<td>" + v.toFixed(2) + "%</td>";
-    const diff = v - bv;
+    const diff = bv == null ? null : v - bv;
     const cls = diff > 0.005 ? "warn" : diff < -0.005 ? "ok" : "";
     return '<td class="'+cls+'">' + fmtBp(diff) + '<br><span style="color:var(--faint)">' + v.toFixed(2) + '%</span></td>';
   }
+  function cellSpread(idx) {
+    const v = x.sp[idx], bv = baseValOf(x.sp, baseI).v;
+    if (v == null) return "<td>—</td>";
+    if (idx === baseI || bv == null) return "<td>" + v + "bp</td>";
+    const diff = v - bv;
+    const cls = diff >= 10 ? "bad" : diff > 0 ? "warn" : "ok";
+    return '<td class="'+cls+'">' + v + 'bp<br><span style="color:var(--faint)">较 T-10 ' + (diff > 0 ? "+" : "") + diff + 'bp</span></td>';
+  }
+  const na = '<td style="color:var(--faint)">—</td>';
+  const th = (t, sub) => '<th>' + t + (sub ? '<br><small style="font-weight:400;color:var(--faint)">' + sub + '</small>' : '') + '</th>';
+  const head = document.getElementById("xmatrix-head");
 
+  if (state.replayDom === "basis") {
+    head.innerHTML = '<tr>' + th("日期") + th("事件") + th("10Y 美债") + th("长债 / 价格", "TLT · 30Y") + th("短端利差", c.spName) + th("MOVE 波动率") + th("DXY 美元") + th("EUR/USD", "3M 基差无公开日度") + th("USD/JPY", "3M 基差无公开日度") + th("GBP/USD") + '</tr>';
+    document.getElementById("xmatrix").innerHTML = rows.map(([idx, label]) => {
+      const tlt = cellPct("tlt", idx, 2);
+      const tyx = x.tyx[idx] == null ? "" : '<br><span style="color:var(--faint)">30Y ' + x.tyx[idx].toFixed(2) + '%</span>';
+      return '<tr data-idx="'+idx+'"><td>' + dates[idx] + '</td><td class="evcol">' + label + '</td>' +
+        cellBp(idx, "tnx") + tlt.replace(/<\/td>$/, tyx + '</td>') + cellSpread(idx) + cellPct("move", idx, 1) + cellPct("dxy", idx, 2) + cellPct("eur", idx, 4) + cellPct("jpy", idx, 2) + cellPct("gbp", idx, 4) + '</tr>';
+    }).join("");
+    return;
+  }
+  if (state.replayDom === "cmd") {
+    const coreName = c.core === "ng" ? "天然气" : "白银";
+    head.innerHTML = '<tr>' + th("日期") + th("事件") + th("黄金", "COMEX · GLD") + th("黄金 EFP 价差", "无公开日度") + th("WTI 原油") + th("原油月差 M1−M2", "无公开日度") + th("布伦特") + th("铜", "COMEX · LME 镍无公开日度") + th(coreName) + '</tr>';
+    document.getElementById("xmatrix").innerHTML = rows.map(([idx, label]) => {
+      const gc = cellPct("gc", idx, 1);
+      const gld = x.gld[idx] == null ? "" : '<br><span style="color:var(--faint)">GLD ' + x.gld[idx].toFixed(2) + '</span>';
+      return '<tr data-idx="'+idx+'"><td>' + dates[idx] + '</td><td class="evcol">' + label + '</td>' +
+        gc.replace(/<\/td>$/, gld + '</td>') + na + cellPct("cl", idx, 2) + na + cellPct("bz", idx, 2) + cellPct("hg", idx, 4) + cellPct(c.core, idx, 3) + '</tr>';
+    }).join("");
+    return;
+  }
+
+  head.innerHTML = '<tr><th>日期</th><th>事件</th><th>SPX</th><th>NDX</th><th>美债 10Y</th><th>TLT 长债</th><th>DXY 美元</th><th>EUR/USD</th><th>USD/JPY</th><th>GLD 黄金</th><th>WTI 原油</th><th>DBC 商品</th></tr>';
   document.getElementById("xmatrix").innerHTML = rows.map(([idx, label]) =>
     '<tr data-idx="'+idx+'">' +
       '<td>' + dates[idx] + '</td>' +
@@ -3470,13 +3963,293 @@ function renderMatrix() {
   ).join("");
 }
 
+function xlEqMonth(i) {
+  const y = 2015 + Math.floor(i / 12);
+  const m = (i % 12) + 1;
+  return y + "-" + String(m).padStart(2, "0");
+}
+function fmtXl(v) {
+  const t = Math.abs(v).toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+  return (v < 0 ? "-" : "") + t;
+}
+function xlEqRegime() {
+  if (xlEqRegime.cache) return xlEqRegime.cache;
+  const xl = XL_EQ.xl;
+  const n = xl.length;
+  const band = 0.8, look = 3, hold = 2, mergeLt = 4;
+  const states = new Array(n).fill(0);
+  let cur = 0, pending = null, count = 0;
+  for (let i = 0; i < n; i++) {
+    let sig = 0;
+    if (i >= look) {
+      const d = xl[i] - xl[i - look];
+      sig = d > band ? 1 : d < -band ? -1 : 0;
+    }
+    if (sig === cur) { pending = null; count = 0; }
+    else {
+      if (pending === sig) count += 1;
+      else { pending = sig; count = 1; }
+      if (count >= hold) { cur = sig; pending = null; count = 0; }
+    }
+    states[i] = cur;
+  }
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const segs = [];
+    for (let i = 0; i < n; i++) {
+      if (!segs.length || segs[segs.length - 1].s !== states[i]) segs.push({ s: states[i], a: i, b: i });
+      else segs[segs.length - 1].b = i;
+    }
+    let pick = -1, pickLen = mergeLt;
+    for (let k = 0; k < segs.length; k++) {
+      const len = segs[k].b - segs[k].a + 1;
+      if (len < pickLen) { pick = k; pickLen = len; }
+    }
+    if (pick >= 0 && segs.length > 1) {
+      const dest = pick === 0 ? 1
+        : pick === segs.length - 1 ? pick - 1
+        : ((segs[pick - 1].b - segs[pick - 1].a) >= (segs[pick + 1].b - segs[pick + 1].a) ? pick - 1 : pick + 1);
+      for (let i = segs[pick].a; i <= segs[pick].b; i++) states[i] = segs[dest].s;
+      changed = true;
+    }
+  }
+  xlEqRegime.cache = states;
+  return states;
+}
+function xlEqPhaseName(code) {
+  return code > 0 ? "扩张期" : code < 0 ? "收缩期" : "震荡走平";
+}
+function xlEqBounds() {
+  const last = XL_EQ.xl.length - 1;
+  let a = state.xlFrom == null ? 0 : state.xlFrom;
+  let b = state.xlTo == null ? last : state.xlTo;
+  a = Math.max(0, Math.min(last, a));
+  b = Math.max(0, Math.min(last, b));
+  if (a > b) { const t = a; a = b; b = t; }
+  return { a:a, b:b, n:b - a + 1 };
+}
+function drawXlEq() {
+  const canvas = document.getElementById("xl-eq");
+  if (!canvas) return;
+  const lines = state.xlLines;
+  const win = xlEqBounds();
+  const n = win.n;
+  const { ctx, w, h } = setup(canvas);
+  ctx.clearRect(0, 0, w, h);
+  const pad = { l: 40, r: 36, t: 14, b: 22 };
+  const plotW = w - pad.l - pad.r;
+  const plotH = h - pad.t - pad.b;
+  const xAt = i => pad.l + (n > 1 ? i / (n - 1) : 0.5) * plotW;
+  const absAt = i => win.a + i;
+  const regime = xlEqRegime();
+  const phaseFill = code => code > 0
+    ? chartInk("rgba(61,220,151,.16)", "rgba(5,150,105,.16)")
+    : code < 0
+      ? chartInk("rgba(255,93,115,.15)", "rgba(225,29,72,.13)")
+      : chartInk("rgba(148,163,184,.10)", "rgba(100,116,139,.12)");
+  let bi = 0;
+  while (bi < n) {
+    const code = regime[absAt(bi)];
+    let bj = bi;
+    while (bj + 1 < n && regime[absAt(bj + 1)] === code) bj += 1;
+    const x0 = bi === 0 ? pad.l : (xAt(bi - 1) + xAt(bi)) / 2;
+    const x1 = bj === n - 1 ? w - pad.r : (xAt(bj) + xAt(bj + 1)) / 2;
+    ctx.fillStyle = phaseFill(code);
+    ctx.fillRect(x0, pad.t, Math.max(0, x1 - x0), plotH);
+    if (x1 - x0 > 46) {
+      font(ctx, 10, 650);
+      ctx.fillStyle = chartInk("rgba(226,232,240,.72)", "rgba(51,65,85,.72)");
+      ctx.textAlign = "center";
+      ctx.fillText(xlEqPhaseName(code), (x0 + x1) / 2, pad.t + 12);
+    }
+    bi = bj + 1;
+  }
+  let yMin = Infinity, yMax = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const v = XL_EQ.xl[absAt(i)];
+    if (v < yMin) yMin = v;
+    if (v > yMax) yMax = v;
+  }
+  if (lines.th) { yMin = Math.min(yMin, -1.2); yMax = Math.max(yMax, -1.2); }
+  if (!(yMax > yMin)) { yMin -= 1; yMax += 1; }
+  const yPad = (yMax - yMin) * 0.08;
+  yMin -= yPad; yMax += yPad;
+  const yAt = v => pad.t + (yMax - v) / (yMax - yMin) * plotH;
+  const eqAt = (arr, abs) => arr[abs] / arr[win.a] * 100;
+  const showSpx = lines.spx, showNdx = lines.ndx;
+  let eMin = Infinity, eMax = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const abs = absAt(i);
+    if (showSpx) { const v = eqAt(XL_EQ.spx, abs); if (v < eMin) eMin = v; if (v > eMax) eMax = v; }
+    if (showNdx) { const v = eqAt(XL_EQ.ndx, abs); if (v < eMin) eMin = v; if (v > eMax) eMax = v; }
+  }
+  const hasEq = showSpx || showNdx;
+  if (!hasEq || !(eMax > eMin)) { eMin = 80; eMax = 120; }
+  const ePad = (eMax - eMin) * 0.08;
+  eMin -= ePad; eMax += ePad;
+  const eAt = v => pad.t + (eMax - v) / (eMax - eMin) * plotH;
+  function ticks(min, max, step) {
+    const out = [];
+    let v = Math.ceil((min + 1e-9) / step) * step;
+    for (; v <= max + 1e-6; v += step) out.push(Math.round(v * 100) / 100);
+    return out;
+  }
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(150,176,220,.16)";
+  font(ctx, 10, 500);
+  const yStep = (yMax - yMin) < 12 ? 2 : 5;
+  ticks(yMin, yMax, yStep).forEach(v => {
+    const y = yAt(v);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.fillStyle = chartInk("#7e90ad", "#475569");
+    ctx.textAlign = "right";
+    ctx.fillText(String(v), pad.l - 6, y + 3);
+  });
+  if (hasEq) {
+    const eSpan = eMax - eMin;
+    const eStep = eSpan > 400 ? 100 : eSpan > 150 ? 50 : 20;
+    ctx.fillStyle = chartInk("#7e90ad", "#475569");
+    ctx.textAlign = "left";
+    ticks(eMin, eMax, eStep).forEach(v => {
+      ctx.fillText(String(v), w - pad.r + 6, eAt(v) + 3);
+    });
+  }
+  if (lines.th) {
+    const ty = yAt(-1.2);
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = "#ff5d73";
+    ctx.beginPath(); ctx.moveTo(pad.l, ty); ctx.lineTo(w - pad.r, ty); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#ff5d73";
+    ctx.textAlign = "left";
+    font(ctx, 10, 650);
+    ctx.fillText("-1.20", pad.l + 4, ty - 4);
+  }
+  function stroke(color, yFn) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.7;
+    for (let i = 0; i < n; i++) {
+      const x = xAt(i), y = yFn(i);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  if (showNdx) stroke(chartInk("#5ee0d0", "#0f766e"), i => eAt(eqAt(XL_EQ.ndx, absAt(i))));
+  if (showSpx) stroke(chartInk("#7eb6ff", "#1d4ed8"), i => eAt(eqAt(XL_EQ.spx, absAt(i))));
+  if (lines.xl) stroke(chartInk("#e4b15a", "#b45309"), i => yAt(XL_EQ.xl[absAt(i)]));
+  font(ctx, 10, 500);
+  ctx.fillStyle = chartInk("#7e90ad", "#475569");
+  ctx.textAlign = "center";
+  const lastX = xAt(n - 1);
+  for (let i = 0; i < n; i++) {
+    const month = xlEqMonth(absAt(i));
+    const year = Number(month.slice(0, 4));
+    const show = i === 0 || i === n - 1 || (month.endsWith("-01") && (n > 36 ? year % 2 === 1 : true));
+    if (!show) continue;
+    if (i !== 0 && i !== n - 1 && Math.abs(xAt(i) - lastX) < 36) continue;
+    if (i !== 0 && i !== n - 1 && Math.abs(xAt(i) - xAt(0)) < 28) continue;
+    ctx.fillText(i === n - 1 || n <= 36 ? month.slice(2) : String(year), xAt(i), h - 6);
+  }
+  const hi = state.xlHover;
+  const tip = document.getElementById("xl-eq-tip");
+  const hot = hi != null && hi >= win.a && hi <= win.b;
+  const shown = hot ? hi : win.b;
+  const chip = document.getElementById("xl-eq-now");
+  if (chip) chip.textContent = xlEqMonth(shown) + " · " + fmtXl(XL_EQ.xl[shown]) + " · " + xlEqPhaseName(regime[shown]);
+  if (hot) {
+    const rel = hi - win.a;
+    const x = xAt(rel);
+    const y = yAt(XL_EQ.xl[hi]);
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = "rgba(232,238,248,.45)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+    ctx.restore();
+    if (showNdx) {
+      ctx.beginPath(); ctx.arc(x, eAt(eqAt(XL_EQ.ndx, hi)), 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = chartInk("#5ee0d0", "#0f766e"); ctx.fill();
+    }
+    if (showSpx) {
+      ctx.beginPath(); ctx.arc(x, eAt(eqAt(XL_EQ.spx, hi)), 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = chartInk("#7eb6ff", "#1d4ed8"); ctx.fill();
+    }
+    if (lines.xl) {
+      ctx.beginPath();
+      ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = chartInk("#fff", "#0f172a");
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = chartInk("#e4b15a", "#b45309");
+      ctx.stroke();
+    }
+    if (tip) {
+      const gap = XL_EQ.xl[hi] + 1.2;
+      const gapTxt = (gap < 0 ? "" : "+") + gap.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+      const stats = ['<span>背景 <b>' + xlEqPhaseName(regime[hi]) + '</b></span>'];
+      if (lines.xl) {
+        stats.push('<span>超额流动性 <b>' + fmtXl(XL_EQ.xl[hi]) + '</b></span>');
+        stats.push('<span>距 -1.20 <b>' + gapTxt + '</b></span>');
+      }
+      if (showSpx) stats.push('<span>标普 500 <b>' + XL_EQ.spx[hi].toFixed(2) + '</b></span>');
+      if (showNdx) stats.push('<span>纳指 <b>' + XL_EQ.ndx[hi].toFixed(2) + '</b></span>');
+      tip.hidden = false;
+      tip.innerHTML =
+        '<div class="th"><span class="tcat day">月末</span><span class="tdt">' + xlEqMonth(hi) + '</span></div>' +
+        (stats.length ? '<div class="tstats">' + stats.join("") + '</div>' : '');
+      const left = x + 14 + 228 > w ? Math.max(8, x - 232) : x + 14;
+      const top = Math.max(8, Math.min(h - 108, (lines.xl ? y : pad.t + 20) - 16));
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    }
+  } else if (tip) tip.hidden = true;
+  xlEqPlot = { pad:pad, w:w, h:h, n:n, a:win.a };
+}
+let xlEqPlot = null;
+function xlEqIdx(e) {
+  if (!xlEqPlot || xlEqPlot.n < 1) return null;
+  const canvas = document.getElementById("xl-eq");
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (xlEqPlot.w / rect.width);
+  const pad = xlEqPlot.pad;
+  const frac = (x - pad.l) / (xlEqPlot.w - pad.l - pad.r);
+  if (frac < -0.04 || frac > 1.04) return null;
+  return xlEqPlot.a + Math.round(Math.max(0, Math.min(1, frac)) * (xlEqPlot.n - 1));
+}
+function xlEqMarkWin() {
+  const last = XL_EQ.xl.length - 1;
+  const from = state.xlFrom;
+  const to = state.xlTo;
+  document.querySelectorAll("#xl-range button[data-win]").forEach(b => {
+    const win = b.dataset.win;
+    const hit = to === last && (win === "all" ? from === 0 : from === Math.max(0, last - Number(win) + 1));
+    b.classList.toggle("on", hit);
+  });
+  const fromEl = document.getElementById("xl-from");
+  const toEl = document.getElementById("xl-to");
+  if (fromEl) fromEl.value = String(from);
+  if (toEl) toEl.value = String(to);
+}
+function initXlEq() {
+  const n = XL_EQ.xl.length;
+  let opts = "";
+  for (let i = 0; i < n; i++) opts += '<option value="' + i + '">' + xlEqMonth(i) + '</option>';
+  document.getElementById("xl-from").innerHTML = opts;
+  document.getElementById("xl-to").innerHTML = opts;
+  state.xlFrom = 0;
+  state.xlTo = n - 1;
+  xlEqMarkWin();
+}
 function drawAll() {
-  if (state.tab === "watch") { drawTerm(); drawDiff(); fitFedFeed(); }
+  if (state.tab === "watch") { drawTerm(); drawDiff(); drawQ1SeriesCanvas(document.getElementById("home-series-chart")); drawXlEq(); fitFedFeed(); }
   if (state.tab === "hist") { drawStageChart(); drawHist(); }
 }
 
 function renderCrisis() {
-  const c = CRISES.find(x => x.id === state.crisis);
+  const c = curCrisis();
   const { dates, ignI } = crisisMeta(c);
   if (state.dayIdx == null || state.dayIdx >= dates.length) {
     // default to key liquidity factor / trough event card
@@ -3485,18 +4258,15 @@ function renderCrisis() {
     state.dayIdx = di >= 0 ? di : ignI;
     state.pin = defCard.i;
   }
+  renderReplayNav();
   document.getElementById("crisis-title").textContent = c.name;
   document.getElementById("crisis-range").textContent = "统计窗 " + c.range + " · 样本 " + dates[0] + " 至 " + dates[dates.length - 1] + "（" + dates.length + " 交易日）";
-  document.getElementById("hist-axis-note").textContent =
-    state.histMode === "xasset" ? "Yahoo 日度收盘 · T-10 = 100" :
-    state.histMode === "equity" ? "Yahoo 日度收盘 · 左轴 T-10 = 100 · 右轴压力示意" :
-    "关键节点示意 · 左轴 T-10 = 100";
   const visCards = state.pinKind === "all" ? c.cards : c.cards.filter(card => card.kind === state.pinKind);
   document.getElementById("pins").innerHTML = visCards.length ? visCards.map((card, idx) =>
     '<button type="button" data-pin="'+card.i+'" data-date="'+card.date+'" data-idx="'+idx+'"><div class="ch"><strong><i class="mk '+card.kind+'"></i>'+card.title+'</strong><span class="cd">'+card.date+'</span></div><span>'+card.body+'</span></button>'
   ).join("") : '<div class="fitem"><p>该危机在此筛选维度下无记录。</p></div>';
   document.querySelectorAll("#pin-filter button").forEach(b => b.classList.toggle("on", b.dataset.kind === state.pinKind));
-  document.querySelectorAll("#crisis-nav button").forEach(b => b.classList.toggle("on", b.dataset.crisis === state.crisis));
+  document.querySelectorAll("#crisis-nav button").forEach(b => b.classList.toggle("on", b.dataset.crisis === c.id));
   document.querySelectorAll("#hist-mode button").forEach(b => b.classList.toggle("on", b.dataset.mode === state.histMode));
   renderSeriesBar();
   renderMatrix();
@@ -3610,13 +4380,87 @@ document.getElementById("sand-nav").addEventListener("click", e => {
   state.sandbox = b.dataset.sand;
   applySandbox();
 });
-document.getElementById("crisis-nav").innerHTML = CRISES.map(c =>
-  '<button type="button" data-crisis="'+c.id+'">'+c.name+'</button>'
-).join("");
+const XASSET_HEAD = {
+  kicker: "HISTORICAL CRISIS REPLAY · CROSS-ASSET",
+  h2: "四次流动性冲击：关键时间点与股、债、汇、商、黄金、美元实测表现",
+  matrixNote: document.getElementById("matrix-note").textContent
+};
+function renderReplayNav() {
+  const sd = specialDom();
+  document.getElementById("replay-dom").innerHTML = REPLAY_DOMS.map(d =>
+    '<button type="button" data-dom="'+d.id+'" class="'+(d.id === state.replayDom ? 'on' : '')+'">'+d.label+'</button>'
+  ).join("");
+  const era = document.getElementById("era-nav");
+  era.hidden = !sd;
+  let list = shownCrises("xasset"), cur = state.crisis;
+  if (!list.some(c => c.id === cur)) {
+    state.crisis = list[0].id;
+    cur = state.crisis;
+  }
+  if (sd) {
+    era.innerHTML = REPLAY_ERAS.map(r =>
+      '<button type="button" data-era="'+r.id+'" class="'+(r.id === state.replayEra ? 'on' : '')+'">'+r.label+'</button>'
+    ).join("");
+    list = shownCrises(state.replayDom).filter(c => state.replayEra === "all" || c.era === state.replayEra);
+    if (!list.some(c => c.id === state.domCrisis[state.replayDom])) {
+      state.domCrisis[state.replayDom] = list[list.length - 1].id;
+    }
+    cur = curCrisis().id;
+  }
+  document.getElementById("crisis-nav").innerHTML = list.map(c =>
+    '<button type="button" data-crisis="'+c.id+'" class="'+(c.id === cur ? 'on' : '')+'">'+c.name+'</button>'
+  ).join("");
+  document.getElementById("replay-kicker").textContent = sd ? sd.kicker : XASSET_HEAD.kicker;
+  document.getElementById("replay-h2").textContent = sd ? sd.h2 : XASSET_HEAD.h2;
+  document.getElementById("matrix-note").textContent = sd ? "点击任意一行在上方图表中定位该日 · 利率列为当日水平与较 T-10 的 bp 变动，价格列为较 T-10 的涨跌" : XASSET_HEAD.matrixNote;
+  const readItems = state.replayDom === "basis" ? [
+      "基差市场是宏观流动性的第一战场，更容易成为流动性危机的引爆点和放大器。",
+      "国债和外汇的基差风险事件多源于高杠杆融资和流动性的高度不对称，是流动性危机高发现场。",
+      "左轴价格以 T-10 收盘为 100。虚线看右轴，是利率和利差较 T-10 的 bp。",
+      "3M 基差没有日度序列，写在右侧事件卡。"
+    ] : state.replayDom === "cmd" ? [
+      "商品衍生品受突发事件、物理交割等风险带来波动加大，从而引发流动性踩踏，放大流动性危机。",
+      "商品风险一般有一定独立性，但随着金融衍生工具的复杂化和交叉化，传染能力和尾部风险增大。",
+      "价格以 T-10 收盘为 100。WTI 收到负值时线落到 0 以下。",
+      "EFP、月差、LME 镍没有日度序列，写在右侧事件卡。"
+    ] : [
+      "主要流动性事件筛选的是 2019 年以来的后巴塞尔 III 的现代监管模式（非银杠杆与管道堵塞型），不同于 2008 年以前的银行信用违约。",
+      "数据来源均为一手数据源，包括雅虎财经、Fed、银行官网以及世界银行、IMF。"
+    ].concat(state.histMode === "schema" ? [
+      "横轴只排事件顺序，不按交易日。",
+      "左轴以 T-10 为 100。"
+    ] : state.histMode === "equity" ? [
+      "左轴以 T-10 收盘为 100。",
+      "红色阴影是压力示意，看右轴。"
+    ] : [
+      "左轴以 T-10 收盘为 100。"
+    ]);
+  document.getElementById("hist-read-list").innerHTML = readItems.map(t => "<li>" + t + "</li>").join("");
+  document.getElementById("hist-mode").hidden = !!sd;
+  document.getElementById("xasset-compare").hidden = !!sd;
+}
+document.getElementById("replay-dom").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setReplayDom(b.dataset.dom);
+});
+document.getElementById("era-nav").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  state.replayEra = b.dataset.era;
+  const vis = shownCrises(state.replayDom).filter(c => state.replayEra === "all" || c.era === state.replayEra);
+  if (!vis.some(c => c.id === state.domCrisis[state.replayDom])) {
+    state.domCrisis[state.replayDom] = vis[vis.length - 1].id;
+    state.pin = null;
+    state.dayIdx = null;
+  }
+  renderCrisis();
+});
 document.getElementById("crisis-nav").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
-  state.crisis = b.dataset.crisis;
+  if (specialDom()) state.domCrisis[state.replayDom] = b.dataset.crisis;
+  else state.crisis = b.dataset.crisis;
   state.pin = null;
   state.dayIdx = null;
   renderCrisis();
@@ -3631,16 +4475,17 @@ document.getElementById("series-bar").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b || !b.dataset.sk) return;
   const k = b.dataset.sk;
-  const onCount = Object.values(state.activeSeries).filter(Boolean).length;
-  if (state.activeSeries[k] && onCount <= 1) return;
-  state.activeSeries[k] = !state.activeSeries[k];
+  const act = curActive();
+  const onCount = Object.values(act).filter(Boolean).length;
+  if (act[k] && onCount <= 1) return;
+  act[k] = !act[k];
   renderSeriesBar();
   drawHist();
 });
 document.getElementById("pins").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
-  const c = CRISES.find(x => x.id === state.crisis);
+  const c = curCrisis();
   const { dates } = crisisMeta(c);
   const di = dates.findIndex(d => d >= b.dataset.date);
   if (di >= 0) state.dayIdx = di;
@@ -3759,11 +4604,25 @@ document.getElementById("export").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
+function setReplayDom(dom) {
+  if (dom === state.replayDom) return;
+  if (state.replayDom === "xasset") state.histModeX = state.histMode;
+  state.replayDom = dom;
+  state.histMode = dom === "xasset" ? (state.histModeX || "xasset") : "xasset";
+  state.replayEra = "all";
+  state.pin = null;
+  state.dayIdx = null;
+  state.hoverIdx = null;
+  renderCrisis();
+}
 document.getElementById("stages").addEventListener("click", e => {
   const b = e.target.closest("button[data-stage]");
   if (!b) return;
-  state.stageN = Number(b.dataset.stage);
+  const next = Number(b.dataset.stage);
+  if (next === state.stageN) return;
+  state.stageN = next;
   renderMachine();
+  setReplayDom(next >= 4 ? "cmd" : next >= 3 ? "basis" : "xasset");
 });
 document.getElementById("sd-shock").addEventListener("click", e => {
   const b = e.target.closest("button[data-shock]");
@@ -3921,17 +4780,297 @@ function q1FmtDay(iso) {
   const p = iso.split("-");
   return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
 }
+const Q1_MOVE_EARLY = {
+  "2013-04":49.2,"2013-05":80.0,"2013-06":99.8,"2013-07":82.6,"2013-08":103.5,"2013-09":80.2,
+  "2013-10":61.7,"2013-11":68.0,"2013-12":73.5,"2014-01":64.7,"2014-02":57.7,"2014-03":61.8,
+  "2014-04":58.9,"2014-05":58.3,"2014-06":52.7,"2014-07":56.5,"2014-08":60.5,"2014-09":64.2,
+  "2014-10":68.7,"2014-11":66.6,"2014-12":68.9,"2015-01":86.6,"2015-02":91.4,"2015-03":86.1,
+  "2015-04":75.3,"2015-05":82.7,"2015-06":92.3,"2015-07":75.8,"2015-08":87.7,"2015-09":81.6,
+  "2015-10":73.1,"2015-11":69.9,"2015-12":67.8,"2016-01":74.0,"2016-02":83.4,"2016-03":68.8,
+  "2016-04":64.9,"2016-05":67.9,"2016-06":72.6,"2016-07":64.2,"2016-08":69.1,"2016-09":60.6,
+  "2016-10":65.5,"2016-11":81.0,"2016-12":71.6,"2017-01":72.5,"2017-02":70.9,"2017-03":60.7,
+  "2017-04":60.2,"2017-05":54.0,"2017-06":55.2,"2017-07":48.1,"2017-08":51.1,"2017-09":52.9,
+  "2017-10":51.2,"2017-11":46.8,"2017-12":46.6
+};
+const Q1_COT_EARLY = {
+  "2013-04":-57.7,"2013-05":-53.5,"2013-06":-52.2,"2013-07":-58.7,"2013-08":-46.5,"2013-09":-32.7,
+  "2013-10":-31.4,"2013-11":-35.4,"2013-12":-31.1,"2014-01":-51.8,"2014-02":-47.7,"2014-03":-47.9,
+  "2014-04":-43.7,"2014-05":-49.7,"2014-06":-42.6,"2014-07":-31.1,"2014-08":-13.5,"2014-09":9.8,
+  "2014-10":9.4,"2014-11":21.4,"2014-12":9.6,"2015-01":3.3,"2015-02":4.5,"2015-03":18.3,
+  "2015-04":31.7,"2015-05":29.2,"2015-06":28.3,"2015-07":26.1,"2015-08":39.1,"2015-09":36.2,
+  "2015-10":20.0,"2015-11":26.8,"2015-12":19.9,"2016-01":21.6,"2016-02":19.8,"2016-03":9.1,
+  "2016-04":0.9,"2016-05":8.9,"2016-06":8.0,"2016-07":2.5,"2016-08":-7.6,"2016-09":4.7,
+  "2016-10":11.3,"2016-11":9.9,"2016-12":19.1,"2017-01":12.6,"2017-02":32.7,"2017-03":18.5,
+  "2017-04":12.8,"2017-05":13.3,"2017-06":3.8,"2017-07":5.7,"2017-08":2.4,"2017-09":-2.5,
+  "2017-10":9.7,"2017-11":28.2,"2017-12":41.4,"2018-01":29.3,"2018-02":40.5,"2018-03":39.8,
+  "2018-04":66.2,"2018-05":64.9,"2018-06":59.0,"2018-07":71.0,"2018-08":66.4,"2018-09":94.7,
+  "2018-10":86.8,"2018-11":82.0,"2018-12":80.9,
+  "2019-01":86.6,"2019-02":99.7,"2019-03":87.6,"2019-04":84.9,"2019-05":86.8,"2019-06":84.8,
+  "2019-07":115.5,"2019-08":87.8,"2019-09":74.3,"2019-10":99.2,"2019-11":87.1,"2019-12":65.7,
+  "2020-01":76.5,"2020-02":69.6,"2020-03":56.0,"2020-04":50.2,"2020-05":59.1,"2020-06":50.3,
+  "2020-07":46.2,"2020-08":30.9,"2020-09":30.0,"2020-10":25.3,"2020-11":14.1,"2020-12":23.6,
+  "2021-01":-0.5,"2021-02":-11.0,"2021-03":-14.1,"2021-04":-27.6,"2021-05":-51.2,"2021-06":-41.7,
+  "2021-07":-38.0,"2021-08":-27.2,"2021-09":-44.3,"2021-10":-32.5,"2021-11":-24.2,"2021-12":-3.9,
+  "2022-01":-30.6,"2022-02":-31.6,"2022-03":-21.7,"2022-04":-29.2,"2022-05":4.3,"2022-06":-10.8,
+  "2022-07":16.1,"2022-08":44.5,"2022-09":43.6,"2022-10":51.9,"2022-11":79.0,"2022-12":80.6,
+  "2023-01":89.8,"2023-02":84.9,"2023-03":88.6,"2023-04":122.9,"2023-05":147.8,"2023-06":145.0,
+  "2023-07":123.3,"2023-08":141.6,"2023-09":143.0,"2023-10":144.0,"2023-11":145.5
+};
+function q1MonthIndex(ym) {
+  const p = ym.split("-");
+  return Number(p[0]) * 12 + Number(p[1]);
+}
+function q1TrackPoints() {
+  const mapId = { sofr:"sofr_iorb", res:"wresbal", inv:"fr2004_ust", move:"move_pk", fail:"pd_fail_recv", cot:"cftc_lev_short" };
+  const byId = {};
+  Object.keys(STAGE_DEEP).forEach(k => {
+    (STAGE_DEEP[k].indicators || []).forEach(ind => { byId[ind.id] = ind; });
+  });
+  const specs = Q1_METRICS.filter(m => mapId[m.id]).map(m => {
+    const ind = byId[mapId[m.id]];
+    const bag = {};
+    ind.m.forEach((month, i) => { bag[month] = ind.v[i]; });
+    return { m:m, bag:bag };
+  });
+  const cot = specs.find(s => s.m.id === "cot");
+  Object.keys(Q1_COT_EARLY).forEach(month => {
+    if (!Object.prototype.hasOwnProperty.call(cot.bag, month)) cot.bag[month] = Q1_COT_EARLY[month];
+  });
+  const move = specs.find(s => s.m.id === "move");
+  Object.keys(Q1_MOVE_EARLY).forEach(month => {
+    if (!Object.prototype.hasOwnProperty.call(move.bag, month)) move.bag[month] = Q1_MOVE_EARLY[month];
+  });
+  const res = specs.find(s => s.m.id === "res");
+  const sofr = specs.find(s => s.m.id === "sofr");
+  const base = specs.filter(s => s.m.id === "inv" || s.m.id === "move" || s.m.id === "fail" || s.m.id === "cot");
+  let months = Object.keys(base[0].bag);
+  base.forEach(s => { months = months.filter(month => Object.prototype.hasOwnProperty.call(s.bag, month)); });
+  months = months.filter(month => month >= "2013-04" && (month < "2021-09" || Object.prototype.hasOwnProperty.call(res.bag, month)));
+  months.sort();
+  return months.map(month => {
+    const use = base.slice();
+    if (Object.prototype.hasOwnProperty.call(sofr.bag, month)) use.push(sofr);
+    if (month >= "2021-09") use.push(res);
+    let acc = 0;
+    const parts = [];
+    use.forEach(s => {
+      const tone = q1Lamp(s.m, s.bag[month]);
+      acc += tone === "bad" ? 1 : tone === "warn" ? 0.5 : 0;
+      parts.push({ name:s.m.name, text:q1Fmt(s.m, s.bag[month]), tone:tone });
+    });
+    return { month:month, score:Math.round(100 * acc / use.length), n:use.length, parts:parts };
+  });
+}
+const Q1_CRISIS_MARKS = [
+  { month:"2019-09", label:"回购" },
+  { month:"2020-03", label:"2020-03" },
+  { month:"2023-03", label:"银行" },
+  { month:"2026-09", label:"AI冲击" }
+];
+function drawQ1SeriesCanvas(canvas) {
+  if (!canvas) return;
+  const pts = q1TrackPoints();
+  const { ctx, w, h } = setup(canvas);
+  ctx.clearRect(0, 0, w, h);
+  const pad = { l: 36, r: 18, t: 36, b: 22 };
+  const plotW = w - pad.l - pad.r;
+  const plotH = h - pad.t - pad.b;
+  const yAt = v => pad.t + (1 - v / 100) * plotH;
+  const xAt = i => pad.l + (pts.length > 1 ? i / (pts.length - 1) : 0.5) * plotW;
+  ctx.strokeStyle = "rgba(150,176,220,.16)";
+  ctx.lineWidth = 1;
+  font(ctx, 10, 500);
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = yAt(v);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.fillStyle = chartInk("#7e90ad", "#475569");
+    ctx.textAlign = "right";
+    ctx.fillText(String(v), pad.l - 6, y + 3);
+  });
+  ctx.strokeStyle = chartInk("#7dd3fc", "#0369a1");
+  ctx.lineWidth = 1.75;
+  ctx.beginPath();
+  pts.forEach((p, i) => {
+    const x = xAt(i), y = yAt(p.score);
+    if (i === 0 || p.n !== pts[i - 1].n || q1MonthIndex(p.month) - q1MonthIndex(pts[i - 1].month) > 1) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  const lastX = xAt(pts.length - 1);
+  pts.forEach((p, i) => {
+    const show = i === 0 || i === pts.length - 1 || p.month.endsWith("-01");
+    if (!show || (i !== pts.length - 1 && Math.abs(xAt(i) - lastX) < 28)) return;
+    const x = xAt(i), y = yAt(p.score);
+    ctx.fillStyle = chartInk("#e2e8f0", "#0f172a");
+    ctx.beginPath(); ctx.arc(x, y, i === pts.length - 1 ? 3.2 : 2.2, 0, Math.PI * 2); ctx.fill();
+    font(ctx, 10, 650);
+    ctx.textAlign = "center";
+    ctx.fillText(i === pts.length - 1 ? p.month.slice(2) : p.month.slice(2, 4), x, h - 6);
+    if (i === pts.length - 1) {
+      ctx.fillStyle = chartInk("#f8fafc", "#0f172a");
+      ctx.textAlign = "left";
+      ctx.fillText(String(p.score), Math.min(x + 6, w - pad.r - 18), y - 6);
+    }
+  });
+  const markInk = chartInk("#fbbf24", "#b45309");
+  const placed = [];
+  font(ctx, 10, 650);
+  Q1_CRISIS_MARKS.forEach(mk => {
+    const i = pts.findIndex(p => p.month === mk.month);
+    if (i < 0) return;
+    const x = xAt(i), y = yAt(pts[i].score);
+    ctx.strokeStyle = markInk;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(x, pad.t);
+    ctx.lineTo(x, h - pad.b);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = markInk;
+    ctx.beginPath();
+    ctx.arc(x, y, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    const width = ctx.measureText(mk.label).width;
+    let left = x > w - 72 ? x - width - 8 : x - width / 2;
+    if (left < pad.l) left = pad.l;
+    if (left + width > w - 4) left = w - 4 - width;
+    let row = 0;
+    while (placed.some(r => r.row === row && left < r.right + 8 && left + width > r.left - 8)) row += 1;
+    placed.push({ row:row, left:left, right:left + width });
+    ctx.textAlign = "left";
+    ctx.fillText(mk.label, left, pad.t - 8 - row * 12);
+  });
+  const hi = state.q1Hover;
+  const tip = document.getElementById("home-liq-tip");
+  const hot = canvas.id === "home-series-chart" && hi != null && pts[hi];
+  if (hot) {
+    const p = pts[hi];
+    const x = xAt(hi), y = yAt(p.score);
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = "rgba(232,238,248,.45)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, pad.t);
+    ctx.lineTo(x, h - pad.b);
+    ctx.stroke();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = chartInk("#fff", "#0f172a");
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#3d7eff";
+    ctx.stroke();
+    if (tip) {
+      const mk = Q1_CRISIS_MARKS.find(m => m.month === p.month);
+      const nWord = p.n === 4 ? "四项" : p.n === 5 ? "五项" : p.n === 6 ? "六项" : p.n + "项";
+      tip.hidden = false;
+      tip.innerHTML =
+        '<div class="th"><span class="tcat day">'+nWord+'</span><span class="tdt">'+p.month+(mk && mk.label !== p.month ? " · "+mk.label : "")+'</span></div>' +
+        '<div class="tt">'+p.score+'</div>' +
+        '<div class="tstats">'+p.parts.map(part => '<span class="'+part.tone+'">'+part.name+' <b>'+part.text+'</b> '+q1LampWord(part.tone)+'</span>').join("")+'</div>';
+      const left = x + 14 + 240 > w ? Math.max(8, x - 248) : x + 14;
+      const tipH = 42 + p.parts.length * 18;
+      const top = Math.max(8, Math.min(h - tipH - 6, y - 16));
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    }
+  } else if (tip && canvas.id === "home-series-chart") {
+    tip.hidden = true;
+  }
+  if (canvas.id === "home-series-chart") {
+    const shown = hot ? pts[hi] : pts[pts.length - 1];
+    const chip = document.getElementById("home-liq-now");
+    if (chip && shown) chip.textContent = shown.month + " · " + shown.score;
+    q1SeriesPlot = { pad:pad, w:w, h:h, n:pts.length };
+  }
+}
+let q1SeriesPlot = null;
+function homeSeriesIdx(e) {
+  if (!q1SeriesPlot || q1SeriesPlot.n < 1) return null;
+  const canvas = document.getElementById("home-series-chart");
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (q1SeriesPlot.w / rect.width);
+  const pad = q1SeriesPlot.pad;
+  const frac = (x - pad.l) / (q1SeriesPlot.w - pad.l - pad.r);
+  if (frac < -0.04 || frac > 1.04) return null;
+  return Math.round(Math.max(0, Math.min(1, frac)) * (q1SeriesPlot.n - 1));
+}
+document.getElementById("home-series-chart").addEventListener("mousemove", e => {
+  const idx = homeSeriesIdx(e);
+  if (idx !== state.q1Hover) {
+    state.q1Hover = idx;
+    drawQ1SeriesCanvas(e.currentTarget);
+  }
+});
+document.getElementById("home-series-chart").addEventListener("mouseleave", () => {
+  if (state.q1Hover != null) {
+    state.q1Hover = null;
+    drawQ1SeriesCanvas(document.getElementById("home-series-chart"));
+  }
+});
+document.getElementById("xl-eq").addEventListener("mousemove", e => {
+  const idx = xlEqIdx(e);
+  if (idx !== state.xlHover) {
+    state.xlHover = idx;
+    drawXlEq();
+  }
+});
+document.getElementById("xl-eq").addEventListener("mouseleave", () => {
+  if (state.xlHover != null) {
+    state.xlHover = null;
+    drawXlEq();
+  }
+});
+document.getElementById("xl-range").addEventListener("click", e => {
+  const b = e.target.closest("button[data-win]");
+  if (!b) return;
+  const last = XL_EQ.xl.length - 1;
+  state.xlTo = last;
+  state.xlFrom = b.dataset.win === "all" ? 0 : Math.max(0, last - Number(b.dataset.win) + 1);
+  state.xlHover = null;
+  xlEqMarkWin();
+  drawXlEq();
+});
+document.getElementById("xl-from").addEventListener("change", e => {
+  state.xlFrom = Number(e.target.value);
+  if (state.xlFrom > state.xlTo) state.xlTo = state.xlFrom;
+  state.xlHover = null;
+  xlEqMarkWin();
+  drawXlEq();
+});
+document.getElementById("xl-to").addEventListener("change", e => {
+  state.xlTo = Number(e.target.value);
+  if (state.xlTo < state.xlFrom) state.xlFrom = state.xlTo;
+  state.xlHover = null;
+  xlEqMarkWin();
+  drawXlEq();
+});
+document.getElementById("xl-legend").addEventListener("click", e => {
+  const b = e.target.closest("button[data-line]");
+  if (!b) return;
+  const k = b.dataset.line;
+  state.xlLines[k] = !state.xlLines[k];
+  b.classList.toggle("on", state.xlLines[k]);
+  drawXlEq();
+});
 function renderQ1() {
   q1Ensure();
   const lamps = Q1_METRICS.map(m => q1Lamp(m, state.q1.vals[m.id]));
   const nBad = lamps.filter(t => t === "bad").length;
   const nWarn = lamps.filter(t => t === "warn").length;
   const nOk = lamps.filter(t => t === "ok").length;
+  const score = Math.round(100 * (nBad + nWarn * 0.5) / Q1_METRICS.length);
   const tone = nBad ? "bad" : nWarn ? "warn" : "ok";
   const word = nBad ? "已有击穿" : nWarn ? "已有警戒" : "八项都在线内";
   const scoreEl = document.getElementById("q1-score");
   scoreEl.className = "q1-score-n " + tone;
-  scoreEl.textContent = word;
+  scoreEl.innerHTML = score + '<small> / 100</small>';
+  const statusEl = document.getElementById("q1-status");
+  statusEl.className = "q1-score-status " + tone;
+  statusEl.textContent = word;
   document.getElementById("q1-lamps").innerHTML =
     '<span class="bad">红灯 '+nBad+' 项</span><span class="warn">黄灯 '+nWarn+' 项</span><span class="ok">绿灯 '+nOk+' 项</span>';
   const sceneHit = ["base","tight","shock"].find(s => Q1_METRICS.every(m => Math.abs(state.q1.vals[m.id] - q1Target(m, s)) < 1e-6)) || "custom";
@@ -4021,6 +5160,7 @@ function q1BriefText(day) {
   const nBad = rows.filter(r => r.t === "bad").length;
   const nWarn = rows.filter(r => r.t === "warn").length;
   const nOk = rows.filter(r => r.t === "ok").length;
+  const score = Math.round(100 * (nBad + nWarn * 0.5) / rows.length);
   const word = nBad ? "已有击穿" : nWarn ? "已有警戒" : "八项都在线内";
   const bag = q1ReadDay(day);
   const done = Q1_CHECKS.filter(c => bag[c.id]);
@@ -4028,7 +5168,7 @@ function q1BriefText(day) {
   const upcoming = Q1_NODES.find(n => n.end >= day);
   const lines = [
     "流动性核查简报 · " + q1FmtDay(day),
-    "读数来源：" + q1SceneWord() + "。" + word + "。红灯 " + nBad + "，黄灯 " + nWarn + "，绿灯 " + nOk + "。"
+    "读数来源：" + q1SceneWord() + "。综合指数 " + score + "。" + word + "。红灯 " + nBad + "，黄灯 " + nWarn + "，绿灯 " + nOk + "。"
   ];
   ["bad","warn","ok"].forEach(t => {
     const group = rows.filter(r => r.t === t);
@@ -4270,6 +5410,7 @@ document.querySelector(".theme-pick").addEventListener("click", (e) => {
 
 window.addEventListener("resize", drawAll);
 
+initXlEq();
 renderExcess();
 renderLayer04();
 renderHawk();
