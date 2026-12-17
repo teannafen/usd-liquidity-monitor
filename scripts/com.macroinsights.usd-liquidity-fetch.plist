@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.macroinsights.usd-liquidity-fetch</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>LANG</key>
+        <string>en_US.UTF-8</string>
+        <key>LC_ALL</key>
+        <string>en_US.UTF-8</string>
+        <key>PYTHONUTF8</key>
+        <string>1</string>
+    </dict>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/python3</string>
+        <string>/Users/xingfen/Desktop/MacroInsights/全球宏观框架/研究框架看板/1.美元流动性/美元流动性危机传导监控/scripts/fetch_live_data.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/xingfen/Desktop/MacroInsights/全球宏观框架/研究框架看板/1.美元流动性/美元流动性危机传导监控</string>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <!-- 北京时间 09:30（美股/美债收盘 + ON RRP/SRF + Treasury 收盘后） -->
+        <dict>
+            <key>Hour</key>
+            <integer>9</integer>
+            <key>Minute</key>
+            <integer>30</integer>
+        </dict>
+        <!-- 北京时间 21:30（美东 08:30：纽约联储 08:00 发布的 SOFR/EFFR 官方定盘 + CBOE SKEW） -->
+        <dict>
+            <key>Hour</key>
+            <integer>21</integer>
+            <key>Minute</key>
+            <integer>30</integer>
+        </dict>
+    </array>
+
+    <key>StandardOutPath</key>
+    <string>/Users/xingfen/Desktop/MacroInsights/全球宏观框架/研究框架看板/1.美元流动性/美元流动性危机传导监控/logs/launchd_stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/xingfen/Desktop/MacroInsights/全球宏观框架/研究框架看板/1.美元流动性/美元流动性危机传导监控/logs/launchd_stderr.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

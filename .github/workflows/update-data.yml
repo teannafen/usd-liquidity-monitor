@@ -1,0 +1,75 @@
+name: Update USD Liquidity Live Data
+
+on:
+  schedule:
+    # 北京时间周二至周六 09:30（美股周一至周五盘后：CNBC/Treasury/CBOE/NYFed RRP & SRF）
+    - cron: "30 1 * * 2-6"
+    # 北京时间周一至周五 21:30（美东 08:30：纽约联储 08:00 SOFR/EFFR 官方定盘 + CBOE SKEW）
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-liquidity-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Snapshot previous live_board.json (excluding generated_at)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("data/live_board.json")
+          if p.exists():
+              d = json.loads(p.read_text(encoding="utf-8"))
+              d.get("meta", {}).pop("generated_at", None)
+              pathlib.Path("/tmp/prev_board.json").write_text(
+                  json.dumps(d, sort_keys=True, ensure_ascii=False), encoding="utf-8"
+              )
+          PY
+
+      - name: Fetch latest public liquidity & market data
+        run: python3 scripts/fetch_live_data.py
+
+      - name: Check if data actually changed
+        id: diff
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("data/live_board.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          as_of = d.get("meta", {}).get("as_of_date", "unknown")
+          lri = d.get("lri", {}).get("live_daily", {}).get("score", "?")
+          d.get("meta", {}).pop("generated_at", None)
+          cur = json.dumps(d, sort_keys=True, ensure_ascii=False)
+          prev_p = pathlib.Path("/tmp/prev_board.json")
+          prev = prev_p.read_text(encoding="utf-8") if prev_p.exists() else ""
+          changed = "true" if cur != prev else "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"changed={changed}\n")
+              f.write(f"as_of={as_of}\n")
+              f.write(f"lri={lri}\n")
+          print(f"changed={changed}, as_of={as_of}, lri={lri}")
+          PY
+
+      - name: Commit and push updated DB & JSON
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/liquidity.db data/live_board.json data/history_replays.json
+          git commit -m "data: auto-update live board (${{ steps.diff.outputs.as_of }}, LRI ${{ steps.diff.outputs.lri }})"
+          git pull --rebase origin main
+          git push origin main
