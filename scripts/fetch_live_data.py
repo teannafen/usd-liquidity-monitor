@@ -2,16 +2,19 @@
 """Fetch latest market & Fed liquidity data into data/liquidity.db and re-export live_board.json.
 
 Sources (all free, public, no API key, no Yahoo 429 rate-limit):
-  1. NY Fed Markets API (SOFR, EFFR, ON RRP, SRF)
-  2. US Treasury Daily Yield Curve CSV (1M, 3M, 2Y, 10Y -> kink, 2s10s, 10y-3m)
-  3. CNBC Batch Quote API (SPX, NDX, DJI, MOVE, VIX, DXY, US10Y, WTI, EURUSD, USDJPY, TLT, GLD, DBC, SMH, IGV)
-  4. CBOE Official History CSVs (SKEW, VIX, VIX3M -> VIX/VIX3M)
+  1. NY Fed Markets API (SOFR, EFFR, ON RRP, SRF, FR2004 Primary Dealers)
+  2. US Treasury Daily Yield Curve CSV & Fiscal Data DTS API (TGA)
+  3. Federal Reserve Official Releases (H.4.1 Reserve Balances, 90d AA Financial CP)
+  4. US TreasuryDirect Auctions API (10Y/20Y/30Y dealer take & BTC)
+  5. CNBC Batch Quote API (SPX, NDX, DJI, MOVE, VIX, DXY, US10Y, WTI, EURUSD, USDJPY, TLT, GLD, DBC, SMH, IGV)
+  6. CBOE Official History CSVs (SKEW, VIX, VIX3M -> VIX/VIX3M)
 
 Uses only Python standard library.
 """
 import csv
 import io
 import json
+import re
 import sqlite3
 import subprocess
 import sys
@@ -209,6 +212,151 @@ def fetch_nyfed(cur, report: list):
     except Exception as e:
         report.append(f"[WARN] NYFed SRF failed: {e}")
 
+    return effr_map
+
+
+def fetch_treasury_dts_tga(cur, report: list):
+    """Fetch daily TGA closing balance from US Treasury Fiscal Data DTS API."""
+    url = (
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/"
+        "operating_cash_balance?filter=account_type:eq:Treasury%20General%20Account%20(TGA)%20Closing%20Balance"
+        "&sort=-record_date&page[size]=5"
+    )
+    try:
+        j = http_json(url, timeout=12)
+        rows = j.get("data", [])
+        for row in rows:
+            dt = row.get("record_date")
+            val_m = parse_num(row.get("close_today_bal")) or parse_num(row.get("open_today_bal"))
+            if dt and val_m is not None:
+                tga_b = round(val_m / 1000.0, 1)
+                update_print(cur, "tga", value_num=tga_b, as_of=dt)
+                report.append(f"[Treasury DTS] TGA {dt} = ${tga_b:.1f}B")
+                break
+    except Exception as e:
+        report.append(f"[WARN] Treasury DTS TGA failed: {e}")
+
+
+def fetch_fed_h41(cur, report: list):
+    """Fetch weekly Wednesday Reserve Balances from Fed H.4.1 release."""
+    url = "https://www.federalreserve.gov/releases/h41/current/default.htm"
+    try:
+        html = http_get(url, timeout=15).decode("utf-8", errors="ignore")
+        m_wed = re.search(r"Wednesday\s+([A-Za-z]+\.?\s+\d+,\s+\d{4})", html)
+        wed_iso = None
+        if m_wed:
+            raw_d = m_wed.group(1).replace(".", "")
+            for fmt in ("%b %d, %Y", "%B %d, %Y"):
+                try:
+                    wed_iso = datetime.strptime(raw_d, fmt).strftime("%Y-%m-%d")
+                    break
+                except ValueError:
+                    pass
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S):
+            if "Reserve balances with Federal Reserve Banks" not in tr:
+                continue
+            cells = [
+                re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).replace("&#xa0;", "").strip()
+                for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)
+            ]
+            if not cells or not cells[0].startswith("Reserve balances with Federal Reserve Banks"):
+                continue
+            nums = [parse_num(c) for c in cells[1:] if parse_num(c) is not None]
+            if nums:
+                wed_m = nums[-1]
+                wed_t = round(wed_m / 1e6, 3)
+                update_print(cur, "wresbal_wed", value_num=wed_t, as_of=wed_iso)
+                report.append(f"[Fed H.4.1] Reserve Balances Wed {wed_iso or 'latest'} = ${wed_t:.3f}T")
+                break
+    except Exception as e:
+        report.append(f"[WARN] Fed H.4.1 failed: {e}")
+
+
+def fetch_nyfed_fr2004(cur, report: list):
+    """Fetch latest weekly Primary Dealer UST positions, fails & turnover from NY Fed FR2004 API."""
+    url = "https://markets.newyorkfed.org/api/pd/latest/SBN2024.json"
+    key_map = {
+        "PDPOSGST-TOT": ("fr2004_ust", 1),
+        "PDFTR-USTET": ("pd_fail_recv", 2),
+        "PDFTD-USTET": ("pd_fail_deliv", 2),
+        "PDGSWOEXTTOT": ("pd_ust_turn", 2),
+    }
+    try:
+        j = http_json(url, timeout=15)
+        ts = j.get("pd", {}).get("timeseries", [])
+        got = []
+        for r in ts:
+            kid = r.get("keyid")
+            if kid not in key_map:
+                continue
+            dt = r.get("asofdate")
+            val_m = parse_num(r.get("value"))
+            if not dt or val_m is None:
+                continue
+            iid, dec = key_map[kid]
+            val_b = round(val_m / 1000.0, dec)
+            upsert_obs(cur, iid, dt[:7], "monthly", val_b, f"NYFed FR2004 {kid}")
+            update_indicator_asof(cur, iid, dt)
+            got.append(f"{iid}=${val_b}B")
+        if got:
+            report.append(f"[NYFed FR2004] {ts[0].get('asofdate', '')}: " + ", ".join(got))
+    except Exception as e:
+        report.append(f"[WARN] NYFed FR2004 failed: {e}")
+
+
+def fetch_fed_cp_ois(cur, effr_map: dict, report: list):
+    """Fetch 90-day AA Financial Commercial Paper rate from Fed CP release and compute CP-EFFR (bp)."""
+    url = "https://www.federalreserve.gov/releases/cp/rates.htm"
+    try:
+        html = http_get(url, timeout=15).decode("utf-8", errors="ignore")
+        tables = re.findall(r"<table[^>]*>.*?</table>", html, re.S)
+        target = next((t for t in tables if "AA financial" in t), None)
+        if not target:
+            report.append("[WARN] Fed CP AA financial table not found")
+            return
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", target, re.S)
+        in_daily = False
+        year = datetime.now().year
+        daily_cp = {}
+        for r in rows:
+            cells = [
+                re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip()
+                for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)
+            ]
+            if not cells:
+                continue
+            if cells[0] == "Daily":
+                in_daily = True
+                continue
+            if not in_daily or len(cells) < 7:
+                continue
+            d_txt = cells[0].replace(".", "").strip()
+            cp90 = parse_num(cells[6])
+            if cp90 is None:
+                continue
+            for fmt in ("%b %d %Y", "%B %d %Y"):
+                try:
+                    iso = datetime.strptime(f"{d_txt} {year}", fmt).strftime("%Y-%m-%d")
+                    daily_cp[iso] = cp90
+                    break
+                except ValueError:
+                    pass
+        if daily_cp:
+            ld = max(daily_cp.keys())
+            cp_v = daily_cp[ld]
+            effr_v = effr_map.get(ld)
+            if effr_v is None and effr_map:
+                effr_v = effr_map[max(effr_map.keys())]
+            if effr_v is None:
+                r_effr = cur.execute("SELECT value FROM series_observations WHERE indicator_id='effr' ORDER BY obs_date DESC LIMIT 1").fetchone()
+                effr_v = float(r_effr[0]) if r_effr else 4.14
+            spread_bp = round((cp_v - effr_v) * 100.0, 1)
+            upsert_obs(cur, "cp_ois", ld[:7], "monthly", spread_bp, "Fed CP 90d AA Fin - NYFed EFFR")
+            update_indicator_asof(cur, "cp_ois", ld)
+            report.append(f"[Fed CP] 90d AA Fin {ld} = {cp_v:.2f}% - EFFR {effr_v:.2f}% -> CP-OIS = {spread_bp:+.1f}bp")
+    except Exception as e:
+        report.append(f"[WARN] Fed CP-OIS failed: {e}")
+
 
 def fetch_treasury(cur, report: list):
     year = datetime.now().year
@@ -363,10 +511,24 @@ def fetch_cboe_csv(url: str, val_col: str) -> dict:
 
 
 def fetch_cboe(cur, cnbc_out: dict, report: list):
-    # SKEW
+    # SKEW (backfill 2006-01..2017-12 monthly peak if missing + latest live)
     try:
         skew_map = fetch_cboe_csv("https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv", "SKEW")
         if skew_map:
+            existing_skew_m = {
+                r[0] for r in cur.execute("SELECT obs_date FROM series_observations WHERE indicator_id='cboe_skew' AND freq='monthly'")
+            }
+            by_ym = {}
+            for d, v in skew_map.items():
+                if d >= "2006-01-01":
+                    ym = d[:7]
+                    if ym not in by_ym or v > by_ym[ym]:
+                        by_ym[ym] = v
+            added_skew = 0
+            for ym, v in sorted(by_ym.items()):
+                if ym < "2018-01" and ym not in existing_skew_m:
+                    upsert_obs(cur, "cboe_skew", ym, "monthly", round(v, 2), "CBOE CSV (backfill)")
+                    added_skew += 1
             for d, v in sorted(skew_map.items()):
                 if d >= "2026-12-15":
                     upsert_obs(cur, "daily_skew", d, "daily", round(v, 2), "CBOE CSV")
@@ -374,11 +536,11 @@ def fetch_cboe(cur, cnbc_out: dict, report: list):
             upsert_obs(cur, "cboe_skew", ld[:7], "monthly", round(skew_map[ld], 2), "CBOE CSV")
             update_indicator_asof(cur, "daily_skew", ld)
             update_indicator_asof(cur, "cboe_skew", ld)
-            report.append(f"[CBOE] SKEW {ld} = {round(skew_map[ld], 2)}")
+            report.append(f"[CBOE] SKEW {ld} = {round(skew_map[ld], 2)}" + (f" (+{added_skew}m backfill)" if added_skew else ""))
     except Exception as e:
         report.append(f"[WARN] CBOE SKEW failed: {e}")
 
-    # VIX & VIX3M -> VIX/VIX3M term structure
+    # VIX & VIX3M -> VIX/VIX3M term structure (backfill 2009-09..2017-12 monthly peak if missing + latest live)
     try:
         vix_map = fetch_cboe_csv("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", "CLOSE")
         vix3m_map = fetch_cboe_csv("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv", "CLOSE")
@@ -387,11 +549,26 @@ def fetch_cboe(cur, cnbc_out: dict, report: list):
             vix_map[cd] = cv
         common = sorted(set(vix_map.keys()) & set(vix3m_map.keys()))
         if common:
+            existing_vt_m = {
+                r[0] for r in cur.execute("SELECT obs_date FROM series_observations WHERE indicator_id='vix_term' AND freq='monthly'")
+            }
+            by_ym = {}
+            for d in common:
+                if vix3m_map[d] and vix3m_map[d] > 0:
+                    rat = vix_map[d] / vix3m_map[d]
+                    ym = d[:7]
+                    if ym not in by_ym or rat > by_ym[ym]:
+                        by_ym[ym] = rat
+            added_vt = 0
+            for ym, rat in sorted(by_ym.items()):
+                if ym < "2018-01" and ym not in existing_vt_m:
+                    upsert_obs(cur, "vix_term", ym, "monthly", round(rat, 3), "CBOE CSV (backfill)")
+                    added_vt += 1
             ld = common[-1]
             ratio = round(vix_map[ld] / vix3m_map[ld], 3)
             upsert_obs(cur, "vix_term", ld[:7], "monthly", ratio, "CBOE/CNBC VIX/VIX3M")
             update_indicator_asof(cur, "vix_term", ld)
-            report.append(f"[CBOE] VIX/VIX3M {ld} = {ratio:.3f} (VIX {vix_map[ld]:.2f} / VIX3M {vix3m_map[ld]:.2f})")
+            report.append(f"[CBOE] VIX/VIX3M {ld} = {ratio:.3f} (VIX {vix_map[ld]:.2f} / VIX3M {vix3m_map[ld]:.2f})" + (f" (+{added_vt}m backfill)" if added_vt else ""))
     except Exception as e:
         report.append(f"[WARN] CBOE VIX/VIX3M failed: {e}")
 
@@ -496,7 +673,14 @@ def main():
             (iid, name, name, unit, dec, src),
         )
 
-    fetch_nyfed(cur, report)
+    # Align cboe_skew threshold to unified 135 / 145
+    cur.execute("UPDATE indicators SET warn_threshold = 135.0, crit_threshold = 145.0, rule_text = '警戒 ≥ 135 · 击穿 ≥ 145' WHERE id = 'cboe_skew'")
+
+    effr_map = fetch_nyfed(cur, report)
+    fetch_treasury_dts_tga(cur, report)
+    fetch_fed_h41(cur, report)
+    fetch_nyfed_fr2004(cur, report)
+    fetch_fed_cp_ois(cur, effr_map or {}, report)
     fetch_treasury(cur, report)
     fetch_treasurydirect_auctions(cur, report)
     cnbc_out = fetch_cnbc_batch(cur, report)

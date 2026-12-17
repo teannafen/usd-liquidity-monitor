@@ -77,6 +77,157 @@ def lri_cp(cp: float) -> float:
     return lri_clamp(70.0 + (cp - 25.0) / 15.0 * 30.0)
 
 
+def lri_kink(bp: float) -> float:
+    a = abs(bp)
+    if a < 10:
+        return lri_clamp(a / 10.0 * 40.0)
+    if a < 18:
+        return 40.0 + (a - 10.0) / 8.0 * 30.0
+    return lri_clamp(70.0 + (a - 18.0) / 22.0 * 30.0)
+
+
+def lri_srf(v: float) -> float:
+    if v <= 0:
+        return 0.0
+    if v < 15:
+        return lri_clamp(v / 15.0 * 40.0)
+    if v < 40:
+        return 40.0 + (v - 15.0) / 25.0 * 30.0
+    return lri_clamp(70.0 + (v - 40.0) / 25.0 * 30.0)
+
+
+def lri_funding_fast(sofr_bp: float, srf_b: float = 0.0) -> float:
+    a = lri_sofr(sofr_bp)
+    b = lri_srf(srf_b)
+    return lri_clamp(max(a, b) + 0.20 * min(a, b)) if b > 0 else a
+
+
+def lri_drift(v: float) -> float:
+    a = abs(v)
+    if a < 1.0:
+        return lri_clamp(a / 1.0 * 40.0)
+    if a < 2.0:
+        return 40.0 + (a - 1.0) / 1.0 * 30.0
+    return lri_clamp(70.0 + (a - 2.0) / 1.5 * 30.0)
+
+
+def compute_lri_fast_point(dt, sofr=None, srf=0.0, kink=None, drift=None, move=None, skew=None):
+    parts = []
+    if sofr is not None:
+        s_f = lri_funding_fast(sofr, srf or 0.0)
+        srf_txt = f" / SRF ${srf:.1f}B" if (srf or 0.0) >= 0.5 else ""
+        parts.append({"id": "fund", "name": "资金管道", "w": 0.30, "score": round(s_f, 1), "text": f"SOFR-EFFR {sofr:+.0f}bp{srf_txt}"})
+    if kink is not None:
+        parts.append({"id": "kink", "name": "短端折角", "w": 0.20, "score": round(lri_kink(kink), 1), "text": f"1M-3M {kink:+.0f}bp"})
+    if drift is not None:
+        parts.append({"id": "drift", "name": "基差漂移", "w": 0.20, "score": round(lri_drift(drift), 1), "text": f"TLT-ZN {drift:+.2f}%"})
+    if move is not None and skew is not None:
+        vol_s = 0.60 * lri_move(move) + 0.40 * lri_skew(skew)
+        parts.append({"id": "vol", "name": "跨市波动", "w": 0.30, "score": round(vol_s, 1), "text": f"MOVE {move:.1f} / SKEW {skew:.1f}"})
+    elif move is not None:
+        parts.append({"id": "vol", "name": "跨市波动", "w": 0.30, "score": round(lri_move(move), 1), "text": f"MOVE {move:.1f}"})
+    if not parts:
+        return {"date": dt, "score": None, "ema": None, "parts": []}
+    wsum = sum(p["w"] for p in parts)
+    wmean = sum((p["w"] / wsum) * p["score"] for p in parts)
+    ranked = sorted((p["score"] for p in parts), reverse=True)
+    top1 = ranked[0]
+    top2 = ranked[1] if len(ranked) > 1 else top1
+    raw = 0.50 * wmean + 0.30 * top1 + 0.20 * top2
+    return {
+        "date": dt,
+        "score": round(raw),
+        "raw": round(raw, 2),
+        "zone": lri_zone(raw),
+        "wmean": round(wmean, 2),
+        "worst": round(top1, 1),
+        "parts": parts,
+    }
+
+
+def lri_vix(v: float) -> float:
+    if v < 20:
+        return lri_clamp(v / 20.0 * 40.0)
+    if v < 30:
+        return 40.0 + (v - 20.0) / 10.0 * 30.0
+    return lri_clamp(70.0 + (v - 30.0) / 20.0 * 30.0)
+
+
+def lri_hyg(r: float) -> float:
+    if r >= 0.78:
+        return 10.0
+    if r >= 0.74:
+        return lri_clamp(10.0 + (0.78 - r) / 0.04 * 30.0)
+    if r >= 0.70:
+        return 40.0 + (0.74 - r) / 0.04 * 30.0
+    return lri_clamp(70.0 + (0.70 - r) / 0.08 * 30.0)
+
+
+def compute_lri_monthly_point(ym, sofr=None, kink=None, move=None, term=None, vix=None, skew=None, eur=None, jpy=None, cp=None, hyg=None):
+    parts = []
+    if sofr is not None:
+        parts.append({"id": "sofr", "name": "在岸短端", "w": 0.15, "score": round(lri_sofr(sofr), 1), "text": f"SOFR-IORB {sofr:+.0f}bp"})
+    elif kink is not None:
+        parts.append({"id": "sofr", "name": "在岸短端(折角代理)", "w": 0.15, "score": round(lri_kink(kink), 1), "text": f"1M-3M {kink:+.0f}bp"})
+
+    if move is not None:
+        parts.append({"id": "move", "name": "债市保证金", "w": 0.25, "score": round(lri_move(move), 1), "text": f"MOVE {move:.1f}"})
+
+    if term is not None and skew is not None:
+        eq_s = 0.7 * lri_term(term) + 0.3 * lri_skew(skew)
+        parts.append({"id": "eq", "name": "股市保证金", "w": 0.25, "score": round(eq_s, 1), "text": f"期限 {term:.2f} / SKEW {skew:.1f}"})
+    elif vix is not None and skew is not None:
+        eq_s = 0.7 * lri_vix(vix) + 0.3 * lri_skew(skew)
+        parts.append({"id": "eq", "name": "股市保证金(VIX代理)", "w": 0.25, "score": round(eq_s, 1), "text": f"VIX {vix:.1f} / SKEW {skew:.1f}"})
+    elif vix is not None:
+        parts.append({"id": "eq", "name": "股市保证金(VIX代理)", "w": 0.25, "score": round(lri_vix(vix), 1), "text": f"VIX {vix:.1f}"})
+
+    xccy_s = lri_basis(eur, jpy)
+    if xccy_s is not None:
+        bits = "/".join(f"{x:.0f}" for x in (eur, jpy) if x is not None)
+        parts.append({"id": "xccy", "name": "离岸美元", "w": 0.20, "score": round(xccy_s, 1), "text": f"基差 {bits}bp"})
+
+    if cp is not None:
+        parts.append({"id": "cp", "name": "实体信用", "w": 0.15, "score": round(lri_cp(cp), 1), "text": f"CP-OIS {cp:+.0f}bp"})
+    elif hyg is not None:
+        parts.append({"id": "cp", "name": "实体信用(HYG代理)", "w": 0.15, "score": round(lri_hyg(hyg), 1), "text": f"HYG/LQD {hyg:.3f}"})
+
+    if not parts:
+        return {"date": ym, "score": None, "parts": []}
+    wsum = sum(p["w"] for p in parts)
+    wmean = sum((p["w"] / wsum) * p["score"] for p in parts)
+    worst = max(p["score"] for p in parts)
+    score = round(0.70 * wmean + 0.30 * worst)
+    return {
+        "date": ym,
+        "score": score,
+        "zone": lri_zone(score),
+        "wmean": round(wmean, 2),
+        "worst": round(worst, 1),
+        "parts": parts,
+    }
+
+
+LRI_HISTORICAL_EVENTS = [
+    {"month": "2008-09", "cat": "liq", "label": "08.09 雷曼危机", "detail": "货币基金破面、商票与离岸美元冻结，全球流动性踩踏"},
+    {"month": "2011-11", "cat": "liq", "label": "11.11 欧债美元荒", "detail": "欧元区银行美元融资中断，EUR/USD 基差深跌，六大央行联合互换降息"},
+    {"month": "2013-05", "cat": "basis", "label": "13.05 缩减恐慌", "detail": "伯南克释放 Taper 信号，长端美债抛售与债市波动率飙升"},
+    {"month": "2016-04", "cat": "cmd", "label": "16.04 黑色系贴水", "detail": "中国黑色系期货深度贴水与保证金/手续费上调引发商品流动性收缩"},
+    {"month": "2016-10", "cat": "basis", "label": "16.10 货基改革", "detail": "美国货币市场基金监管改革导致离岸银行商业票据与美元拆借骤紧"},
+    {"month": "2018-08", "cat": "basis", "label": "18.08 土耳其里拉", "detail": "新兴市场汇率危机向欧洲银行美元融资外溢，SKEW 飙升"},
+    {"month": "2018-11", "cat": "cmd", "label": "18.11 美天然气逼仓", "detail": "美国天然气跨期逼仓触发对冲基金爆仓与保证金连锁平仓"},
+    {"month": "2019-09", "cat": "liq", "label": "19.09 回购钱荒", "detail": "缴税+国债结算叠加准备金触底，SOFR-IORB 脉冲 +315bp，联储重启回购与扩表"},
+    {"month": "2020-03", "cat": "liq", "label": "20.03 疫情美元荒", "detail": "全资产无差别抛售换现金、美债基差平仓与黄金跨大西洋 EFP 交割撕裂"},
+    {"month": "2020-04", "cat": "cmd", "label": "20.04 WTI负油价", "detail": "库欣库容告急引发 WTI 近月合约跌至 -$37.63，商品交割流动性失灵"},
+    {"month": "2022-03", "cat": "cmd", "label": "22.03 LME镍逼仓", "detail": "伦镍史诗级逼仓停牌与取消交易，大宗商品保证金追缴冲击金融管道"},
+    {"month": "2022-09", "cat": "basis", "label": "22.09 英国LDI", "detail": "英债暴跌引发养老金 LDI 衍生品保证金连环强平，MOVE 冲破 150"},
+    {"month": "2023-03", "cat": "liq", "label": "23.03 硅谷银行", "detail": "美国区域银行挤兑触发 BTFP 紧急流动性工具，MOVE 创 182.6 高点"},
+    {"month": "2024-08", "cat": "basis", "label": "24.08 日元套息", "detail": "日央行加息引爆全球日元套息交易平仓，VIX 盘中暴涨、SKEW 冲至 159"},
+    {"month": "2025-04", "cat": "basis", "label": "25.04 关税去杠杆", "detail": "关税冲击触发美债基差交易去杠杆与长端收益率跳升，MOVE 逼近 140"},
+    {"month": "2026-09", "cat": "liq", "label": "26.09 AI流动性冲击", "detail": "联储重启加息叠加高利率融资约束，AI 算力链与回购管道同步承压"},
+]
+
+
 def compute_lri(sofr, move, term, skew, eur, jpy, cp):
     eq_score = 0.7 * lri_term(term) + 0.3 * lri_skew(skew)
     xccy_score = lri_basis(eur, jpy)
@@ -191,6 +342,7 @@ def export_all():
         vals = [v for _, v in pts if v is not None]
         latest_date, latest_val = pts[-1] if pts else (None, None)
         tone = eval_tone(latest_val, r["hi_bad"], r["warn_threshold"], r["crit_threshold"], r["mode"])
+        pts_out = [(d, v) for d, v in pts if d >= "2026-08-18"] if r["freq"] == "daily" else pts
         indicators[iid] = {
             "id": iid,
             "name": r["name"],
@@ -208,7 +360,7 @@ def export_all():
             "as_of": r["as_of"] or latest_date,
             "rule": r["rule_text"],
             "latest": {"date": latest_date, "value": latest_val, "tone": tone, "pct_rank": pct_rank(vals, latest_val)},
-            "series": {"dates": [d for d, _ in pts], "values": [v for _, v in pts]},
+            "series": {"dates": [d for d, _ in pts_out], "values": [v for _, v in pts_out]},
         }
         if iid == "auction_tail" and "auction_latest_display" in prints:
             indicators[iid]["display_val"] = prints["auction_latest_display"]["value"]
@@ -251,13 +403,13 @@ def export_all():
     latest_asof = lambda iid: indicators[iid]["as_of"]
     valves_spec = [
         ("ON RRP", latest_v("on_rrp"), "$B", False, 300, 100, latest_asof("on_rrp"), "on_rrp"),
-        ("SRF", pval("srf_peak"), "$B", True, 40, 40, prints["srf_peak"]["as_of"], "board_prints.srf_peak"),
+        ("SRF", pval("srf_peak"), "$B", True, 15, 40, prints["srf_peak"]["as_of"], "board_prints.srf_peak"),
         ("交易商持仓", latest_v("fr2004_ust"), "$B", True, 350, 450, latest_asof("fr2004_ust"), "fr2004_ust"),
-        ("JPY基差", pval("xccy_jpy_3m"), "bp", False, -30, -30, prints["xccy_jpy_3m"]["as_of"], "board_prints.xccy_jpy_3m"),
-        ("EUR基差", pval("xccy_eur_3m"), "bp", False, -30, -30, prints["xccy_eur_3m"]["as_of"], "board_prints.xccy_eur_3m"),
+        ("JPY基差", pval("xccy_jpy_3m"), "bp", False, -20, -30, prints["xccy_jpy_3m"]["as_of"], "board_prints.xccy_jpy_3m"),
+        ("EUR基差", pval("xccy_eur_3m"), "bp", False, -20, -30, prints["xccy_eur_3m"]["as_of"], "board_prints.xccy_eur_3m"),
         ("月末准备金", latest_v("wresbal"), "$T", False, 3.0, 2.85, latest_asof("wresbal"), "wresbal"),
         ("CP-OIS", latest_v("cp_ois"), "bp", True, 15, 25, latest_asof("cp_ois"), "cp_ois"),
-        ("SKEW", latest_v("daily_skew"), "pt", True, 140, 145, latest_asof("daily_skew"), "daily_skew"),
+        ("SKEW", latest_v("daily_skew"), "pt", True, 135, 145, latest_asof("daily_skew"), "daily_skew"),
         ("MOVE", latest_v("daily_move"), "pt", True, 100, 120, latest_asof("daily_move"), "daily_move"),
         ("VIX/VIX3M", latest_v("vix_term"), "x", True, 0.92, 1.0, latest_asof("vix_term"), "vix_term"),
     ]
@@ -276,7 +428,8 @@ def export_all():
     d_move = dict(obs_by_ind.get("daily_move", []))
     d_skew = dict(obs_by_ind.get("daily_skew", []))
     d_sofr_effr = dict(obs_by_ind.get("daily_sofr_effr", []))
-    all_daily_dates = sorted({d for d, _ in obs_by_ind.get("daily_spx", [])})
+    full_daily_dates = sorted({d for d, _ in obs_by_ind.get("daily_spx", []) if d >= "2006-01-01"})
+    all_daily_dates = [d for d in full_daily_dates if d >= "2026-08-18"]
 
     daily_lri_series = []
     sofr_carry = None
@@ -300,6 +453,44 @@ def export_all():
     lri_live_daily = scored_days[-1] if scored_days else None
     lri_peak_day = max(scored_days, key=lambda x: x["score"]) if scored_days else None
 
+    # High-frequency daily Fast Line (LRI-Fast): 4 pure-daily channels + Top-2 amplification + 3d EWMA
+    d_srf = dict(obs_by_ind.get("daily_srf", []))
+    d_kink = dict(obs_by_ind.get("daily_kink_1m3m", []))
+    d_drift = dict(obs_by_ind.get("daily_tlt_zn_drift", []))
+    slow_by_dt = {p["date"]: p.get("score") for p in daily_lri_series}
+    fast_daily_series = []
+    f_sofr = f_move = f_skew = f_kink = f_drift = None
+    f_ema = None
+    for dt in all_daily_dates:
+        if dt in d_sofr_effr:
+            f_sofr = d_sofr_effr[dt]
+        if dt in d_move:
+            f_move = d_move[dt]
+        if dt in d_skew:
+            f_skew = d_skew[dt]
+        if dt in d_kink:
+            f_kink = d_kink[dt]
+        if dt in d_drift:
+            f_drift = d_drift[dt]
+        srf_v = d_srf.get(dt, 0.0)
+        fp = compute_lri_fast_point(dt, sofr=f_sofr, srf=srf_v, kink=f_kink, drift=f_drift, move=f_move, skew=f_skew)
+        if fp["score"] is not None:
+            f_ema = fp["raw"] if f_ema is None else (0.60 * fp["raw"] + 0.40 * f_ema)
+            fp["ema"] = round(f_ema)
+            sl = slow_by_dt.get(dt)
+            fp["delta"] = (fp["score"] - sl) if sl is not None else None
+        fast_daily_series.append(fp)
+
+    scored_fast = [p for p in fast_daily_series if p.get("score") is not None]
+    lri_fast_live = scored_fast[-1] if scored_fast else None
+    lri_fast_peak = max(scored_fast, key=lambda x: x["score"]) if scored_fast else None
+    if lri_fast_live:
+        dl = lri_fast_live.get("delta")
+        lri_fast_live["regime"] = (
+            "边际加速抽水" if (dl is not None and dl >= 8)
+            else ("边际缓释" if (dl is not None and dl <= -8) else "快慢共振")
+        )
+
     lri_monthly_peak = compute_lri(
         sofr=latest_v("sofr_iorb"),
         move=latest_v("move_pk"),
@@ -310,6 +501,37 @@ def export_all():
         cp=latest_v("cp_ois"),
     )
     lri_monthly_peak["as_of"] = latest_asof("daily_skew")
+
+    # Extended monthly LRI history (2006-01 -> latest, covering liquidity + basis + commodity crises)
+    sofr_m = dict(obs_by_ind.get("sofr_iorb", []))
+    kink_m = dict(obs_by_ind.get("kink_1m3m", []))
+    move_m = dict(obs_by_ind.get("move_pk", []))
+    skew_m = dict(obs_by_ind.get("cboe_skew", []))
+    vix_m = dict(obs_by_ind.get("vix", []))
+    hyg_m = dict(obs_by_ind.get("hyg_lqd", []))
+    xccy_m = dict(obs_by_ind.get("xccy_eur_jpy", []))
+    all_months = sorted({
+        m for mp in (sofr_m, kink_m, move_m, term_map, skew_m, vix_m, cp_map, hyg_m)
+        for m in mp.keys() if m >= "2006-01" and len(m) == 7
+    })
+    monthly_lri_series = []
+    for ym in all_months:
+        is_cur = (ym == all_months[-1])
+        eur_in = eur_v if is_cur else None
+        jpy_in = jpy_v if is_cur else xccy_m.get(ym)
+        monthly_lri_series.append(compute_lri_monthly_point(
+            ym,
+            sofr=sofr_m.get(ym),
+            kink=kink_m.get(ym),
+            move=move_m.get(ym),
+            term=term_map.get(ym),
+            vix=vix_m.get(ym),
+            skew=skew_m.get(ym),
+            eur=eur_in,
+            jpy=jpy_in,
+            cp=cp_map.get(ym),
+            hyg=hyg_m.get(ym),
+        ))
 
     # Cross-market risk & unified active stage
     cm_risk = evaluate_cross_market_risk(
@@ -331,7 +553,7 @@ def export_all():
         ("dxy", "daily_dxy"), ("eur", "daily_eurusd"), ("jpy", "daily_usdjpy"),
         ("gbp", "daily_gbpusd"), ("gld", "daily_gld"), ("oil", "daily_wti"),
         ("dbc", "daily_dbc"), ("move", "daily_move"), ("skew", "daily_skew"),
-        ("sofr_effr", "daily_sofr_effr"), ("kink_1m3m", "daily_kink_1m3m"),
+        ("sofr_effr", "daily_sofr_effr"), ("srf", "daily_srf"), ("kink_1m3m", "daily_kink_1m3m"),
         ("tlt_zn_drift", "daily_tlt_zn_drift"),
     ]
     xasset_stats = {}
@@ -411,7 +633,15 @@ def export_all():
             "daily_peak": {"date": lri_peak_day["date"], "score": lri_peak_day["score"]} if lri_peak_day else None,
             "daily_window_days": len(all_daily_dates),
             "daily_series": [{"date": p["date"], "score": p["score"]} for p in daily_lri_series],
-            "note": "live_daily 使用 XASSET.c2026 日度 SOFR-EFFR 与日度 MOVE；monthly_peak 使用月度 SOFR-IORB 月峰(+12bp)与月度 MOVE(94.2)。两套口径已显式区分。",
+            "fast_live": lri_fast_live,
+            "fast_peak": {"date": lri_fast_peak["date"], "score": lri_fast_peak["score"]} if lri_fast_peak else None,
+            "fast_daily_series": [
+                {"date": p["date"], "score": p["score"], "ema": p.get("ema"), "delta": p.get("delta"), "parts": p.get("parts", [])}
+                for p in fast_daily_series
+            ],
+            "monthly_series": monthly_lri_series,
+            "events": LRI_HISTORICAL_EVENTS,
+            "note": f"live_daily 使用 XASSET.c2026 日度 SOFR-EFFR 与日度 MOVE；monthly_peak 使用月度 SOFR-IORB 月峰({latest_v('sofr_iorb'):+.0f}bp)与月度 MOVE({latest_v('move_pk'):.1f})；monthly_series 延伸至 2006-01（共 {len(monthly_lri_series)} 个月），SOFR 诞生前用 1M-3M 折角代理、VIX3M 诞生前用 VIX 代理、缺项动态重加权。",
             "scale": [
                 {"label": "2008 雷曼", "score": 96},
                 {"label": "2019-09 回购", "score": 56},
@@ -449,10 +679,63 @@ def export_all():
             replays_bundle["special_crises"][r["name"]] = json.loads(r["meta_json"])
 
     REPLAY_OUT.write_text(json.dumps(replays_bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # Export full-history daily bundle (2006-01 -> latest) for Tab 1 Fast Line & Layer 03 full daily charts
+    d_tnx_all = dict(obs_by_ind.get("daily_tnx", []))
+    d_sp_all = dict(obs_by_ind.get("daily_spread_10y2y", []))
+    d_dxy_all = dict(obs_by_ind.get("daily_dxy", []))
+    d_spx_all = dict(obs_by_ind.get("daily_spx", []))
+    d_ndx_all = dict(obs_by_ind.get("daily_ndx", []))
+    d_gld_all = dict(obs_by_ind.get("daily_gld", []))
+    d_term_all = dict(obs_by_ind.get("daily_vix_term", []))
+
+    hist_fast = []
+    hist_fast_ema = []
+    hf_sofr = hf_move = hf_skew = hf_kink = hf_drift = None
+    hf_ema = None
+    for dt in full_daily_dates:
+        if dt in d_sofr_effr:
+            hf_sofr = d_sofr_effr[dt]
+        if dt in d_move:
+            hf_move = d_move[dt]
+        if dt in d_skew:
+            hf_skew = d_skew[dt]
+        if dt in d_kink:
+            hf_kink = d_kink[dt]
+        if dt in d_drift:
+            hf_drift = d_drift[dt]
+        srf_v = d_srf.get(dt, 0.0)
+        fp = compute_lri_fast_point(dt, sofr=hf_sofr, srf=srf_v, kink=hf_kink, drift=hf_drift, move=hf_move, skew=hf_skew)
+        sc = fp["score"]
+        if sc is not None:
+            hf_ema = fp["raw"] if hf_ema is None else (0.60 * fp["raw"] + 0.40 * hf_ema)
+            hist_fast.append(sc)
+            hist_fast_ema.append(round(hf_ema))
+        else:
+            hist_fast.append(None)
+            hist_fast_ema.append(None)
+
+    DAILY_HIST_OUT = LIVE_OUT.parent / "daily_history.json"
+    daily_hist_bundle = {
+        "d": full_daily_dates,
+        "move": [d_move.get(d) for d in full_daily_dates],
+        "tnx": [d_tnx_all.get(d) for d in full_daily_dates],
+        "sp": [d_sp_all.get(d) for d in full_daily_dates],
+        "dxy": [d_dxy_all.get(d) for d in full_daily_dates],
+        "spx": [d_spx_all.get(d) for d in full_daily_dates],
+        "ndx": [d_ndx_all.get(d) for d in full_daily_dates],
+        "gld": [d_gld_all.get(d) for d in full_daily_dates],
+        "skew": [d_skew.get(d) for d in full_daily_dates],
+        "term": [d_term_all.get(d) for d in full_daily_dates],
+        "lri_fast": hist_fast,
+        "lri_fast_ema": hist_fast_ema,
+    }
+    DAILY_HIST_OUT.write_text(json.dumps(daily_hist_bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     conn.close()
 
     print(f"Exported {LIVE_OUT.name}: {LIVE_OUT.stat().st_size / 1024:.1f} KB")
     print(f"Exported {REPLAY_OUT.name}: {REPLAY_OUT.stat().st_size / 1024:.1f} KB")
+    print(f"Exported {DAILY_HIST_OUT.name}: {DAILY_HIST_OUT.stat().st_size / 1024:.1f} KB ({len(full_daily_dates)} trading days)")
     print(f"  LRI live_daily   = {lri_live_daily['score']} ({lri_live_daily['date']}) | peak = {lri_peak_day['score']} ({lri_peak_day['date']})")
     print(f"  LRI monthly_peak = {lri_monthly_peak['score']} ({lri_monthly_peak['as_of']})")
     print(f"  Active stage     = {active_stage['code']} · {active_stage['name']}")
